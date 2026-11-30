@@ -173,7 +173,7 @@ footer.foot a{color:var(--soft)}
 .mk-check{list-style:none;margin:0;padding:6px 16px 0;display:grid}
 .mk-check li{display:grid;grid-template-columns:24px 92px 1fr;gap:8px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
 .mk-check li:last-child{border-bottom:0}
-.mk-check li::before{content:"✓";color:#4ade80;font-weight:800}
+.mk-check li::before{content:"✓";color:#4ade80;font-weight:800;display:inline-block}
 .mk-check b{font-weight:600}
 .mk-check span{color:var(--soft)}
 .mk-plan{display:block;width:100%;height:auto;padding:14px 16px 0;color:var(--text)}
@@ -187,19 +187,39 @@ footer.foot a{color:var(--soft)}
 .mk-files li{transition:border-color .4s,background .4s}
 .mk-voortgang{height:3px;background:var(--line)}
 .mk-voortgang span{display:block;height:100%;width:100%;background:var(--grad)}
-/* Animatie (index.astro): .wacht = beginstand, .speel = vinkjes na elkaar, dan de stempel */
-.mk-dossier.wacht .ic{background:transparent;border-color:var(--soft)}
-.mk-dossier.wacht .ic path{stroke-dashoffset:16}
-.mk-dossier.wacht em{opacity:0;transform:translateX(6px)}
-.mk-dossier.wacht .mk-voortgang span{width:0}
-.mk-dossier.wacht .mk-stamp{opacity:0;transform:scale(1.35) rotate(-6deg)}
-.mk-dossier.speel .ic{transition:background .25s,border-color .25s;transition-delay:calc(var(--i)*.38s + .2s)}
-.mk-dossier.speel .ic path{transition:stroke-dashoffset .3s ease-out;transition-delay:calc(var(--i)*.38s + .3s)}
-.mk-dossier.speel em{transition:opacity .3s,transform .3s;transition-delay:calc(var(--i)*.38s + .35s)}
-.mk-dossier.speel li{animation:mk-flits .6s calc(var(--i)*.38s + .2s) both}
-.mk-dossier.speel .mk-voortgang span{transition:width 1.9s cubic-bezier(.4,0,.2,1) .2s}
-.mk-dossier.speel .mk-stamp{transition:opacity .2s 2.35s,transform .45s cubic-bezier(.2,1.6,.4,1) 2.35s}
+/* Animaties werkwijze (index.astro): .wacht = beginstand, .speel = afspelen. --t = tijd per stap. */
+.mk-anim{--t:.55s}
+/* 1. formulier: velden vullen zich, dan de deadline */
+.mk-anim.wacht .mk-form b{opacity:0;transform:translateY(4px)}
+.mk-anim.wacht .mk-form div{border-color:var(--line)}
+.mk-anim.wacht .mk-ok{opacity:0;transform:translateY(8px)}
+.mk-anim.speel .mk-form b{transition:opacity .35s,transform .35s;transition-delay:calc(var(--i)*var(--t) + .35s)}
+.mk-anim.speel .mk-form div{animation:mk-veld calc(var(--t)*1.2) calc(var(--i)*var(--t) + .2s) both}
+.mk-anim.speel .mk-ok{transition:opacity .4s,transform .4s;transition-delay:calc(4*var(--t) + .5s)}
+@keyframes mk-veld{0%,100%{border-color:var(--line-2)}35%{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,90,78,.15)}}
+/* 2 en 3: vinkjes per regel */
+.mk-anim.wacht .mk-check li{opacity:.25}
+.mk-anim.wacht .mk-check li::before{opacity:0;transform:scale(.3)}
+.mk-anim.speel .mk-check li{transition:opacity .35s;transition-delay:calc(var(--i)*var(--t) + .2s)}
+.mk-anim.speel .mk-check li::before{display:inline-block;transition:opacity .2s,transform .35s cubic-bezier(.2,1.6,.4,1);transition-delay:calc(var(--i)*var(--t) + .35s)}
+.mk-anim.wacht .mk-shot{opacity:.35;filter:blur(3px)}
+.mk-anim.speel .mk-shot{transition:opacity .8s,filter .8s}
+/* 4. dossier: vinkjes na elkaar, balk, stempel */
+.mk-anim.wacht .mk-files .ic{background:transparent;border-color:var(--soft)}
+.mk-anim.wacht .mk-files .ic path{stroke-dashoffset:16}
+.mk-anim.wacht .mk-files em{opacity:0;transform:translateX(6px)}
+.mk-anim.wacht .mk-voortgang span{width:0}
+.mk-anim.wacht .mk-stamp{opacity:0;transform:scale(1.35) rotate(-6deg)}
+.mk-anim.speel .mk-files .ic{transition:background .25s,border-color .25s;transition-delay:calc(var(--i)*var(--t) + .2s)}
+.mk-anim.speel .mk-files .ic path{transition:stroke-dashoffset .3s ease-out;transition-delay:calc(var(--i)*var(--t) + .3s)}
+.mk-anim.speel .mk-files em{transition:opacity .3s,transform .3s;transition-delay:calc(var(--i)*var(--t) + .35s)}
+.mk-anim.speel .mk-files li{animation:mk-flits .7s calc(var(--i)*var(--t) + .2s) both}
+.mk-anim.speel .mk-voortgang span{transition:width calc(5*var(--t)) cubic-bezier(.4,0,.2,1) .2s}
+.mk-anim.speel .mk-stamp{transition:opacity .2s,transform .5s cubic-bezier(.2,1.6,.4,1);transition-delay:calc(5*var(--t) + .45s)}
 @keyframes mk-flits{40%{border-color:rgba(74,222,128,.55);background:rgba(74,222,128,.07)}}
+/* 5. chat: berichten na elkaar, trager dan de lijsten */
+.mk-anim.wacht .mk-chat p{opacity:0;transform:translateY(10px) scale(.96)}
+.mk-anim.speel .mk-chat p{transition:opacity .35s,transform .4s cubic-bezier(.2,1.3,.4,1);transition-delay:calc(var(--i)*var(--t)*2 + .2s)}
 .mk-files em{font-style:normal;font-size:12px;color:#4ade80;font-weight:600;white-space:nowrap;text-align:right}
 .mk-stamp{margin:14px 16px 0;display:inline-block;padding:8px 14px;border-radius:999px;font-weight:700;color:var(--bg);background:var(--grad)}
 .mk-chat{display:grid;gap:8px;padding:16px 16px 0}
