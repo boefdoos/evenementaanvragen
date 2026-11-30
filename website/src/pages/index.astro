@@ -120,14 +120,15 @@ const LD = [
         <h3>We maken het dossier op en dienen in</h3>
         <p>Alles ingevuld en bijgevoegd, ruim voor je deadline ingediend. Jij krijgt de bevestiging.</p>
       </div>
-      <div class="mock" aria-hidden="true">
+      <div class="mock mk-dossier" aria-hidden="true">
         <div class="mk-bar"><i></i><i></i><i></i><span>Dossier</span></div>
+        <div class="mk-voortgang"><span></span></div>
         <ul class="mk-files">
-          <li><span class="ic"></span>Aanvraagformulier Eaglebe<em>ingevuld</em></li>
-          <li><span class="ic"></span>Grondplan op schaal<em>nagekeken</em></li>
-          <li><span class="ic"></span>Overeenkomst met de zaal<em>van jou</em></li>
-          <li><span class="ic"></span>Meldings- en veiligheidsdossier<em>van jou</em></li>
-          <li><span class="ic"></span>Volmacht<em>getekend</em></li>
+          <li style="--i:0"><svg class="ic" viewBox="0 0 20 20"><path d="M5 10.5l3.2 3.2L15 7"/></svg>Aanvraagformulier Eaglebe<em>ingevuld</em></li>
+          <li style="--i:1"><svg class="ic" viewBox="0 0 20 20"><path d="M5 10.5l3.2 3.2L15 7"/></svg>Grondplan op schaal<em>nagekeken</em></li>
+          <li style="--i:2"><svg class="ic" viewBox="0 0 20 20"><path d="M5 10.5l3.2 3.2L15 7"/></svg>Overeenkomst met de zaal<em>van jou</em></li>
+          <li style="--i:3"><svg class="ic" viewBox="0 0 20 20"><path d="M5 10.5l3.2 3.2L15 7"/></svg>Meldings- en veiligheidsdossier<em>van jou</em></li>
+          <li style="--i:4"><svg class="ic" viewBox="0 0 20 20"><path d="M5 10.5l3.2 3.2L15 7"/></svg>Volmacht<em>getekend</em></li>
         </ul>
         <div class="mk-stamp">Ingediend · ma 11 januari 2027</div>
       </div>
@@ -203,6 +204,21 @@ const LD = [
 </div></section>
 </main>
 <Fragment slot="scripts">
+<script is:inline>
+// Dossier-mock: vinkjes één voor één, daarna de stempel, zodra de mock in beeld komt. Zonder JS of met
+// "minder beweging" staat alles meteen afgevinkt.
+(function () {
+  var m = document.querySelector(".mk-dossier");
+  if (!m || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (m.getBoundingClientRect().top < innerHeight * 0.85) return;
+  m.classList.add("wacht");
+  new IntersectionObserver(function (es, o) {
+    if (!es[0].isIntersecting) return;
+    o.disconnect();
+    requestAnimationFrame(function () { m.classList.remove("wacht"); m.classList.add("speel"); });
+  }, { threshold: 0.45 }).observe(m);
+})();
+</script>
 <script is:inline>var RULES = [];</script>
 <script is:inline src="/rekenlogica.js"></script>
 <script is:inline src="/indienmoment.js"></script>
