@@ -104,8 +104,24 @@ const LD = [
       </div>
       <div class="mock mk-anim" aria-hidden="true">
         <div class="mk-bar"><i></i><i></i><i></i><span>Plantekenaar</span></div>
-        <img class="mk-shot" src="/img/grondplan-voorbeeld.webp?v=2" width="1200" height="813" loading="lazy" alt="">
-        <ul class="mk-check mk-check-sm">
+        <svg class="mk-shot gp" viewBox="0 0 1200 813" role="presentation">
+          <rect class="gp-bg" width="1200" height="813" rx="16"/>
+          <g class="gp-raster"><line x1="164.4" y1="116" x2="164.4" y2="696"/><line x1="212.8" y1="116" x2="212.8" y2="696"/><line x1="261.2" y1="116" x2="261.2" y2="696"/><line x1="309.6" y1="116" x2="309.6" y2="696"/><line x1="358.0" y1="116" x2="358.0" y2="696"/><line x1="406.4" y1="116" x2="406.4" y2="696"/><line x1="454.8" y1="116" x2="454.8" y2="696"/><line x1="503.2" y1="116" x2="503.2" y2="696"/><line x1="551.6" y1="116" x2="551.6" y2="696"/><line x1="600.0" y1="116" x2="600.0" y2="696"/><line x1="648.4" y1="116" x2="648.4" y2="696"/><line x1="696.8" y1="116" x2="696.8" y2="696"/><line x1="745.2" y1="116" x2="745.2" y2="696"/><line x1="793.6" y1="116" x2="793.6" y2="696"/><line x1="842.0" y1="116" x2="842.0" y2="696"/><line x1="890.4" y1="116" x2="890.4" y2="696"/><line x1="938.8" y1="116" x2="938.8" y2="696"/><line x1="987.2" y1="116" x2="987.2" y2="696"/><line x1="1035.6" y1="116" x2="1035.6" y2="696"/><line x1="116" y1="164.3" x2="1084" y2="164.3"/><line x1="116" y1="212.7" x2="1084" y2="212.7"/><line x1="116" y1="261.0" x2="1084" y2="261.0"/><line x1="116" y1="309.3" x2="1084" y2="309.3"/><line x1="116" y1="357.6" x2="1084" y2="357.6"/><line x1="116" y1="406.0" x2="1084" y2="406.0"/><line x1="116" y1="454.3" x2="1084" y2="454.3"/><line x1="116" y1="502.6" x2="1084" y2="502.6"/><line x1="116" y1="551.0" x2="1084" y2="551.0"/><line x1="116" y1="599.3" x2="1084" y2="599.3"/><line x1="116" y1="647.6" x2="1084" y2="647.6"/></g>
+          <rect class="gp-muur" x="116" y="116" width="968" height="580"/>
+          <g class="gp-maat"><text x="599" y="96">20 m</text><text x="599" y="734">20 m</text><text x="85" y="406" transform="rotate(90 85 406)">12 m</text><text x="1110" y="406" transform="rotate(90 1110 406)">12 m</text></g>
+          <g class="gp-deur nood" style="--i:0"><path d="M285 115V48M218 115A67 67 0 0 1 285 48"/><rect x="218" y="108" width="67" height="15"/><text x="251" y="26">1,4 m</text></g>
+          <g class="gp-deur" style="--i:1"><path d="M333 696V744M381 696A48 48 0 0 1 333 744"/><rect x="333" y="689" width="48" height="14"/><text x="357" y="770">1 m</text></g>
+          <g class="gp-deur nood" style="--i:2"><path d="M808 696V763M875 696A67 67 0 0 1 808 763"/><rect x="808" y="689" width="67" height="15"/><text x="842" y="788">1,4 m</text></g>
+          <g class="gp-obj podium" style="--i:0"><rect x="455" y="140" width="290" height="193" pathLength="100"/><text x="600" y="244">Podium</text></g>
+          <g class="gp-obj booth" style="--i:1"><rect x="397" y="188" width="47" height="97" pathLength="100"/><text x="420" y="237" transform="rotate(90 420 237)">Dj-booth</text></g>
+          <g class="gp-obj bar" style="--i:2"><rect x="979" y="309" width="73" height="242" pathLength="100"/><text x="1015" y="430" transform="rotate(90 1015 430)">Bar</text></g>
+          <g class="gp-mk" style="--i:0"><circle class="n" cx="251" cy="152" r="15"/><text x="251" y="158">N</text></g>
+          <g class="gp-mk" style="--i:1"><circle class="n" cx="842" cy="661" r="15"/><text x="842" y="667">N</text></g>
+          <g class="gp-mk" style="--i:2"><circle class="b" cx="163" cy="183" r="15"/><text x="163" y="189">B</text></g>
+          <g class="gp-mk" style="--i:3"><circle class="b" cx="764" cy="657" r="15"/><text x="764" y="663">B</text></g>
+          <g class="gp-mk" style="--i:4"><circle class="s" cx="783" cy="163" r="15"/><text x="783" y="169">S</text></g>
+        </svg>
+        <ul class="mk-check mk-check-sm na-plan">
           <li style="--i:0"><b>Uitgangen</b><span>2 nooduitgangen voor 200 personen</span></li>
           <li style="--i:1"><b>Breedte</b><span>samen minstens 2,5 m</span></li>
           <li style="--i:2"><b>Afstand</b><span>overal minder dan 30 m tot een uitgang</span></li>
@@ -222,6 +238,30 @@ const LD = [
     m.classList.add("wacht");
     io.observe(m);
   });
+  // Chat: berichten na elkaar; voor elk bericht van ons eerst "aan het typen".
+  var chat = document.querySelector(".mk-anim .mk-chat");
+  if (chat && chat.closest(".mk-anim").classList.contains("wacht")) {
+    var ps = [].slice.call(chat.children);
+    chat.style.minHeight = chat.offsetHeight + "px"; // hoogte vasthouden: de pagina verspringt niet
+    ps.forEach(function (p) { p.classList.add("weg"); });
+    new MutationObserver(function (r, o) {
+      if (!chat.closest(".mk-anim").classList.contains("speel")) return;
+      o.disconnect();
+      var t = 500;
+      ps.forEach(function (p) {
+        if (!p.classList.contains("j")) {
+          var typ = document.createElement("p"); typ.className = "w typ"; typ.innerHTML = "<i></i><i></i><i></i>";
+          setTimeout(function () { chat.insertBefore(typ, p); }, t);
+          t += 1300;
+          setTimeout(function () { typ.remove(); p.classList.remove("weg"); }, t);
+        } else {
+          t += 600;
+          setTimeout(function () { p.classList.remove("weg"); }, t);
+        }
+        t += 700;
+      });
+    }).observe(chat.closest(".mk-anim"), { attributes: true, attributeFilter: ["class"] });
+  }
 })();
 </script>
 <script is:inline>var RULES = [];</script>
