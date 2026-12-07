@@ -120,8 +120,13 @@ const vanaf = Math.max(0, Math.min(pos - 4, zelfde.length - 9));
 const andere = zelfde.slice(vanaf, vanaf + 9).filter((x) => x !== g).slice(0, 8);
 
 const title = `Evenement aanvragen in ${g}: termijn en werkwijze`;
+// Beschrijving voor Google: termijn en kanaal eerst; "evenementenloket" en "uitleendienst" enkel als ze voor deze gemeente kloppen
+// (mensen zoeken op "evenementenloket <gemeente>" en "uitleendienst <gemeente>", Search Console 12/2026).
+const metLoket = /loket/i.test(`${r.kanaal || ""} ${r.platform || ""}`);
+const metUitleen = u.uitleendienst === "ja";
+const extraDesc = ["Termijn", metLoket && "evenementenloket", metUitleen && "uitleendienst"].filter(Boolean).join(", ");
 const desc = algTxt
-  ? `Een evenement in ${g}? Vraag het minstens ${algTxt} op voorhand aan${platform ? ` via ${platform}` : ""}. Bereken je deadline en laat ons het dossier opmaken en indienen.`
+  ? `Evenement in ${g}: minstens ${algTxt} vooraf aanvragen${platform ? `, via ${platform}` : ""}. ${extraDesc} en wat je nodig hebt. Wij dienen je aanvraag in.`
   : `Een evenement in ${g}? ${g} publiceert geen vaste termijn: wij rekenen met de strengste termijn in de provincie en vragen het na. Laat ons het dossier opmaken en indienen.`;
 
 // Termijnen
