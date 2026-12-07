@@ -9816,7 +9816,7 @@
    }
   ],
   "termijnTekst": "Website: meeste evenementen (eetdag, dansavond, schoolfeest) minstens 8 weken vooraf; grotere evenementen of evenementen met verhoogd veiligheidsrisico (wielerwedstrijd, kampioenschap, fuif) minstens 12 weken vooraf. Evenementengids 2025: minimum 2 maanden voor de dag van het evenement (te laat = onontvankelijk); wielerwedstrijd ten minste drie maanden vooraf.",
-  "note": "Tegenstrijdige bronnen: webpagina (8/12 weken) vs. evenementengids 2025 (2 maanden; wielerwedstrijd 3 maanden). Strengste genomen: standaard 2 maanden, fuif/groot 12 weken, wielerwedstrijd 3 maanden. De evenementengids 2026 (.docx) kon niet gelezen worden. Het loket bepaalt automatisch of een melding volstaat of een toelating nodig is. Retributiereglement bij aanvragen evenementen 2026-2031 bestaat (niet gelezen). Elektronische infoborden: bericht bij voorkeur 2 weken vooraf (dienst Communicatie). Plakborden: affiches minstens 1 week vooraf binnenbrengen, max. 4 weken vooraf opgehangen.",
+  "note": "Tegenstrijdige bronnen: webpagina (8/12 weken) vs. evenementengids 2025 (2 maanden; wielerwedstrijd 3 maanden). Strengste genomen: standaard 2 maanden, fuif/groot 12 weken, wielerwedstrijd 3 maanden. De evenementengids 2026 (.docx) kon niet gelezen worden. Het loket bepaalt automatisch of een melding volstaat of een toelating nodig is. Retributiereglement bij aanvragen evenementen 2026-2031 bestaat (niet gelezen). Elektronische infoborden: bericht bij voorkeur 2 weken vooraf (dienst Communicatie). Plakborden: affiches minstens 1 week vooraf binnenbrengen, max. 4 weken vooraf opgehangen. Privéfeest op uitnodiging op privéterrein: niet officieel aan te vragen of te melden, melden wel aangemoedigd; geen andere criteria; de gemeente werkt nog een nieuwe procedure uit, timing onduidelijk (mail Coördinator Vrije Tijd, 7/12/2026).",
   "platform": "Eaglebe",
   "kanaal": "Online via het Digitaal Evenementenloket op Eaglebe (account aanmaken, bij verenigingen met algemeen mailadres), documenten toevoegen en indienen.",
   "link": "https://app.eaglebe.com/auth/start",
@@ -9826,7 +9826,8 @@
    "https://www.hulshout.be/nl/vrije-tijd/evenementen/evenementenloket",
    "https://www.hulshout.be/nl/vrije-tijd/evenementen/materiaal-lenen",
    "https://hulshout.be/sites/default/files/public/Vrije%20Tijd/Evenementen/2025-EVENEMENTENGIDS.pdf",
-   "https://www.hulshout.be/sites/default/files/public/Vrije%20Tijd/Reglementen/Evenementen_uitleenmaterialen_Reglement.pdf"
+   "https://www.hulshout.be/sites/default/files/public/Vrije%20Tijd/Reglementen/Evenementen_uitleenmaterialen_Reglement.pdf",
+   "Mail Coördinator Vrije Tijd Hulshout, 7/12/2026"
   ],
   "bijzonder": [
    {
@@ -9973,7 +9974,21 @@
     "https://hulshout.be/sites/default/files/public/Vrije%20Tijd/Evenementen/2025-EVENEMENTENGIDS.pdf"
    ],
    "zekerheid": "middel"
-  }
+  },
+  "vrijstelling": [
+   {
+    "wat": "een privéfeest op privéterrein",
+    "voorwaarden": {
+     "op_uitnodiging": true,
+     "openbaar_domein": "nee"
+    },
+    "nog_wel": "melden wordt aangemoedigd, bijvoorbeeld met een mail aan de dienst Evenementen",
+    "citaat": "\"Momenteel dienen privéfeesten op privéterrein niet officieel aangevraagd / gemeld te worden.\"",
+    "bron": "Mail Coördinator Vrije Tijd Hulshout, 7/12/2026",
+    "afgeleid": false,
+    "nagekeken": "2026-12-07"
+   }
+  ]
  },
  {
   "gemeente": "Kalmthout",
