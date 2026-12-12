@@ -15,7 +15,7 @@
   color-scheme:light;
 }
 *{box-sizing:border-box}
-html{background:var(--bg)}
+html{background:var(--bg);overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 var(--f-body);font-variant-numeric:tabular-nums;overflow-x:hidden}
 a{color:var(--text)}
 .wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
