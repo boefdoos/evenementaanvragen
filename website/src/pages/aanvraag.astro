@@ -26,9 +26,9 @@ a{color:var(--text)}
 .wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .narrow{max-width:800px}
 h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;font-weight:800;letter-spacing:-.015em}
-h1,h2{text-transform:uppercase;font-stretch:82%;line-height:.96}
+h1,h2{text-transform:uppercase;font-stretch:82%;line-height:1}
 h1{font-size:clamp(38px,6vw,72px)}
-h1 span{display:inline-block;background:var(--groen);padding:.07em .12em .02em;margin-top:.07em;border-radius:.14em}
+h1 span{background:var(--groen);padding:0 .12em;border-radius:.14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 h2{font-size:clamp(26px,3.4vw,40px)}
 p{margin:0}
 .k{font:600 14px/1.2 var(--f-body);color:var(--soft)}
@@ -46,7 +46,6 @@ nav.menu a{color:var(--text);text-decoration:none;font-weight:600;font-size:15px
 nav.menu a:hover{color:var(--text)}
 nav.menu a:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 nav.menu a.go{color:#fff;background:var(--ink);margin-left:6px;padding:10px 20px}
-.markeer,.hero h1 span{display:inline-block;background:var(--groen);padding:.07em .12em .02em;margin-top:.07em;border-radius:.14em}
 .markeer.blauw{background:var(--blauw)}
 .markeer.wit{background:#fff}
 footer.foot{margin-top:96px;padding-block:8px 56px;background:var(--ink);color:#D6D6E8;font-size:15px;border-radius:48px 48px 0 0}
