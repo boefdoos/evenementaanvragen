@@ -30,14 +30,14 @@ import huisstijl from "../huisstijl.css?raw";
     $("acties").appendChild(a); $("acties").hidden = false;
   };
   const datum = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("nl-BE", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-  if (!/^[0-9a-f]{40}$/.test(token)) { zet("Deze link klopt niet", "Kopieer de volledige link uit je mail, of mail ons: thomas@evenementaanvragen.be."); return; }
+  if (!/^[0-9a-f]{40}$/.test(token)) { zet("Deze link klopt niet", "Kopieer de volledige link uit je mail, of mail me: thomas@evenementaanvragen.be."); return; }
   fetch(ENDPOINT + "?herinnering=" + actie + "&token=" + token).then((r) => r.json()).then((j) => {
     if (!j.ok) throw new Error(j.error);
     if (j.status === "afgemeld") {
-      zet("Afgemeld", "Je krijgt geen herinnering, en je adres staat niet meer op onze lijst.");
+      zet("Afgemeld", "Je krijgt geen herinnering, en je adres staat niet meer op mijn lijst.");
       knop("Naar de startpagina", "/", false);
     } else if (j.status === "bevestigd") {
-      zet("Genoteerd", "We mailen je " + (/^\d{4}-\d{2}-\d{2}$/.test(j.herinner_op || "") ? "op " + datum(j.herinner_op) : "twee weken vóór je deadline") +
+      zet("Genoteerd", "Ik mail je " + (/^\d{4}-\d{2}-\d{2}$/.test(j.herinner_op || "") ? "op " + datum(j.herinner_op) : "twee weken vóór je deadline") +
         ", één keer. Wil je de aanvraag nu al uit handen geven? Dat kan meteen.");
       knop("Start je aanvraag", "/aanvraag" + (j.gemeente ? "?gemeente=" + encodeURIComponent(j.gemeente) : ""), true);
       knop("Toch geen herinnering", "/herinnering?afmelden=" + token, false);
@@ -45,7 +45,7 @@ import huisstijl from "../huisstijl.css?raw";
       zet("Deze herinnering bestaat niet meer", "Misschien is ze al verstuurd, afgemeld of verlopen. Vul de termijncheck opnieuw in om een nieuwe te vragen.");
       knop("Naar de termijncheck", "/", true);
     }
-  }).catch(() => zet("Dat lukte niet", "Probeer het straks opnieuw met de link in je mail, of mail ons: thomas@evenementaanvragen.be."));
+  }).catch(() => zet("Dat lukte niet", "Probeer het straks opnieuw met de link in je mail, of mail me: thomas@evenementaanvragen.be."));
 })();
 </script>
 </Basis>

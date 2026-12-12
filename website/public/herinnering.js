@@ -36,10 +36,10 @@ function herinneringBlok(el, info) {
           datum: i.datum, meerdaags: i.meerdaags || "", deadline: iso(new Date(i.deadline)) }) })
         .then(function (r) { return r.json(); })
         .then(function (j) {
-          if (j.ok && j.status === "al_ingeschreven") { m.className = "her-m ok"; m.textContent = "Die herinnering staat al klaar. Je hoort van ons."; return; }
-          if (j.ok) { m.className = "her-m ok"; m.textContent = "Bijna klaar: klik op de link in de mail die we je net stuurden. Niets gekregen? Kijk even bij je spam."; f.email.value = ""; return; }
+          if (j.ok && j.status === "al_ingeschreven") { m.className = "her-m ok"; m.textContent = "Die herinnering staat al klaar. Je hoort van mij."; return; }
+          if (j.ok) { m.className = "her-m ok"; m.textContent = "Bijna klaar: klik op de link in de mail die ik je net stuurde. Niets gekregen? Kijk even bij je spam."; f.email.value = ""; return; }
           var uitleg = { "ongeldig e-mailadres": "Dat e-mailadres klopt niet helemaal.", "te kort dag": "Je deadline is te dichtbij voor een herinnering.", "even geduld": "Je vroeg al enkele herinneringen. Probeer het later opnieuw." }[j.error];
-          throw new Error(uitleg || "Dat lukte niet. Probeer het later opnieuw, of mail ons: thomas@evenementaanvragen.be.");
+          throw new Error(uitleg || "Dat lukte niet. Probeer het later opnieuw, of mail me: thomas@evenementaanvragen.be.");
         })
         .catch(function (err) { m.className = "her-m fout"; m.textContent = err && err.message && !/fetch|json|network/i.test(err.message) ? err.message : "Dat lukte niet. Probeer het later opnieuw."; })
         .then(function () { knop.disabled = false; });
@@ -51,8 +51,8 @@ function herinneringBlok(el, info) {
   if (el._sleutel !== sleutel) { var m2 = el.querySelector(".her-m"); m2.textContent = ""; m2.className = "her-m"; el._sleutel = sleutel; }
   var op = new Date(info.deadline); op.setDate(op.getDate() - HER_DAGEN_VOOR);
   var t = el.querySelector(".her-t");
-  t.textContent = "We mailen je één keer, op " + op.toLocaleDateString("nl-BE", { weekday: "long", day: "numeric", month: "long" }) +
-    " (twee weken vóór je deadline), met een link naar onze dienst. ";
+  t.textContent = "Ik mail je één keer, op " + op.toLocaleDateString("nl-BE", { weekday: "long", day: "numeric", month: "long" }) +
+    " (twee weken vóór je deadline), met een link naar mijn dienst. ";
   var a = document.createElement("a"); a.href = "/privacy#herinnering"; a.textContent = "Privacy"; t.appendChild(a);
   el._info = info;
   el.hidden = false;

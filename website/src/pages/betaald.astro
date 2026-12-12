@@ -30,7 +30,7 @@ import huisstijl from "../huisstijl.css?raw";
     </svg>
     <div class="k">Dossier <span id="dos">–</span></div>
     <h1 id="kop" style="font-size:clamp(28px,4vw,40px);margin-top:12px">Even kijken…</h1>
-    <p class="lead" id="tekst" style="margin-top:14px">We vragen je betaling op.</p>
+    <p class="lead" id="tekst" style="margin-top:14px">Ik vraag je betaling op.</p>
     <div class="cta" id="acties" hidden></div>
   </div>
 </div></section>
@@ -41,21 +41,21 @@ import huisstijl from "../huisstijl.css?raw";
   const id = new URLSearchParams(location.search).get("id") || "";
   const $ = (x) => document.getElementById(x);
   const zet = (kop, tekst) => { $("kop").textContent = kop; $("tekst").textContent = tekst; };
-  if (!/^EV-\d{6}-[0-9A-F]{4}$/.test(id)) { zet("Onbekend dossier", "Deze link klopt niet. Mail ons gerust: thomas@evenementaanvragen.be."); return; }
+  if (!/^EV-\d{6}-[0-9A-F]{4}$/.test(id)) { zet("Onbekend dossier", "Deze link klopt niet. Mail me gerust: thomas@evenementaanvragen.be."); return; }
   $("dos").textContent = id;
   let pogingen = 0;
   function vraag() {
     fetch(ENDPOINT + "?status=" + encodeURIComponent(id)).then((r) => r.json()).then((j) => {
       if (!j.ok) throw new Error(j.error);
       if (j.status === "betaald") {
-        zet("", "Wij maken je dossier op, vragen het materiaal aan en dienen alles op tijd in. Je krijgt een mail zodra je aanvraag bij de gemeente ligt.");
+        zet("", "Ik maak je dossier op, vraag het materiaal aan en dien alles op tijd in. Je krijgt een mail zodra je aanvraag bij de gemeente ligt.");
         $("kop").innerHTML = "Betaald. <span>Tijd voor koffie.</span>";
         document.querySelector(".panel").classList.add("klaar");
       } else if (j.status === "open" && pogingen < 4) {
         // Mollie meldt een betaling soms enkele seconden later.
-        pogingen++; zet("Even kijken…", "Je betaling is nog niet bevestigd. We proberen opnieuw."); setTimeout(vraag, 3000);
+        pogingen++; zet("Even kijken…", "Je betaling is nog niet bevestigd. Ik probeer opnieuw."); setTimeout(vraag, 3000);
       } else if (j.status === "open") {
-        zet("Nog niet betaald", "We zien nog geen betaling. Probeer het opnieuw met de knop hieronder of de link in je mail.");
+        zet("Nog niet betaald", "Ik zie nog geen betaling. Probeer het opnieuw met de knop hieronder of de link in je mail.");
         if (typeof j.betaalUrl === "string" && /^https:\/\/[\w.-]*mollie\.com\//.test(j.betaalUrl)) {
           const a = document.createElement("a"); a.className = "btn primary"; a.href = j.betaalUrl;
           a.textContent = "Betaal" + (j.bedrag ? " € " + j.bedrag : "") + " →"; $("acties").replaceChildren(a); $("acties").hidden = false;
@@ -63,9 +63,9 @@ import huisstijl from "../huisstijl.css?raw";
       } else if (j.status === "verlopen") {
         zet("Betaallink verlopen", "Er is niets betaald, dus je bent ook niets verschuldigd. Wil je toch verder, vul het formulier dan opnieuw in, zolang de deadline van je gemeente het toelaat.");
       } else {
-        zet("Nog geen betaling nodig", "We kijken eerst de termijn van je gemeente na en sturen je daarna de betaallink.");
+        zet("Nog geen betaling nodig", "Ik kijk eerst de termijn van je gemeente na en stuur je daarna de betaallink.");
       }
-    }).catch(() => zet("Status niet gevonden", "We konden je betaling nu niet opvragen. Je krijgt hoe dan ook een bevestiging per mail."));
+    }).catch(() => zet("Status niet gevonden", "Ik kon je betaling nu niet opvragen. Je krijgt hoe dan ook een bevestiging per mail."));
   }
   vraag();
 })();

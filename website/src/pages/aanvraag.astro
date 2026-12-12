@@ -1,18 +1,22 @@
 ---
 import Basis from "../layouts/Basis.astro";
 ---
-<Basis title="Aanvraag · evenementaanvragen.be" description="Vertel ons over je evenement. Wij berekenen de deadline bij je gemeente, maken het dossier op en dienen het in." home={false} toonStart={false} canonical="/aanvraag">
+<Basis title="Aanvraag · evenementaanvragen.be" description="Vertel me over je evenement. Ik bereken de deadline bij je gemeente, maak het dossier op en dien het in." home={false} toonStart={false} canonical="/aanvraag">
 <style is:inline slot="head">
-/* Zelfde huisstijl als de startpagina: rustig donker, één accentkleur (koraal), verder grijswaarden.
+/* Zelfde huisstijl als de startpagina (affichestijl): wit, nachtblauw, lichtblauw en groen. Deze pagina draagt haar eigen stijlblok.
    Formulier = één smalle kolom; elke sectie is een kaart met een genummerde kop zoals de stappen op de startpagina. */
 :root{
-  --bg:#1a1d2b; --card:#232738; --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
-  --text:#f5f4f2; --soft:#aab0c4; --dim:#7d839a;
-  --accent:#ff5a4e; --sun:#ffc84a;
-  --grad:linear-gradient(95deg,var(--sun),var(--accent));
-  --f-display:"Unbounded", "Arial Black", Arial, sans-serif;
+  --ink:#1A1B4B; --blauw:#8CC8FF; --groen:#5CF29B; --roze:#FF8FD0; --pen:#1F2FD6;
+  --ok:#0B7A3E; --krap:#8A5200; --fout:#C22B1B;
+  --bg:#ffffff; --card:#ffffff; --line:rgba(26,27,75,.20); --line-2:rgba(26,27,75,.50);
+  --text:var(--ink); --soft:#3F4168; --dim:#5E608A;
+  --accent:var(--pen); --sun:var(--krap);
+  --grad:var(--groen);
+  --hoek:28px 22px 30px 20px;
+  --f-display:"Bricolage Grotesque Variable", "Arial Narrow", Arial, sans-serif;
   --f-body:"Instrument Sans", "Segoe UI", Arial, sans-serif;
-  color-scheme:dark;
+  --f-hand:"Caveat", "Segoe Print", cursive;
+  color-scheme:light;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -21,51 +25,71 @@ body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 var(--f-body)
 a{color:var(--text)}
 .wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .narrow{max-width:800px}
-h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;font-weight:600;letter-spacing:-.02em}
-h1{font-size:clamp(30px,4vw,48px);line-height:1.08;font-weight:800}
-h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;font-weight:800;letter-spacing:-.015em}
+h1,h2{text-transform:uppercase;font-stretch:82%;line-height:.96}
+h1{font-size:clamp(38px,6vw,72px)}
+h1 span{display:inline-block;background:var(--groen);padding:.07em .12em .02em;margin-top:.07em;border-radius:.14em}
+h2{font-size:clamp(26px,3.4vw,40px)}
 p{margin:0}
 .k{font:600 14px/1.2 var(--f-body);color:var(--soft)}
 
-/* kop (identiek aan startpagina) */
-header.top{padding-block:22px;border-bottom:1px solid var(--line)}
+/* kop, guirlande en voet: overgenomen uit huisstijl.css (deze pagina laadt dat bestand niet) */
+header.top{padding-block:16px;border-bottom:2px solid var(--ink)}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.mark{display:inline-flex;align-items:baseline;gap:12px;color:var(--soft);text-decoration:none;font:600 13px/1 var(--f-display);letter-spacing:.02em}
-.mark-logo{display:block;height:28px;width:auto}
-@media (max-width:520px){.mark-dom{display:none}}
-.mark-dom b{font-weight:inherit;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mark{display:inline-flex;align-items:baseline;gap:12px;color:var(--text);text-decoration:none;font:600 15px/1 var(--f-body)}
+.mark{align-items:center}
+.mark-logo{display:block;height:28px;width:auto;flex:none}
+@media (max-width:380px){.mark-dom{font-size:13px}}
+.mark-dom b{font-weight:inherit;color:var(--pen)}
 nav.menu{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
-nav.menu a{color:var(--soft);text-decoration:none;font-weight:600;font-size:15px;padding:8px 12px;border-radius:999px}
+nav.menu a{color:var(--text);text-decoration:none;font-weight:600;font-size:15px;padding:8px 12px;border-radius:999px}
+nav.menu a:hover{color:var(--text)}
+nav.menu a:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+nav.menu a.go{color:#fff;background:var(--ink);margin-left:6px;padding:10px 20px}
+.markeer,.hero h1 span{display:inline-block;background:var(--groen);padding:.07em .12em .02em;margin-top:.07em;border-radius:.14em}
+.markeer.blauw{background:var(--blauw)}
+.markeer.wit{background:#fff}
+footer.foot{margin-top:96px;padding-block:8px 56px;background:var(--ink);color:#D6D6E8;font-size:15px;border-radius:48px 48px 0 0}
+main:has(.nacht) + footer.foot{margin-top:0;border-radius:0}
+footer.foot .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:2px solid rgba(255,255,255,.28);padding-top:32px;margin-top:40px}
+main:not(:has(.nacht)) + footer.foot .wrap{border-top:0;margin-top:24px}
+@media (max-width:760px){footer.foot .wrap{grid-template-columns:1fr}}
+footer.foot b{color:#fff;display:block;margin-bottom:6px;font-weight:600}
+footer.foot a{color:#D6D6E8}
+.slinger{overflow:hidden}
+.slinger svg{display:block;width:100%;min-width:960px;height:auto}
+.slinger .gloed{animation:twinkel 2.6s ease-in-out infinite}
+@keyframes twinkel{0%,100%{opacity:.14}50%{opacity:.5}}
+@media (prefers-reduced-motion:reduce){.slinger .gloed{animation:none}}
 nav.menu a:hover{color:var(--text)}
 nav.menu a:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 
 /* intro */
-.intro{padding-block:56px 32px}
-.lead{font-size:18px;color:var(--soft);margin-top:18px;max-width:60ch}
+.intro{padding-block:28px 32px}
+.lead{font-size:19px;color:var(--text);margin-top:24px;max-width:60ch}
 .lead b{color:var(--text);font-weight:600}
 
 /* formulier */
 form{display:flex;flex-direction:column;gap:16px}
-fieldset{border:1px solid var(--line);background:var(--card);border-radius:20px;margin:0;padding:26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 18px;min-width:0}
+fieldset{border:2px solid var(--ink);background:var(--card);border-radius:var(--hoek);margin:0;padding:26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 18px;min-width:0}
 legend{display:contents}
-.sec-head{grid-column:1/-1;display:flex;align-items:baseline;gap:14px;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:2px}
-.sec-title{font:600 19px/1.25 var(--f-display);letter-spacing:-.02em}
+.sec-head{grid-column:1/-1;display:flex;align-items:baseline;gap:14px;padding-bottom:14px;border-bottom:2px solid var(--ink);margin-bottom:2px}
+.sec-title{font:800 26px/1.05 var(--f-display);font-stretch:82%;text-transform:uppercase;letter-spacing:-.01em}
 .full{grid-column:1/-1}
 .field{display:flex;flex-direction:column;gap:7px;min-width:0}
 label,.q{font-weight:600;font-size:15px;color:var(--text)}
 .hint{font-size:14px;color:var(--soft);font-weight:400;line-height:1.5}
-.letop{margin-top:8px;padding:10px 12px;border-radius:10px;background:rgba(255,200,74,.10);border:1px solid rgba(255,200,74,.35);font-size:14px;line-height:1.5;color:var(--text)}
+.letop{margin-top:8px;padding:10px 12px;border-radius:12px;background:rgba(140,200,255,.28);border:1.5px solid var(--ink);font-size:14px;line-height:1.5;color:var(--text)}
 .letop a{color:var(--accent)}
-.req{color:var(--accent)}
-input,select,textarea{font:500 16px/1.3 var(--f-body);color:var(--text);background:var(--bg);border:1px solid var(--line-2);border-radius:10px;padding:12px 14px;width:100%;min-width:0}
+.req{color:var(--fout)}
+input,select,textarea{font:500 16px/1.3 var(--f-body);color:var(--text);background:#fff;border:2px solid var(--ink);border-radius:14px;padding:12px 14px;width:100%;min-width:0}
 /* Overal dezelfde hoogte (Safari tekent select en datum anders) */
 form select,form input:not([type=checkbox]):not([type=radio]):not([type=file]){-webkit-appearance:none;appearance:none;height:48px;line-height:1.2}
-form select{padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23aab0c4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+form select{padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%231A1B4B' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
 form input[type=date]{display:flex;align-items:center}
 form input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
 form input[type=date]::-webkit-datetime-edit{padding:0}
-form input[type=date]::-webkit-calendar-picker-indicator,form input[type=time]::-webkit-calendar-picker-indicator{filter:invert(.75);cursor:pointer}
+form input[type=date]::-webkit-calendar-picker-indicator,form input[type=time]::-webkit-calendar-picker-indicator{cursor:pointer}
 
 input::placeholder,textarea::placeholder{color:var(--dim)}
 select option,select optgroup{background:var(--card);color:var(--text)}
@@ -78,87 +102,85 @@ legend + .yn{border-top:0;padding-top:4px}
 .seg{display:inline-flex;flex-wrap:wrap;gap:6px;justify-self:start}
 .seg label{position:relative;font-weight:600;font-size:14px;cursor:pointer}
 .seg input{position:absolute;opacity:0;pointer-events:none}
-.seg span{display:block;padding:8px 14px;border:1px solid var(--line-2);border-radius:999px;color:var(--soft);transition:background .15s,color .15s,border-color .15s}
-.seg label:hover span{color:var(--text);border-color:var(--soft)}
+.seg span{display:block;padding:8px 16px;border:2px solid var(--ink);border-radius:999px;color:var(--text);background:#fff;transition:background .15s,color .15s,border-color .15s}
+.seg label:hover span{background:var(--blauw)}
 .seg span.meer{display:inline;padding:0;border:0;border-radius:0;background:none;color:inherit;opacity:.65;font-weight:500;margin-left:6px;white-space:nowrap}
-.seg input:checked+span{background:var(--text);color:var(--bg);border-color:var(--text)}
+.seg input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
 .seg input:focus-visible+span{outline:2px solid var(--text);outline-offset:2px}
-.seg label.uitgelicht span,.seg label.uitgelicht:hover span,.seg label.uitgelicht input:checked+span{border-color:var(--accent)}
+.seg label.uitgelicht span{background:var(--groen)}
+.seg label.uitgelicht input:checked+span{background:var(--ink)}
 .vink{margin-top:10px}
 #doclijst .yn{grid-template-columns:minmax(0,1fr)}
 #extravragen{display:grid;gap:16px}
 #extravragen > .yn{margin-block:-14px 0}
 #extravragen label .hint{margin-left:.3em}
 
-.check{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;font-weight:400;font-size:15px;color:var(--soft);line-height:1.5}
-.check input{width:20px;height:20px;margin-top:2px;padding:0;accent-color:var(--accent)}
+.check{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;font-weight:400;font-size:16px;color:var(--text);line-height:1.5}
+.check input{width:20px;height:20px;margin-top:2px;padding:0;accent-color:var(--ink)}
 .volm{display:grid;gap:8px}
-.volmtekst{margin:6px 0 0;padding:16px 18px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--soft);font-size:14px;line-height:1.6;white-space:pre-line;overflow-wrap:anywhere}
+.volmtekst{margin:6px 0 0;padding:16px 18px;border-radius:14px;border:1.5px dashed var(--ink);background:#fff;color:var(--text);font-size:14px;line-height:1.6;white-space:pre-line;overflow-wrap:anywhere}
 
 .mat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
 .matrow{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:12px;align-items:center;font-size:15px}
 .matrow label{font-weight:500;color:var(--soft)}
 .matrow input{padding:9px 12px;text-align:right}
 input[type=file]{padding:10px;font-size:15px;color:var(--soft)}
-input[type=file]::file-selector-button{font:600 14px/1 var(--f-body);background:var(--card);color:var(--text);border:1px solid var(--line-2);border-radius:999px;padding:9px 14px;margin-right:12px;cursor:pointer}
+input[type=file]::file-selector-button{font:600 14px/1 var(--f-body);background:var(--blauw);color:var(--text);border:0;border-radius:999px;padding:9px 14px;margin-right:12px;cursor:pointer}
 
-.note{grid-column:1/-1;border-radius:12px;padding:14px 16px;font-size:15px;color:var(--text);background:rgba(255,90,78,.12);border:1px solid rgba(255,90,78,.35)}
+.note{grid-column:1/-1;border-radius:14px;padding:14px 16px;font-size:15px;color:var(--text);background:rgba(194,43,27,.07);border:2px solid var(--fout)}
 /* termijncheck: zelfde rekenlogica als de startpagina */
-.termijn{grid-column:1/-1;border-radius:12px;padding:16px 18px;border:1px solid var(--line-2);background:var(--bg);display:grid;gap:4px}
+.termijn{grid-column:1/-1;border-radius:22px 18px 24px 16px;padding:18px 20px;border:0;background:var(--blauw);display:grid;gap:4px}
 .termijn .t-kop{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px}
-.termijn .t-kop::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--soft);flex:none}
-.termijn p{font-size:15px;color:var(--soft)}
-.termijn.ok .t-kop::before{background:#5fd39a}
-.termijn.krap .t-kop::before,.termijn.twijfel .t-kop::before{background:var(--sun)}
-.termijn.laat,.termijn.tekort,.termijn.buiten{border-color:rgba(255,90,78,.5);background:rgba(255,90,78,.12)}
-.termijn.laat .t-kop::before,.termijn.tekort .t-kop::before,.termijn.buiten .t-kop::before{background:var(--accent)}
+.termijn .t-kop::before{content:"";width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--soft);flex:none}
+.termijn p{font-size:15px;color:var(--text)}
+.termijn.ok{background:var(--groen)}
+.termijn.ok .t-kop::before{border-color:var(--ok)}
+.termijn.krap .t-kop::before,.termijn.twijfel .t-kop::before{border-color:var(--krap)}
+.termijn.laat,.termijn.tekort,.termijn.buiten{background:#fff;border:2px solid var(--fout)}
+.termijn.laat .t-kop::before,.termijn.tekort .t-kop::before,.termijn.buiten .t-kop::before{border-color:var(--fout);background:var(--fout)}
 .termijn.laat p,.termijn.tekort p,.termijn.buiten p{color:var(--text)}
-.err{color:var(--accent);font-size:15px;font-weight:600}
-.prijs{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding-top:16px;border-top:1px solid var(--line)}
-.prijs b{font:800 28px/1 var(--f-display);letter-spacing:-.03em}
+.err{color:var(--fout);font-size:15px;font-weight:600}
+.prijs{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding-top:16px;border-top:2px dashed var(--ink)}
+.prijs b{font:800 44px/.9 var(--f-display);font-stretch:82%;letter-spacing:-.02em}
 .prijs span{color:var(--soft);font-size:15px}
 .done .btn{text-decoration:none}
 .done-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 #done-betaal{display:grid;gap:14px;margin-top:6px}
 #done-betaal[hidden]{display:none}
-.betaalrij{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 20px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.betaalrij{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:20px 22px;border-radius:22px 18px 24px 16px;background:var(--groen)}
 .bedrag{display:grid;gap:4px}
-.bedrag b{font:800 34px/1 var(--f-display);letter-spacing:-.03em}
+.bedrag b{font:800 56px/.85 var(--f-display);font-stretch:82%;letter-spacing:-.02em}
+.bedrag span{color:var(--text)!important}
 .bedrag span{font-size:14px;color:var(--soft)}
 .done .fijn{font-size:13px;color:var(--dim)}
-.bezig{margin-top:8px;border-radius:20px;padding:32px;background:var(--card);border:1px solid var(--line);display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start}
+.bezig{margin-top:8px;border-radius:var(--hoek);padding:32px;background:var(--blauw);display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start}
 .bezig h2{font-size:clamp(20px,2.4vw,26px)}
-.bezig p{color:var(--soft);margin-top:10px}
-.bezig .fijn{font-size:14px;color:var(--dim)}
-.spin{width:28px;height:28px;margin-top:4px;border-radius:50%;border:3px solid var(--line-2);border-top-color:var(--accent);animation:draai 1s linear infinite}
+.bezig p{color:var(--text);margin-top:10px}
+.bezig .fijn{font-size:14px;color:var(--soft)}
+.spin{width:28px;height:28px;margin-top:4px;border-radius:50%;border:3px solid #fff;border-top-color:var(--ink);animation:draai 1s linear infinite}
 @keyframes draai{to{transform:rotate(360deg)}}
 .intro[hidden] ~ .wrap .done,.intro[hidden] ~ .wrap .bezig{margin-top:48px}
 @media (prefers-reduced-motion:reduce){.spin{animation:none;border-top-color:var(--line-2)}}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 
 .actions{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:8px}
-.btn{display:inline-flex;align-items:center;gap:10px;font:600 16px/1 var(--f-body);padding:16px 24px;border-radius:999px;border:0;cursor:pointer;background:var(--grad);color:#1a1d2b}
+.btn{display:inline-flex;align-items:center;gap:10px;font:700 17px/1 var(--f-body);padding:17px 26px;border-radius:999px;border:2px solid var(--ink);cursor:pointer;background:var(--ink);color:#fff}
 .btn .arr{transition:transform .2s}
 .btn:hover .arr{transform:translateX(3px)}
 .btn[disabled]{opacity:.6;cursor:progress}
-.btn.geblokkeerd{background:var(--card);color:var(--dim);border:1px solid var(--line-2);cursor:not-allowed;opacity:1}
+.btn.geblokkeerd{background:#fff;color:var(--dim);border:2px dashed var(--line-2);cursor:not-allowed;opacity:1}
 .btn:focus-visible{outline:2px solid var(--text);outline-offset:3px}
 .status{font-size:15px;color:var(--soft)}
 
 /* bevestiging */
-.done{margin-top:8px;border-radius:20px;padding:32px;border:1px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--grad) border-box;display:grid;gap:14px}
-.done p{color:var(--soft);max-width:62ch}
-.done code{font:600 15px/1 var(--f-body);color:var(--text);background:var(--bg);border:1px solid var(--line-2);padding:4px 10px;border-radius:999px}
+.done{margin-top:8px;border-radius:var(--hoek);padding:32px;border:2px solid var(--ink);background:#fff;display:grid;gap:14px}
+.done p{color:var(--text);max-width:62ch}
+.done code{font:600 15px/1 var(--f-body);color:var(--text);background:var(--blauw);border:0;padding:4px 10px;border-radius:999px}
 
-footer.foot{padding-block:72px 64px;color:var(--soft);font-size:14px}
-footer.foot .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:1px solid var(--line);padding-top:28px}
-footer.foot b{color:var(--text);display:block;margin-bottom:6px;font-weight:600}
-footer.foot a{color:var(--soft)}
 
-@media (max-width:760px){footer.foot .wrap{grid-template-columns:1fr}}
 @media (max-width:600px){
   .intro{padding-top:36px}
-  fieldset{grid-template-columns:minmax(0,1fr);padding:20px 16px;border-radius:16px}
+  fieldset{grid-template-columns:minmax(0,1fr);padding:20px 16px}
   .yn{grid-template-columns:minmax(0,1fr)}
   .mat{grid-template-columns:minmax(0,1fr)}
 }
@@ -166,28 +188,28 @@ footer.foot a{color:var(--soft)}
 
 /* stappen */
 .stappen{list-style:none;margin:0 0 6px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.stappen button{width:100%;text-align:left;background:none;border:0;border-top:3px solid var(--line-2);padding:10px 0 0;color:var(--dim);font:600 13px/1.3 var(--f-body);cursor:pointer}
+.stappen button{width:100%;text-align:left;background:none;border:0;border-top:5px solid var(--line);padding:10px 0 0;color:var(--dim);font:600 13px/1.3 var(--f-body);cursor:pointer}
 .stappen button:disabled{cursor:default}
 .stappen .nr{display:block;font-size:12px;font-weight:500}
-.stappen li.klaar button{border-color:var(--soft);color:var(--soft)}
-.stappen li[aria-current="step"] button{border-color:var(--accent);color:var(--text)}
+.stappen li.klaar button{border-color:var(--groen);color:var(--text)}
+.stappen li[aria-current="step"] button{border-color:var(--ink);color:var(--text)}
 .stappen button:focus-visible{outline:2px solid var(--text);outline-offset:3px}
 .stap{display:flex;flex-direction:column;gap:16px}
 .stap-h{font:600 15px/1.3 var(--f-body);color:var(--soft);letter-spacing:0;margin:10px 0 0}
 .stap-h:focus{outline:none}
 .stapnav{display:flex;justify-content:space-between;align-items:center;gap:12px 16px;flex-wrap:wrap;margin-top:8px}
 .stapnav .rechts{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-left:auto}
-.terug{background:none;border:1px solid var(--line-2);color:var(--text);border-radius:999px;padding:15px 20px;font:600 15px/1 var(--f-body);cursor:pointer}
-.terug:hover{border-color:var(--soft)}
+.terug{background:#fff;border:2px solid var(--ink);color:var(--text);border-radius:999px;padding:15px 22px;font:600 15px/1 var(--f-body);cursor:pointer}
+.terug:hover{background:var(--blauw)}
 .terug:focus-visible{outline:2px solid var(--text);outline-offset:3px}
-.gembox{grid-column:1/-1;border-radius:12px;padding:16px 18px;border:1px solid var(--line-2);background:var(--bg)}
+.gembox{grid-column:1/-1;border-radius:18px 22px 16px 24px;padding:18px 20px;border:0;background:var(--blauw)}
 .gembox .t-kop{font-weight:600;font-size:16px}
-.gembox ul{margin:8px 0 0;padding-left:20px;color:var(--soft);font-size:15px}
+.gembox ul{margin:8px 0 0;padding-left:20px;color:var(--text);font-size:15px}
 .gembox li{margin:3px 0}
-.gembox.vrij{border-color:var(--accent)}
-.gembox.vrij p{margin:8px 0 0;color:var(--soft);font-size:15px}
+.gembox.vrij{background:var(--groen)}
+.gembox.vrij p{margin:8px 0 0;color:var(--text);font-size:15px}
 .gembox.vrij a{color:var(--text)}
-.info{grid-column:1/-1;border-radius:12px;padding:14px 16px;font-size:15px;color:var(--soft);background:var(--bg);border:1px solid var(--line)}
+.info{grid-column:1/-1;border-radius:14px;padding:14px 16px;font-size:15px;color:var(--text);background:#fff;border:1.5px dashed var(--ink)}
 .info b{color:var(--text);font-weight:600}
 .overzicht{grid-column:1/-1;margin:0;display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) auto;gap:10px 16px;font-size:15px}
 .overzicht dt{color:var(--soft)}
@@ -198,34 +220,34 @@ footer.foot a{color:var(--soft)}
   .overzicht{grid-template-columns:minmax(0,1fr) auto}
   .overzicht dt{grid-column:1/-1;margin-top:6px}
 }
-.volzet{margin:8px 0 40px;padding:24px;border:1px solid var(--line-2);border-radius:16px}
+.volzet{margin:8px 0 40px;padding:28px;border:0;background:var(--blauw);border-radius:var(--hoek)}
 .volzet h2{margin:0 0 10px}
 .volzet form{display:flex;flex-direction:row;gap:8px;margin-top:16px}
-.volzet input[type=email]{flex:1;min-width:0;font:500 16px/1.2 var(--f-body);height:48px;padding:12px 14px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg);color:var(--text)}
+.volzet input[type=email]{flex:1;min-width:0;font:500 16px/1.2 var(--f-body);height:48px;padding:12px 14px;border-radius:14px;border:2px solid var(--ink);background:#fff;color:var(--text)}
 .volzet .btn{height:48px;padding:0 20px;flex:none}
 .her-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.wl-m{margin:10px 0 0;font-size:14px}.wl-m:empty{display:none}.wl-m.fout{color:#ff8a80}
+.wl-m{margin:10px 0 0;font-size:14px}.wl-m:empty{display:none}.wl-m.fout{color:var(--fout)}
 .wl-fijn{font-size:13px;color:var(--dim);margin:12px 0 0}.wl-fijn a{color:inherit}
 @media (max-width:420px){.volzet form{flex-direction:column}}
 </style>
 <main>
 <section class="intro" id="intro"><div class="wrap narrow">
-  <h1>Vertel ons over <span>je evenement.</span></h1>
-  <p class="lead">Vijf korte stappen, samen een tiental minuten. Daarna nemen wij het over: dossier opmaken, materiaal aanvragen en indienen bij je gemeente. Weet je iets nog niet? Kies <b>weet niet</b>. Wij zoeken uit wat je gemeente echt vraagt, en komen hoogstens één keer bij je terug met wat we nog nodig hebben.</p>
+  <h1>Vertel me over <span>je evenement.</span></h1>
+  <p class="lead">Vijf korte stappen, samen een tiental minuten. Daarna neem ik het over: dossier opmaken, materiaal aanvragen en indienen bij je gemeente. Weet je iets nog niet? Kies <b>weet niet</b>. Ik zoek uit wat je gemeente echt vraagt, en kom hoogstens één keer bij je terug met wat ik nog nodig heb.</p>
 </div></section>
 
 <div class="wrap narrow">
   <!-- Testfase volzet (Plafond.gs, 25/11/2026): getoond als het script "volzet" meldt. -->
   <section id="volzet" class="volzet" hidden aria-live="polite">
     <h2>De testfase is volzet.</h2>
-    <p>We nemen tijdens de testfase maar een beperkt aantal aanvragen tegelijk aan, zodat elke aanvraag de aandacht krijgt die ze verdient. Laat je e-mailadres achter: zodra er plaats is, mailen we je één keer.</p>
+    <p>Ik neem tijdens de testfase maar een beperkt aantal aanvragen tegelijk aan, zodat elke aanvraag de aandacht krijgt die ze verdient. Laat je e-mailadres achter: zodra er plaats is, mail ik je één keer.</p>
     <form id="wachtlijst" novalidate>
       <input type="email" name="email" autocomplete="email" inputmode="email" placeholder="jouw@mailadres.be" aria-label="Je e-mailadres" required>
       <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="her-hp">
       <button class="btn" type="submit">Zet me op de lijst</button>
     </form>
     <p class="wl-m" role="status"></p>
-    <p class="wl-fijn">Je deadline blijft wel van jou. Hoeveel tijd je nog hebt, zie je in de gratis <a href="/">termijncheck</a>. Je adres wissen we zodra we je gemaild hebben, en ten laatste na drie maanden. <a href="/privacy#wachtlijst">Privacy</a></p>
+    <p class="wl-fijn">Je deadline blijft wel van jou. Hoeveel tijd je nog hebt, zie je in de gratis <a href="/">termijncheck</a>. Je adres wis ik zodra ik je gemaild heb, en ten laatste na drie maanden. <a href="/privacy#wachtlijst">Privacy</a></p>
   </section>
   <ol class="stappen" id="stappen" aria-label="Stappen van de aanvraag"></ol>
 
@@ -238,7 +260,7 @@ footer.foot a{color:var(--soft)}
         <div class="field"><label for="gemeente">Gemeente <span class="req">*</span></label><select id="gemeente" name="gemeente" data-label="Gemeente" required><option value="">Kies…</option></select></div>
         <div class="field"><label for="type">Soort evenement <span class="req">*</span></label>
           <select id="type" name="type" required><option value="">Kies…</option>
-            <option value="fuif">Fuif of party</option><option value="concert">Concert of festival</option><option value="buurtfeest">Buurtfeest of straatfeest</option><option value="eetfestijn">Eetfestijn</option><option value="markt">Markt of rommelmarkt</option><option value="braderij">Braderij</option><option value="kermis">Kermis</option><option value="stoet">Stoet of optocht (nog niet in ons aanbod)</option><option value="sport">Sportevenement</option><option value="wielerwedstrijd">Wielerwedstrijd (nog niet in ons aanbod)</option><option value="schoolfeest">Schoolfeest</option><option value="tentoonstelling">Tentoonstelling</option><option value="andere">Iets anders</option>
+            <option value="fuif">Fuif of party</option><option value="concert">Concert of festival</option><option value="buurtfeest">Buurtfeest of straatfeest</option><option value="eetfestijn">Eetfestijn</option><option value="markt">Markt of rommelmarkt</option><option value="braderij">Braderij</option><option value="kermis">Kermis</option><option value="stoet">Stoet of optocht (nog niet in mijn aanbod)</option><option value="sport">Sportevenement</option><option value="wielerwedstrijd">Wielerwedstrijd (nog niet in mijn aanbod)</option><option value="schoolfeest">Schoolfeest</option><option value="tentoonstelling">Tentoonstelling</option><option value="andere">Iets anders</option>
           </select></div>
         <div class="field"><label for="startdatum"><span id="startlabel">Datum</span> <span class="req">*</span></label><input id="startdatum" name="startdatum" type="date" required></div>
         <div class="field"><label for="bezoekers">Aanwezigen tegelijk <span class="req">*</span></label><input id="bezoekers" name="bezoekers" type="number" min="1" step="1" inputmode="numeric" required><span class="hint">Op het drukste moment: publiek, medewerkers en artiesten samen.</span></div>
@@ -296,7 +318,7 @@ footer.foot a{color:var(--soft)}
         <div class="field full" id="odwrap" hidden>
           <label for="od_zone">Wat komt er op straat, stoep of plein, en waar precies? <span class="hint">(zo goed als je kan)</span></label>
           <input id="od_zone" name="od_zone" placeholder="bv. bar en 10 tafels op de stoep voor nr. 12, of de straat dicht tussen nr. 2 en 20">
-          <div class="hint">Je hoeft geen grenzen of oppervlaktes te kennen. Wij duiden het stuk aan op de kaart van de gemeente.</div>
+          <div class="hint">Je hoeft geen grenzen of oppervlaktes te kennen. Ik duid het stuk aan op de kaart van de gemeente.</div>
         </div>
         <div class="field" id="tentwrap" hidden>
           <label for="tent_afmetingen">Afmetingen tent(en) <span class="hint">(lengte × breedte in meter)</span></label>
@@ -355,7 +377,7 @@ footer.foot a{color:var(--soft)}
         <p class="info" id="plannote" hidden></p>
         <div class="field full" id="zaalwrap" hidden>
           <div class="q" id="q_zaalplan">Heeft de zaal een eigen grondplan of evacuatieplan?</div>
-          <div class="hint">Vraag het aan de uitbater. Daarop teken je jouw opstelling in onze plantekenaar en wij kijken ze na; dat is wat de brandweer meestal vraagt.</div>
+          <div class="hint">Vraag het aan de uitbater. Daarop teken je jouw opstelling in mijn plantekenaar en ik kijk ze na; dat is wat de brandweer meestal vraagt.</div>
           <div class="seg" role="radiogroup" aria-labelledby="q_zaalplan">
             <label><input type="radio" id="zp_0" name="zaal_grondplan" value="ja"><span>ja, ik voeg het toe</span></label>
             <label><input type="radio" id="zp_1" name="zaal_grondplan" value="nee"><span>nee</span></label>
@@ -364,7 +386,7 @@ footer.foot a{color:var(--soft)}
         </div>
         <div class="field full">
           <div class="q" id="q_plan">Hoe bezorg je je plan?</div>
-          <div class="hint">Het inplantingsplan toont op schaal hoe alles op je terrein staat (tent, podium, bar, toiletten, doorgang voor hulpdiensten). Het grondplan toont één tent of zaal in detail (deuren, uitgangen, blustoestellen). Een duidelijke schets of foto volstaat om te starten. Geen plan? Dan teken je het na je betaling stap voor stap in onze plantekenaar, die meteen de eisen van de brandweer controleert. Wij kijken het na. Dat zit altijd in de prijs.</div>
+          <div class="hint">Het inplantingsplan toont op schaal hoe alles op je terrein staat (tent, podium, bar, toiletten, doorgang voor hulpdiensten). Het grondplan toont één tent of zaal in detail (deuren, uitgangen, blustoestellen). Een duidelijke schets of foto volstaat om te starten. Geen plan? Dan teken je het na je betaling stap voor stap in mijn plantekenaar, die meteen de eisen van de brandweer controleert. Ik kijk het na. Dat zit altijd in de prijs.</div>
           <div class="seg" role="radiogroup" aria-labelledby="q_plan">
             <label><input type="radio" id="plan_0" name="inplantingsplan" value="bijgevoegd"><span>Ik voeg het toe</span></label>
             <label class="uitgelicht"><input type="radio" id="plan_1" name="inplantingsplan" value="hulp nodig"><span>Ik teken het in de plantekenaar</span></label>
@@ -379,7 +401,7 @@ footer.foot a{color:var(--soft)}
       </fieldset>
       <fieldset id="documenten">
         <legend><div class="sec-head"><span class="sec-title">Documenten</span></div></legend>
-        <p class="hint" style="margin:0;grid-column:1/-1;max-width:none">Gemeenten vragen deze documenten vaak, soms pas na de aanvraag. Voeg toe wat je al hebt; de rest mag later, dan zetten we het met een datum op je lijst.</p>
+        <p class="hint" style="margin:0;grid-column:1/-1;max-width:none">Gemeenten vragen deze documenten vaak, soms pas na de aanvraag. Voeg toe wat je al hebt; de rest mag later, dan zet ik het met een datum op je lijst.</p>
         <div id="doclijst" class="full"></div>
         <div class="field full">
           <label for="doc_andere_file">Andere nuttige documenten <span class="hint">(optioneel, bv. flyer, draaiboek, grondplan van de zaal)</span></label>
@@ -390,7 +412,7 @@ footer.foot a{color:var(--soft)}
         <legend><div class="sec-head"><span class="sec-title">Materiaal</span></div></legend>
         <p class="info" id="matnote" hidden></p>
         <div class="yn" id="matyn">
-          <div><div class="q" id="q_materiaal">Materiaal lenen van de gemeente?</div><div class="hint">We vragen alles in één keer aan, met wat marge, zodat er achteraf niets bij moet. Wat de gemeente niet uitleent of niet aan jou uitleent, moet je zelf huren. Dat laten we je weten vóór we indienen.</div></div>
+          <div><div class="q" id="q_materiaal">Materiaal lenen van de gemeente?</div><div class="hint">Ik vraag alles in één keer aan, met wat marge, zodat er achteraf niets bij moet. Wat de gemeente niet uitleent of niet aan jou uitleent, moet je zelf huren. Dat laat ik je weten vóór ik indien.</div></div>
           <div class="seg" role="radiogroup" aria-labelledby="q_materiaal">
             <label><input type="radio" id="materiaal_0" name="materiaal" value="ja"><span>ja</span></label>
             <label><input type="radio" id="materiaal_1" name="materiaal" value="nee"><span>nee</span></label>
@@ -435,7 +457,7 @@ footer.foot a{color:var(--soft)}
             </div>
           </div>
         </div>
-        <div class="field full"><label for="opmerkingen">Nog iets dat we moeten weten?</label><textarea id="opmerkingen" name="opmerkingen"></textarea></div>
+        <div class="field full"><label for="opmerkingen">Nog iets dat ik moet weten?</label><textarea id="opmerkingen" name="opmerkingen"></textarea></div>
         <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
       </fieldset>
 
@@ -445,7 +467,7 @@ footer.foot a{color:var(--soft)}
         <label class="check" for="toestemming_privacy"><input type="checkbox" id="toestemming_privacy" name="toestemming_privacy" required><span>Ik ga akkoord met de <a href="/voorwaarden" target="_blank" rel="noopener">algemene voorwaarden</a> en las de <a href="/privacy" target="_blank" rel="noopener">privacyverklaring</a>. <span class="req">*</span></span></label>
         <div class="full volm">
           <div class="q">Volmacht</div>
-          <div class="hint">Zo mogen we de aanvraag in jouw naam indienen. Je hoeft niets af te drukken of op te sturen: je getypte naam en het vinkje gelden als handtekening. Je krijgt een kopie per mail.</div>
+          <div class="hint">Zo mag ik de aanvraag in jouw naam indienen. Je hoeft niets af te drukken of op te sturen: je getypte naam en het vinkje gelden als handtekening. Je krijgt een kopie per mail.</div>
           <blockquote id="volmachttekst" class="volmtekst"></blockquote>
         </div>
         <div class="field"><label for="volmacht_naam">Volledige naam van wie tekent <span class="req">*</span></label><input id="volmacht_naam" name="volmacht_naam" autocomplete="name" required></div>
@@ -454,7 +476,7 @@ footer.foot a{color:var(--soft)}
         <label class="check" for="herroeping" id="herroepwrap" hidden><input type="checkbox" id="herroeping" name="herroeping" value="ja" disabled><span>Ik vraag om meteen te starten. Ik weet dat ik mijn herroepingsrecht verlies zodra de aanvraag volledig is ingediend. <span class="req">*</span></span></label>
         <div class="full" id="betalerwrap" hidden>
           <div class="yn">
-            <div><div class="q" id="q_betaler">Wie betaalt?</div><div class="hint">Regelt iemand anders de betaling, zoals de penningmeester of de boekhouding? Dan sturen wij het betaalverzoek rechtstreeks naar die persoon, met jou in kopie.</div></div>
+            <div><div class="q" id="q_betaler">Wie betaalt?</div><div class="hint">Regelt iemand anders de betaling, zoals de penningmeester of de boekhouding? Dan stuur ik het betaalverzoek rechtstreeks naar die persoon, met jou in kopie.</div></div>
             <div class="seg" role="radiogroup" aria-labelledby="q_betaler">
               <label><input type="radio" id="betaler_0" name="betaler" value="ik" checked><span>ik</span></label>
               <label><input type="radio" id="betaler_1" name="betaler" value="anders"><span>iemand anders</span></label>
@@ -476,7 +498,7 @@ footer.foot a{color:var(--soft)}
   <section class="bezig" id="bezig" hidden aria-live="polite">
     <div class="spin" aria-hidden="true"></div>
     <div>
-      <h2>Even geduld, we zetten je aanvraag klaar.</h2>
+      <h2>Even geduld, ik zet je aanvraag klaar.</h2>
       <p id="bezig-stap">Gegevens veilig opslaan…</p>
       <p class="fijn">Dit duurt meestal 5 tot 15 seconden. Sluit deze pagina niet.</p>
     </div>
@@ -484,13 +506,13 @@ footer.foot a{color:var(--soft)}
 
   <section class="done" id="done" hidden>
     <div class="done-top"><span class="k">Aanvraag ontvangen</span><code id="dossierid">–</code></div>
-    <h2 id="done-kop">Bedankt, we hebben alles.</h2>
+    <h2 id="done-kop">Bedankt, ik heb alles.</h2>
     <div id="done-betaal" hidden>
       <div class="betaalrij">
         <div class="bedrag"><b id="betaalbedrag">€ 35</b><span id="betaalformule"></span></div>
         <a class="btn" id="betaallink" href="#">Betalen <span class="arr" aria-hidden="true">→</span></a>
       </div>
-      <p>Na je betaling nemen wij het over. Binnen enkele minuten krijg je een mail met je volmacht en wat er nu gebeurt. Betaal je liever later, dan staat de betaallink binnen een kwartier in je mailbox.</p>
+      <p>Na je betaling neem ik het over. Binnen enkele minuten krijg je een mail met je volmacht en wat er nu gebeurt. Betaal je liever later, dan staat de betaallink binnen een kwartier in je mailbox.</p>
       <p class="fijn">Bancontact of kaart, veilig via Mollie.</p>
     </div>
     <p id="done-eigen" hidden>Geen betaling nodig. De betaalmail met de volmacht is onderweg, en de geplande taak verwerkt het dossier zoals een betaald dossier. <a id="eigen-plan" hidden>Open de plantekenaar</a></p>
@@ -498,7 +520,7 @@ footer.foot a{color:var(--soft)}
       <p id="done-betaler-tekst"></p>
       <p class="fijn">Toch liever zelf betalen? <a id="zelfbetalen" href="#">Dat kan hier</a>.</p>
     </div>
-    <p id="done-navraag" hidden>We kijken eerst de termijn van je gemeente na. Binnen twee werkdagen krijg je je deadline en een betaallink. Een bevestiging staat al in je mailbox.</p>
+    <p id="done-navraag" hidden>Ik kijk eerst de termijn van je gemeente na. Binnen twee werkdagen krijg je je deadline en een betaallink. Een bevestiging staat al in je mailbox.</p>
   </section>
 </div>
 </main>
@@ -655,7 +677,7 @@ function pasAan() {
   // Materiaal: niet vragen waar de gemeente niet (aan jou) uitleent; enkel materiaal tonen dat ze niet uitdrukkelijk weigert.
   const geen = geenUitleen(), mn = document.getElementById("matnote");
   document.getElementById("matyn").hidden = !!geen;
-  if (geen) { document.getElementById("materiaal_1").checked = true; mn.innerHTML = "<b>" + esc(gem) + " " + geen + ".</b> Heb je toch iets nodig, zoals nadars of tafels, dan huur je het zelf. Zet het gerust bij de opmerkingen, dan nemen we het mee in je overzicht."; }
+  if (geen) { document.getElementById("materiaal_1").checked = true; mn.innerHTML = "<b>" + esc(gem) + " " + geen + ".</b> Heb je toch iets nodig, zoals nadars of tafels, dan huur je het zelf. Zet het gerust bij de opmerkingen, dan neem ik het mee in je overzicht."; }
   mn.hidden = !geen;
   const cat = u.catalogus || {};
   ml.querySelectorAll(".matrow").forEach(rw => { const weg = cat[rw.dataset.k] === "nee"; rw.hidden = weg; if (weg) rw.querySelector("input").value = ""; });
@@ -780,7 +802,7 @@ function pasVerplichtToe() {
   bt.textContent = lijst.has("bezoekers_totaal") ? "(een schatting volstaat)" : "(als je het weet)";
   const ph = document.getElementById("praktischhint");
   ph.textContent = PRAKTISCH.some(([k]) => lijst.has(k)) || ["bewaking", "ehbo"].some(k => lijst.has(k))
-    ? "Het aanvraagformulier van " + veld("gemeente") + " vraagt dit verplicht, dus we hebben overal een antwoord nodig. Weet je iets nog niet, vraag het dan even na: wat je invult, blijft bewaard zolang dit venster open is."
+    ? "Het aanvraagformulier van " + veld("gemeente") + " vraagt dit verplicht, dus ik heb overal een antwoord nodig. Weet je iets nog niet, vraag het dan even na: wat je invult, blijft bewaard zolang dit venster open is."
     : PRAKTISCH_HINT;
 }
 // Leesbare zin over de plannen, bv. "Brugge vraagt een inplantingsplan. Voor de zaal heb je daarnaast een grondplan nodig."
@@ -833,7 +855,7 @@ function toonVrijstelling() {
   if (!lijst.length && r && !Array.isArray(r.vrijstelling) && gekozen("op_uitnodiging") === "ja" && veld("openbaar_domein") === "nee"
       && veld("locatie_soort") === "zaal" && gekozen("verkeer") !== "ja") {
     box.innerHTML = '<div class="t-kop">Misschien heb je geen aanvraag nodig</div>' +
-      '<p>Voor een besloten feest binnen, enkel voor genodigden of leden, is meestal geen aanvraag bij de gemeente nodig. Wat ' + esc(r.gemeente) + ' hierover precies zegt, hebben we niet nagekeken. Huur je een zaal van de gemeente, of verkoop je sterke drank, dan kan de gemeente wel iets vragen.</p>' +
+      '<p>Voor een besloten feest binnen, enkel voor genodigden of leden, is meestal geen aanvraag bij de gemeente nodig. Wat ' + esc(r.gemeente) + ' hierover precies zegt, heb ik niet nagekeken. Huur je een zaal van de gemeente, of verkoop je sterke drank, dan kan de gemeente wel iets vragen.</p>' +
       '<p>Twijfel je, of wil je toch zekerheid? Ga gewoon verder.</p>';
     box.hidden = false; return;
   }
@@ -844,7 +866,7 @@ function toonVrijstelling() {
     '<p>' + esc(r.gemeente) + ' vraagt geen aanvraag voor: ' + esc(v.wat.charAt(0).toLowerCase() + v.wat.slice(1)) +
     '.' + (nog.length ? (nog.length > 1 ? ' Voorwaarden: ' : ' Voorwaarde: ') + esc(nog.join("; ")) + '.' : '') +
     (v.nog_wel ? ' Let op: ' + esc(v.nog_wel) + (/[.!?]$/.test(v.nog_wel) ? '' : '.') : '') + '</p>' +
-    '<p>Klopt dat voor jouw evenement, dan hoef je niets aan te vragen en ook ons niets te betalen. Twijfel je, of wil je toch zekerheid? Ga gewoon verder.</p>' +
+    '<p>Klopt dat voor jouw evenement, dan hoef je niets aan te vragen en ook mij niets te betalen. Twijfel je, of wil je toch zekerheid? Ga gewoon verder.</p>' +
     (/^https:\/\//.test(bron) ? '<p class="fijn"><a href="' + esc(bron) + '" target="_blank" rel="noopener">Bron: gemeente ' + esc(r.gemeente) + '</a></p>' : '');
   box.hidden = false;
 }
@@ -856,18 +878,18 @@ function toonGembox() {
   const li = [];
   // Beschrijven onze regels enkel de procedure in open lucht, dan beloven we geen kanaal voor een zaal.
   const zaalOnzeker = veld("locatie_soort") === "zaal" && (r.zaal_te_bevestigen || /gelden? (enkel |alleen )?voor openluchtevenementen/i.test(r.note || ""));
-  if (zaalOnzeker) li.push("Voor een evenement in een zaal kijken we de procedure van " + r.gemeente + " voor je na. Dat zit in de prijs.");
-  else if (PLATFORM[r.platform]) li.push("We dienen in " + PLATFORM[r.platform] + ".");
+  if (zaalOnzeker) li.push("Voor een evenement in een zaal kijk ik de procedure van " + r.gemeente + " voor je na. Dat zit in de prijs.");
+  else if (PLATFORM[r.platform]) li.push("Ik dien in " + PLATFORM[r.platform] + ".");
   const p = nodigePlannen(), pl = [p.inplanting.length && "inplantingsplan", p.grondplan.length && "grondplan"].filter(Boolean);
   const pv = prijsVoor();
-  if (pl.length) li.push("Plannen: " + pl.join(" en ") + ". Je kan ze zelf toevoegen, of tekenen in onze plantekenaar (inbegrepen).");
-  if (pv.formule === "Plus") li.push("Veiligheidsplan: bij 500 aanwezigen of meer maken we het mee op (inbegrepen).");
+  if (pl.length) li.push("Plannen: " + pl.join(" en ") + ". Je kan ze zelf toevoegen, of tekenen in mijn plantekenaar (inbegrepen).");
+  if (pv.formule === "Plus") li.push("Veiligheidsplan: bij 500 aanwezigen of meer maak ik het mee op (inbegrepen).");
   const geen = geenUitleen(), u = r.uitleen || {};
   if (geen) li.push("Materiaal: de gemeente " + geen + ".");
-  else if (u.uitleendienst === "ja") li.push("Materiaal van de gemeente vragen we mee aan als je dat wil.");
+  else if (u.uitleendienst === "ja") li.push("Materiaal van de gemeente vraag ik mee aan als je dat wil.");
   // Rijksregisternummer (14/11/2026): enkel waar de gemeente het van de organisator vraagt (regels.json: rrn_organisator).
   // Niet in het formulier: we vragen het vlak voor de indiening en bewaren het niet.
-  if (r.rrn_organisator) li.push(r.gemeente + " vraagt het rijksregisternummer van de organisator. Dat vragen we je vlak voor de indiening, niet in dit formulier. We bewaren het niet.");
+  if (r.rrn_organisator) li.push(r.gemeente + " vraagt het rijksregisternummer van de organisator. Dat vraag ik je vlak voor de indiening, niet in dit formulier. Ik bewaar het niet.");
   const pr = prijsVoor();
   li.push("Prijs: € " + pr.bedrag + " (" + pr.reden + ").");
   document.getElementById("gb-kop").textContent = "Wat dit betekent in " + r.gemeente;
@@ -903,7 +925,7 @@ const DOCS = [
   { k: "bewaking", naam: "Bewaking", uitleg: "Het contract met de bewakingsfirma, of de lijst van de vrijwillige stewards (naam, geboortedatum, adres): sommige gemeenten vragen die voor de politie.", re: /bewaking|security/i,
     keuzes: [["nu", "Ik voeg het nu toe"], ["later", "Bezorg ik later"], ["nvt", "Niet van toepassing"]], toon: () => ["vrijwilligers", "bewakingsfirma"].includes(veld("bewaking")) },
   // Documenten die enkel bepaalde gemeenten vragen (regels.json: documenten_extra).
-  { k: "politiedossier", extra: true, naam: "Meldings- en veiligheidsdossier fuif", uitleg: "Een formulier van de stad voor de politie: wie verantwoordelijk is, de bewaking, EHBO en de veiligheidsmaatregelen. Jij vult de namen aan en tekent; wij laden het op bij de aanvraag.", re: /meldings- en veiligheidsdossier/i,
+  { k: "politiedossier", extra: true, naam: "Meldings- en veiligheidsdossier fuif", uitleg: "Een formulier van de stad voor de politie: wie verantwoordelijk is, de bewaking, EHBO en de veiligheidsmaatregelen. Jij vult de namen aan en tekent; ik laad het op bij de aanvraag.", re: /meldings- en veiligheidsdossier/i,
     keuzes: [["nu", "Ik voeg het ingevuld toe"], ["later", "Stuur me het formulier, ik bezorg het later"]], toon: () => extraDoc("politiedossier") },
   { k: "zaalovereenkomst", extra: true, naam: "Overeenkomst of offerte van de zaal", uitleg: "Het ondertekende huurcontract of de offerte van de zaal waar het evenement plaatsvindt.", re: /overeenkomst met de (fuif)?zaal|offerte/i,
     keuzes: [["nu", "Ik voeg het nu toe"], ["later", "Bezorg ik later"], ["nvt", "Eigen lokaal, geen overeenkomst"]], toon: () => extraDoc("zaalovereenkomst") && ["zaal", "combinatie"].includes(veld("locatie_soort")) }
@@ -933,7 +955,7 @@ function waaromDoc(d) {
   if (!r) return "Gemeenten vragen dit vaak.";
   const b = (r.bijzonder || []).find(x => x.soort === "voorwaarde" && x.wat && d.re.test(x.wat) && !INTERN.test(x.wat) && (d.extra || !/meldings- en veiligheidsdossier/i.test(x.wat)) &&
     (!x.als || ((!x.als.types || x.als.types.includes(type)) && Object.keys(x.als).every(k => k === "types"))));
-  if (d.k === "politiedossier") return gem + " vraagt dit bij een " + (veld("type") || "evenement") + ". Heb je het nog niet, dan mailen we je een leeg exemplaar.";
+  if (d.k === "politiedossier") return gem + " vraagt dit bij een " + (veld("type") || "evenement") + ". Heb je het nog niet, dan mail ik je een leeg exemplaar.";
   if (d.extra) return gem + " vraagt dit bij een " + (veld("type") || "evenement") + " in een zaal.";
   if (b) return gem + ": “" + zonderAdres(b.wat).replace(/[.;:,\s]+$/, "") + ".”";
   if ((r.documenten_na || []).includes(d.k)) return "In " + gem + " vraagt de stad dit meestal nog na de aanvraag. Voeg het meteen toe als je het hebt.";
@@ -945,11 +967,11 @@ function letOpDoc(d) {
   const vraagt = (re) => !!(r && ((r.documenten_na || []).includes(d.k) || (r.bijzonder || []).some(x => re.test(x.wat || ""))));
   if (d.k === "verzekering" && keuze === "geen") {
     return vraagt(/verzeker|aansprakelijk/i)
-      ? "<b>Let op:</b> " + gem + " vraagt een verzekeringsattest. Zonder verzekering kan de gemeente je evenement weigeren. Sluit er een af (vaak kan dat via je koepel of je eigen verzekeraar) en bezorg ons het attest zo snel mogelijk. Wij dienen pas in als het er is, zolang je deadline dat toelaat."
+      ? "<b>Let op:</b> " + gem + " vraagt een verzekeringsattest. Zonder verzekering kan de gemeente je evenement weigeren. Sluit er een af (vaak kan dat via je koepel of je eigen verzekeraar) en bezorg me het attest zo snel mogelijk. Ik dien pas in als het er is, zolang je deadline dat toelaat."
       : "<b>Let op:</b> zonder verzekering burgerlijke aansprakelijkheid ben je zelf aansprakelijk voor schade tijdens je evenement, en veel gemeenten vragen er later nog naar. Een verzekering voor één evenement kan vaak via je koepel of je eigen verzekeraar.";
   }
   if (d.k === "bewaking" && veld("bewaking") === "vrijwilligers") {
-    return "<b>Vrijwilligers die bewaken</b> (toegang, tassen of zalen controleren) hebben volgens de wet private veiligheid de toestemming van de burgemeester nodig. Dat kan enkel voor een vereniging zonder winstoogmerk, voor eigen leden, onbetaald en hoogstens 4 keer per jaar. De politie controleert elke vrijwilliger zelf. Een uittreksel uit het strafregister vraagt de wet niet, maar enkele gemeenten wel. De lijst moet ruim op voorhand binnen, vaak 15 tot 30 dagen voor het evenement. <a href=\"/sjablonen/lijst-vrijwillige-stewards.xlsx\" download>Download ons sjabloon</a>.";
+    return "<b>Vrijwilligers die bewaken</b> (toegang, tassen of zalen controleren) hebben volgens de wet private veiligheid de toestemming van de burgemeester nodig. Dat kan enkel voor een vereniging zonder winstoogmerk, voor eigen leden, onbetaald en hoogstens 4 keer per jaar. De politie controleert elke vrijwilliger zelf. Een uittreksel uit het strafregister vraagt de wet niet, maar enkele gemeenten wel. De lijst moet ruim op voorhand binnen, vaak 15 tot 30 dagen voor het evenement. <a href=\"/sjablonen/lijst-vrijwillige-stewards.xlsx\" download>Download mijn sjabloon</a>.";
   }
   return "";
 }
@@ -1037,7 +1059,7 @@ function volgAndereOd() {
   if (gevuld && aod.value === "ja" && veld("openbaar_domein") === "nee") {
     const sel = document.getElementById("openbaar_domein");
     sel.value = "deels"; sel.dispatchEvent(new Event("change", { bubbles: true }));
-    nota.textContent = "We hebben bij stap 1 \"Komt er iets op straat, stoep, plein, parking of in een park?\" aangepast naar \"Een deel\". De termijn is opnieuw berekend" + (termijn && termijn.deadline ? ": deadline " + fmtLong(termijn.deadline) + "." : ".");
+    nota.textContent = "Ik heb bij stap 1 \"Komt er iets op straat, stoep, plein, parking of in een park?\" aangepast naar \"Een deel\". De termijn is opnieuw berekend" + (termijn && termijn.deadline ? ": deadline " + fmtLong(termijn.deadline) + "." : ".");
     nota.hidden = false;
   } else if (!gevuld || aod.value !== "ja") nota.hidden = true;
 }
@@ -1078,31 +1100,31 @@ function toonTermijn() {
   const t = termijn, d = t.deadline ? fmtLong(t.deadline) : "";
   let k, p;
   if (t.soort === "buiten") {
-    k = "Niet in ons aanbod";
-    p = t.reden + " Daarvoor kunnen we deze aanvraag niet opnemen.";
+    k = "Niet in mijn aanbod";
+    p = t.reden + " Daarvoor kan ik deze aanvraag niet opnemen.";
   } else if (t.soort === "laat") {
     k = "Te laat voor " + t.gemeente;
-    p = "De deadline was " + d + " (" + t.termijn + " vooraf). We kunnen deze aanvraag niet meer op tijd indienen. Kies een latere datum als dat kan, of neem zelf contact op met de gemeente.";
+    p = "De deadline was " + d + " (" + t.termijn + " vooraf). Ik kan deze aanvraag niet meer op tijd indienen. Kies een latere datum als dat kan, of neem zelf contact op met de gemeente.";
   } else if (t.soort === "tekort") {
     k = "Te kort dag voor " + t.gemeente;
-    p = "De deadline is " + d + ". " + tekortUitleg(t.deadline) + " Zo kort dag kunnen we niet beloven dat je aanvraag volledig en op tijd binnen is. Kies een latere datum als dat kan, of neem zelf meteen contact op met de gemeente.";
+    p = "De deadline is " + d + ". " + tekortUitleg(t.deadline) + " Zo kort dag kan ik niet beloven dat je aanvraag volledig en op tijd binnen is. Kies een latere datum als dat kan, of neem zelf meteen contact op met de gemeente.";
   } else if (t.soort === "twijfel") {
     k = "Waarschijnlijk te laat";
-    p = "De termijn van " + t.gemeente + " is niet zeker gekend. Volgens onze schatting is de deadline " + d + ", en die is al voorbij. Ga toch verder: we kijken het meteen na en laten het je weten.";
+    p = "De termijn van " + t.gemeente + " is niet zeker gekend. Volgens mijn schatting is de deadline " + d + ", en die is al voorbij. Ga toch verder: ik kijk het meteen na en laat het je weten.";
   } else if (t.soort === "krap") {
     k = "Krap, maar het kan nog";
-    p = "Deadline bij " + t.gemeente + ": " + d + ". Betaal vandaag nog, dan behandelen we je aanvraag met voorrang (spoedtoeslag van " + SPOEDTOESLAG + " euro). Vragen we nog een plan of attest, bezorg het dan meteen: wat te laat komt, dienen we zonder in.";
+    p = "Deadline bij " + t.gemeente + ": " + d + ". Betaal vandaag nog, dan behandel ik je aanvraag met voorrang (spoedtoeslag van " + SPOEDTOESLAG + " euro). Vraag ik nog een plan of attest, bezorg het dan meteen: wat te laat komt, dien ik zonder in.";
   } else if (t.soort === "geschat") {
     k = "Waarschijnlijk op tijd";
-    p = "Geschatte deadline bij " + t.gemeente + ": " + d + ". We kijken de termijn van deze gemeente meteen voor je na.";
+    p = "Geschatte deadline bij " + t.gemeente + ": " + d + ". Ik kijk de termijn van deze gemeente meteen voor je na.";
   } else if (t.soort === "onbekend") {
     k = "Termijn nog niet gekend";
-    p = "Voor " + t.gemeente + " kennen we de termijn nog niet. Ga gerust verder, we zoeken hem meteen voor je op.";
+    p = "Voor " + t.gemeente + " ken ik de termijn nog niet. Ga gerust verder, ik zoek hem meteen voor je op.";
   } else {
     k = "Op tijd";
     p = "Deadline bij " + t.gemeente + ": " + d + ". Ruim op tijd.";
   }
-  if (t.opent && t.soort !== "laat" && t.soort !== "tekort" && t.soort !== "buiten") { k = "Je bent er vroeg bij"; p = t.gemeente + " aanvaardt aanvragen pas vanaf " + fmtLong(t.opent) + " (deadline " + d + "). Ga gerust verder: wij dienen in zodra het kan, jij hoeft niets meer te doen."; }
+  if (t.opent && t.soort !== "laat" && t.soort !== "tekort" && t.soort !== "buiten") { k = "Je bent er vroeg bij"; p = t.gemeente + " aanvaardt aanvragen pas vanaf " + fmtLong(t.opent) + " (deadline " + d + "). Ga gerust verder: ik dien in zodra het kan, jij hoeft niets meer te doen."; }
   box.className = "termijn " + t.soort; kop.textContent = k; tekst.textContent = p; box.hidden = false;
   zetBlokkade(t.soort === "laat" || t.soort === "tekort" || t.soort === "buiten");
   toonGembox();
@@ -1111,7 +1133,7 @@ function toonTermijn() {
 function zetBlokkade(aan) {
   const knoppen = [document.querySelector('.stap[data-stap="1"] .verder'), document.getElementById("send")];
   knoppen.forEach(b => { b.classList.toggle("geblokkeerd", aan); b.setAttribute("aria-disabled", aan ? "true" : "false"); });
-  const tekst = aan ? (termijn && termijn.soort === "buiten" ? "Dit valt niet in ons aanbod." : termijn && termijn.soort === "tekort" ? "De deadline van de gemeente ligt te dichtbij." : "Dit lukt niet meer voor de deadline van de gemeente.") : "";
+  const tekst = aan ? (termijn && termijn.soort === "buiten" ? "Dit valt niet in mijn aanbod." : termijn && termijn.soort === "tekort" ? "De deadline van de gemeente ligt te dichtbij." : "Dit lukt niet meer voor de deadline van de gemeente.") : "";
   document.getElementById("status1").textContent = tekst; document.getElementById("status").textContent = tekst;
 }
 
@@ -1343,8 +1365,8 @@ document.getElementById("wachtlijst").addEventListener("submit", async (e) => {
       body: JSON.stringify({ actie: "wachtlijst", email, website: f.website.value, gemeente: (document.getElementById("gemeente") || {}).value || "", datum: (document.getElementById("startdatum") || {}).value || "" }) });
     const j = await r.json();
     if (!j.ok) throw new Error(j.error);
-    m.textContent = "Je staat op de lijst. We mailen je zodra er plaats is."; f.hidden = true;
-  } catch (x) { m.className = "wl-m fout"; m.textContent = "Dat lukte niet. Probeer het later opnieuw, of mail ons: thomas@evenementaanvragen.be."; knop.disabled = false; }
+    m.textContent = "Je staat op de lijst. Ik mail je zodra er plaats is."; f.hidden = true;
+  } catch (x) { m.className = "wl-m fout"; m.textContent = "Dat lukte niet. Probeer het later opnieuw, of mail me: thomas@evenementaanvragen.be."; knop.disabled = false; }
 });
 
 // Opstart: eerst het bewaarde concept, daarna (enkel lege velden) wat uit de termijncheck op de startpagina komt.
@@ -1466,10 +1488,10 @@ form.addEventListener("submit", async e => {
         document.getElementById("done-betaal").hidden = true;
         document.getElementById("done-betaler").hidden = false;
         document.getElementById("done-kop").textContent = "Bijna klaar.";
-        document.getElementById("done-betaler-tekst").textContent = "Binnen enkele minuten krijgt " + wie + " het betaalverzoek" + (j.bedrag ? " van € " + j.bedrag : "") + ", met jou in kopie. Je eigen bevestiging met de volmacht krijg je tegelijk. Zodra er betaald is, nemen wij het over.";
+        document.getElementById("done-betaler-tekst").textContent = "Binnen enkele minuten krijgt " + wie + " het betaalverzoek" + (j.bedrag ? " van € " + j.bedrag : "") + ", met jou in kopie. Je eigen bevestiging met de volmacht krijg je tegelijk. Zodra er betaald is, neem ik het over.";
         document.getElementById("zelfbetalen").href = j.betaalUrl;
       } else if (!j.eigen) {
-        document.getElementById("done-navraag").textContent = "We kijken eerst de termijn van je gemeente na. Binnen twee werkdagen krijg je je deadline, en sturen we de betaallink naar " + wie + ". Een bevestiging staat al in je mailbox.";
+        document.getElementById("done-navraag").textContent = "Ik kijk eerst de termijn van je gemeente na. Binnen twee werkdagen krijg je je deadline, en stuur ik de betaallink naar " + wie + ". Een bevestiging staat al in je mailbox.";
       }
     }
     if (betaal && !anders) {
@@ -1487,7 +1509,7 @@ form.addEventListener("submit", async e => {
     if (x.message === "volzet") { btn.disabled = false; st.textContent = ""; toonVolzet(); return; }
     form.hidden = false; balk.hidden = false; document.getElementById("intro").hidden = false;
     btn.disabled = false; st.textContent = "";
-    err.textContent = "Doorsturen lukte niet (" + x.message + "). Probeer opnieuw, of mail ons je gegevens.";
+    err.textContent = "Doorsturen lukte niet (" + x.message + "). Probeer opnieuw, of mail me je gegevens.";
     err.hidden = false; err.scrollIntoView({ block: "center" });
   }
 });
