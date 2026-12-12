@@ -1289,13 +1289,13 @@ async function tekenOpslaan() {
   const ok = alleOk(S.actief), w = $("opslaanwrap");
   const knop = BEHEER ? "Aangepast plan opslaan" : "Plan afwerken";
   w.innerHTML = '<div style="display:flex;flex-direction:column;gap:10px"><img class="voorbeeld" id="vb" alt="Voorbeeld van het plan op A3">' +
-    (BEHEER ? '<label for="toel">Wat pasten we aan? (komt in de conceptmail aan de klant)<input id="toel" maxlength="500" placeholder="bv. tweede nooduitgang aan de achterkant toegevoegd"></label>' : "") +
+    (BEHEER ? '<label for="toel">Wat paste ik aan? (komt in de conceptmail aan de klant)<input id="toel" maxlength="500" placeholder="bv. tweede nooduitgang aan de achterkant toegevoegd"></label>' : "") +
     (!BEHEER && ok ? '<label class="check" for="verklaring"><input type="checkbox" id="verklaring"> <span>Dit plan toont hoe het er op de dag echt zal staan: de opstelling, de maten en de uitgangen.</span></label>' : "") +
     '<button class="btn primary" id="opslaan" type="button"' + (ok && BEHEER ? "" : " disabled") + ">" + knop + "</button>" +
     '<button class="btn" id="downloadpdf" type="button">Download als pdf</button>' +
     (!ok ? '<p class="melding">Los eerst alles in het rood op. Je kan terug naar een stap via de balk bovenaan.</p>'
       : BEHEER ? '<p class="melding">De pdf komt in de dossiermap. Er staat daarna een conceptmail met het plan klaar voor de klant.</p>'
-      : '<p class="melding">Je plan gaat in je dossier en zo bij je aanvraag. We kijken alles na voor we indienen. Je kan het daarna nog aanpassen.</p>') + "</div>";
+      : '<p class="melding">Je plan gaat in je dossier en zo bij je aanvraag. Ik kijk alles na voor ik indien. Je kan het daarna nog aanpassen.</p>') + "</div>";
   const blad = await maakBlad(S.actief);
   voorbeeldUrl = blad.canvas.toDataURL("image/jpeg", 0.85);
   if ($("vb")) { $("vb").src = voorbeeldUrl; $("vb").onclick = () => { const d = document.createElement("div"); d.className = "groot"; d.innerHTML = '<img alt="">'; d.firstChild.src = voorbeeldUrl; d.onclick = () => d.remove(); document.body.appendChild(d); }; }
@@ -1326,7 +1326,7 @@ async function opslaan(cv) {
     const j = await r.json(); if (!j.ok) throw new Error(j.error || "onbekende fout");
     bewaar();
     $("msg").textContent = BEHEER ? NAAM_PLAN[S.actief] + " staat in de dossiermap. De conceptmail aan de klant staat klaar in Gmail."
-      : NAAM_PLAN[S.actief] + " is afgewerkt en staat in je dossier. Met \"Download als pdf\" bewaar je zelf een kopie." + (S.plannen.length > 1 && S.plannen.some((p) => p !== S.actief) ? " Vergeet het " + NAAM_PLAN[S.plannen.find((p) => p !== S.actief)].toLowerCase() + " niet." : "") + " Moet er nog iets aan gebeuren, dan laten we het je weten.";
+      : NAAM_PLAN[S.actief] + " is afgewerkt en staat in je dossier. Met \"Download als pdf\" bewaar je zelf een kopie." + (S.plannen.length > 1 && S.plannen.some((p) => p !== S.actief) ? " Vergeet het " + NAAM_PLAN[S.plannen.find((p) => p !== S.actief)].toLowerCase() + " niet." : "") + " Moet er nog iets aan gebeuren, dan laat ik het je weten.";
     b.disabled = false;
   } catch (e) { $("msg").textContent = "Afwerken lukte niet (" + e.message + "). Probeer opnieuw."; b.disabled = false; }
 }
