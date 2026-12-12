@@ -126,8 +126,8 @@ const metLoket = /loket/i.test(`${r.kanaal || ""} ${r.platform || ""}`);
 const metUitleen = u.uitleendienst === "ja";
 const extraDesc = ["Termijn", metLoket && "evenementenloket", metUitleen && "uitleendienst"].filter(Boolean).join(", ");
 const desc = algTxt
-  ? `Evenement in ${g}: minstens ${algTxt} vooraf aanvragen${platform ? `, via ${platform}` : ""}. ${extraDesc} en wat je nodig hebt. Wij dienen je aanvraag in.`
-  : `Een evenement in ${g}? ${g} publiceert geen vaste termijn: wij rekenen met de strengste termijn in de provincie en vragen het na. Laat ons het dossier opmaken en indienen.`;
+  ? `Evenement in ${g}: minstens ${algTxt} vooraf aanvragen${platform ? `, via ${platform}` : ""}. ${extraDesc} en wat je nodig hebt. Ik dien je aanvraag in.`
+  : `Een evenement in ${g}? ${g} publiceert geen vaste termijn: ik reken met de strengste termijn in de provincie en vraag het na. Laat mij het dossier opmaken en indienen.`;
 
 // Termijnen
 const rijen = [];
@@ -188,9 +188,9 @@ const ld = [
     <h1>Evenement aanvragen in <span>{g}</span></h1>
     {algTxt
       ? <p class="lead">In {g} vraag je een evenement minstens <b>{algTxt}</b> op voorhand aan{platform && <> via {platform}</>}.</p>
-      : <p class="lead">{g} publiceert geen vaste termijn. Wij rekenen veiligheidshalve met {strengTxt ? <b>{strengTxt}</b> : "de strengste termijn"} op voorhand en vragen het na bij de gemeente.</p>}
+      : <p class="lead">{g} publiceert geen vaste termijn. Ik reken veiligheidshalve met {strengTxt ? <b>{strengTxt}</b> : "de strengste termijn"} op voorhand en vraag het na bij de gemeente.</p>}
     <div class="cta">
-      <a class="btn primary" href={start}>Wij regelen het voor je <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn primary" href={start}>Ik regel het voor je <span class="arr" aria-hidden="true">→</span></a>
       <a class="btn" href="/#prijzen">Vanaf € 35</a>
     </div>
   </div>
@@ -214,7 +214,7 @@ const ld = [
   <h2>Hoe lang op voorhand?</h2>
   <dl class="feiten">
     {onbekend && <div class="feit"><dt>Evenementen in het algemeen<small style="display:block;color:var(--dim);font-size:13px">geen termijn gepubliceerd; strengste in {provincie}</small></dt><dd>{strengTxt ? strengTxt + " vooraf" : "navragen"}</dd></div>}
-    {rijen.map((x) => <div class="feit"><dt>{x.wat}{x.tag && <span class="tag">niet in ons aanbod</span>}</dt><dd>{x.termijn} vooraf</dd></div>)}
+    {rijen.map((x) => <div class="feit"><dt>{x.wat}{x.tag && <span class="tag">niet in mijn aanbod</span>}</dt><dd>{x.termijn} vooraf</dd></div>)}
   </dl>
 </div></section>
 
@@ -225,23 +225,23 @@ const ld = [
       {kanaal && <li>{kanaal}</li>}
       {college && <li>{college}.</li>}
       {voorwaarden.map((v) => <li>{v}</li>)}
-      {zone && <li>Voor de brandveiligheid valt je evenement onder {zone}. Die zone bepaalt onder meer het aantal uitgangen en blustoestellen; wij houden er rekening mee in je plan.</li>}
+      {zone && <li>Voor de brandveiligheid valt je evenement onder {zone}. Die zone bepaalt onder meer het aantal uitgangen en blustoestellen; ik houd er rekening mee in je plan.</li>}
       {!kanaal && !college && voorwaarden.length === 0 && !zone && <li>Een dossier met de gegevens van je evenement en bijlagen zoals een inplantingsplan.</li>}
     </ul></div>
     {mat
-      ? <div class="vak"><h3>Feestmateriaal lenen</h3><p>Materiaal van de uitleendienst vraag je in {g} apart aan. Wij nemen het mee in je dossier, met wat marge.</p>
+      ? <div class="vak"><h3>Feestmateriaal lenen</h3><p>Materiaal van de uitleendienst vraag je in {g} apart aan. Ik neem het mee in je dossier, met wat marge.</p>
           {(mat.items || mat.termijn || mat.part || mat.kosten) && <ul>{mat.items && <li>{mat.items}</li>}{mat.termijn && <li>{mat.termijn}</li>}{mat.part && <li>{mat.part}</li>}{mat.kosten && <li>{mat.kosten}</li>}</ul>}</div>
-      : <div class="vak"><h3>Wat wij doen</h3><p>Wij berekenen je deadline, maken het volledige dossier op met formulieren, bijlagen en bewonersbrief, en dienen het in. Tot de beslissing geven wij de vragen van de gemeente aan je door.</p></div>}
+      : <div class="vak"><h3>Wat ik doe</h3><p>Ik bereken je deadline, maak het volledige dossier op met formulieren, bijlagen en bewonersbrief, en dien het in. Tot de beslissing geef ik de vragen van de gemeente aan je door.</p></div>}
   </div>
   {vrij.length > 0 && <div class="vak vrij" style="margin-top:20px"><h3>Een besloten feest in {g}</h3>
     {vrij.map((v) => <div>
       <p>Voor {v.wat.charAt(0).toLowerCase() + v.wat.slice(1)}, hoef je in {g} geen evenement aan te vragen.{v.vw.length > 0 && " Voorwaarden:"}</p>
       {v.vw.length > 0 && <ul>{v.vw.map((x) => <li>{x}</li>)}</ul>}
       {v.nog && <p>Wel: {v.nog.charAt(0).toLowerCase() + v.nog.slice(1)}</p>}
-      <p class="fijn">{v.afgeleid ? "Afgeleid uit de criteria van de gemeente" : "Volgens de gemeente"}{v.url ? <> (<a href={v.url} rel="nofollow noopener">bron</a>)</> : v.mail ? ", per mail bevestigd" : ""}{v.datum && <>, nagekeken op {v.datum}</>}. Twijfel je of het voor jouw feest geldt? Wij kijken het na.</p>
+      <p class="fijn">{v.afgeleid ? "Afgeleid uit de criteria van de gemeente" : "Volgens de gemeente"}{v.url ? <> (<a href={v.url} rel="nofollow noopener">bron</a>)</> : v.mail ? ", per mail bevestigd" : ""}{v.datum && <>, nagekeken op {v.datum}</>}. Twijfel je of het voor jouw feest geldt? Ik kijk het na.</p>
     </div>)}
   </div>}
-  {bron && <p class="bron">Bron: <a href={bron} rel="nofollow noopener">website van {g}</a>. Nagekeken door evenementaanvragen.be{perMail && <>, en per mail bevestigd door de gemeente</>}.{r.status === "onzeker" && <> {g} publiceert geen eenduidige termijn: we rekenen met de strengste lezing.</>}{onbekend && <> {g} publiceert geen vaste termijn: we rekenen met de strengste termijn in de provincie en vragen het na.</>} De gemeente beslist altijd zelf; bij twijfel geldt wat zij publiceert.</p>}
+  {bron && <p class="bron">Bron: <a href={bron} rel="nofollow noopener">website van {g}</a>. Nagekeken door evenementaanvragen.be{perMail && <>, en per mail bevestigd door de gemeente</>}.{r.status === "onzeker" && <> {g} publiceert geen eenduidige termijn: ik reken met de strengste lezing.</>}{onbekend && <> {g} publiceert geen vaste termijn: ik reken met de strengste termijn in de provincie en vraag het na.</>} De gemeente beslist altijd zelf; bij twijfel geldt wat zij publiceert.</p>}
 
   {andere.length > 0 && <nav class="andere" aria-label={`Andere gemeenten in ${provincie}`}>
     <div class="k">Andere gemeenten in {provincie}</div>
@@ -249,7 +249,7 @@ const ld = [
   </nav>}
 
   <div class="final">
-    <div><h2>Geen zin om alles uit te zoeken?</h2><p>Laat het aan ons over. Jij vult 10 minuten in, wij maken het dossier op en dienen het in bij de gemeente {g}.</p></div>
+    <div><h2>Geen zin om alles uit te zoeken?</h2><p>Laat het aan mij over. Jij vult 10 minuten in, ik maak het dossier op en dien het in bij de gemeente {g}.</p></div>
     <a class="btn primary" href={start}>Start je aanvraag <span class="arr" aria-hidden="true">→</span></a>
   </div>
 </div></section>
@@ -263,7 +263,7 @@ const ld = [
 <script is:inline define:vars={{ GEM: g }}>
 (function(){
   const typ=$("c-type"), dat=$("c-datum"), meer=$("c-meer"), out=$("c-out"), go=$("c-go"), her=$("c-her");
-  TYPES.forEach(([k,v])=>typ.appendChild(new Option(v+(BUITEN_AANBOD_TYPES.includes(k)?" (nog niet in ons aanbod)":""),k)));
+  TYPES.forEach(([k,v])=>typ.appendChild(new Option(v+(BUITEN_AANBOD_TYPES.includes(k)?" (nog niet in mijn aanbod)":""),k)));
   typ.value="fuif";
   const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 
@@ -284,15 +284,15 @@ const ld = [
     const r=RULES.find(x=>x.gemeente===GEM); if(!r) return;
     if(!dat.value){go.innerHTML='';herinneringBlok(her,null);out.innerHTML='<div class="verdict leeg"><div class="v-kop neutraal">Wanneer is je evenement?</div><p class="v-zin">Kies de datum: je ziet meteen tot wanneer je kunt indienen en of je op tijd bent.</p><div class="tl" aria-hidden="true"><div class="tl-lijn"><span class="tl-pt" style="left:0%"></span><span class="tl-pt dl leeg" style="left:62%"></span><span class="tl-pt ev" style="left:100%"></span></div><div class="tl-lab"><span class="l" style="left:0%">vandaag</span><span style="left:62%">deadline?</span><span class="r" style="left:100%">evenement</span></div></div></div>';return;}
     const buiten=buitenAanbod(typ.value,0);
-    if(buiten){go.innerHTML='';herinneringBlok(her,null);out.innerHTML='<div class="verdict"><div class="v-kop neutraal">Niet in ons aanbod</div><p class="v-zin">'+esc(buiten)+'</p></div>';return;}
+    if(buiten){go.innerHTML='';herinneringBlok(her,null);out.innerHTML='<div class="verdict"><div class="v-kop neutraal">Niet in mijn aanbod</div><p class="v-zin">'+esc(buiten)+'</p></div>';return;}
     const ev={gem:r.gemeente,type:typ.value,date:new Date(dat.value+"T00:00:00"),visitors:150,marge:5,groot:false,nieuw:false,meerdaags:meer.checked,od:false,x:{}};
     let res=evaluate(r,ev); if(res.unknown){const f=fallback(r,ev); if(f) res=f;}
-    if(res.unknown){herinneringBlok(her,null);out.innerHTML='<div class="verdict"><div class="v-kop neutraal">Termijn nog niet gekend</div><p class="v-zin">Start je aanvraag, dan zoeken wij het voor je op.</p></div>';go.innerHTML='<a class="btn primary go-btn" href="/aanvraag?gemeente='+encodeURIComponent(GEM)+'&type='+encodeURIComponent(typ.value)+'&datum='+iso(ev.date)+(meer.checked?'&meerdaags=ja':'')+'">Wij dienen het in voor je <span class="arr" aria-hidden="true">→</span></a>';return;}
+    if(res.unknown){herinneringBlok(her,null);out.innerHTML='<div class="verdict"><div class="v-kop neutraal">Termijn nog niet gekend</div><p class="v-zin">Start je aanvraag, dan zoek ik het voor je op.</p></div>';go.innerHTML='<a class="btn primary go-btn" href="/aanvraag?gemeente='+encodeURIComponent(GEM)+'&type='+encodeURIComponent(typ.value)+'&datum='+iso(ev.date)+(meer.checked?'&meerdaags=ja':'')+'">Ik dien het in voor je <span class="arr" aria-hidden="true">→</span></a>';return;}
     const o=indienOordeel(res), st={laat:"late",tekort:"late",twijfel:"tight",krap:"tight",ok:"ok",geschat:"ok"}[o.soort];
     const d=daysUntil(res.best.date), voorbij=res.best.date<today();
     const txt={laat:"te laat",tekort:"te kort dag",twijfel:"onzeker",krap:"krap",ok:"op tijd",geschat:"schatting"}[o.soort];
     out.innerHTML=oordeelHTML(res,o,ev.date);
-    go.innerHTML=st==="late"?'':'<a class="btn primary go-btn" href="/aanvraag?gemeente='+encodeURIComponent(GEM)+'&type='+encodeURIComponent(typ.value)+'&datum='+iso(ev.date)+(meer.checked?'&meerdaags=ja':'')+'">Wij dienen het in voor je <span class="arr" aria-hidden="true">→</span></a>';
+    go.innerHTML=st==="late"?'':'<a class="btn primary go-btn" href="/aanvraag?gemeente='+encodeURIComponent(GEM)+'&type='+encodeURIComponent(typ.value)+'&datum='+iso(ev.date)+(meer.checked?'&meerdaags=ja':'')+'">Ik dien het in voor je <span class="arr" aria-hidden="true">→</span></a>';
     herinneringBlok(her,st==="late"?null:{gemeente:GEM,type:typ.value,datum:dat.value,meerdaags:meer.checked?"ja":"",deadline:res.best.date});
   }
   // Wat de bezoeker eerder in deze sessie koos (soort, datum, meerdere dagen), komt terug.
@@ -307,7 +307,7 @@ const ld = [
    meer.checked=mee.meerdaags==="ja";
    if(mee.type) aangeraakt=true;}
   fetch("/regels.json").then(r=>r.json()).then(data=>{RULES=data;show();})
-    .catch(()=>{out.innerHTML='<div class="deadline">De termijnen konden niet laden.</div><p class="rule">Start gerust je aanvraag: wij rekenen het voor je uit.</p>';});
+    .catch(()=>{out.innerHTML='<div class="deadline">De termijnen konden niet laden.</div><p class="rule">Start gerust je aanvraag: ik reken het voor je uit.</p>';});
   [typ,dat,meer].forEach(el=>{const z=()=>{aangeraakt=true;show();};el.addEventListener("change",z);el.addEventListener("input",z)});
 })();
 </script>

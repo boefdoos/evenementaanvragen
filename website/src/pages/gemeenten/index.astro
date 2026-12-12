@@ -25,14 +25,15 @@ const ld = {
 .crumbs{font-size:14px;color:var(--dim);padding-top:22px}
 .crumbs a{color:var(--soft);text-decoration:none}
 .zoek{margin-top:28px;max-width:420px}
-.zoek input{font:500 16px/1.2 var(--f-body);height:48px;padding:0 14px;border-radius:10px;border:1px solid var(--line-2);background:var(--card);color:var(--text);width:100%}
+.zoek input{font:600 17px/1.2 var(--f-body);height:50px;padding:0 16px;border-radius:14px;border:2px solid var(--ink);background:#fff;color:var(--text);width:100%}
 .zoek input:focus-visible{outline:2px solid var(--text);outline-offset:1px}
 .prov{margin-top:56px}
-.prov h2{font-size:clamp(20px,2.4vw,26px)}
+.prov h2{font-size:clamp(26px,3.2vw,38px)}
+.prov h2 span{background:var(--blauw);padding:0 .12em;border-radius:.14em}
 .lijst{list-style:none;margin:20px 0 0;padding:0;columns:4 180px;column-gap:24px}
 .lijst li{padding:5px 0;break-inside:avoid;font-size:16px}
 .lijst a{color:var(--text);text-decoration:none;border-bottom:1px solid var(--line-2)}
-.lijst a:hover{border-color:var(--accent)}
+.lijst a:hover{background:var(--groen);border-color:var(--ink)}
 .lijst span{color:var(--dim)}
 .leeg{color:var(--soft);margin-top:24px}
 </style>
@@ -43,7 +44,7 @@ const ld = {
   <h1>Evenement aanvragen <span>per gemeente</span></h1>
   <p class="lead" style="max-width:56ch">Kies je gemeente voor de termijnen, wat erbij komt kijken en je persoonlijke deadline.</p>
   <div class="zoek"><label class="k" for="zoek">Zoek je gemeente</label><input id="zoek" type="search" placeholder="bv. Oostende" autocomplete="off" style="margin-top:8px"></div>
-  <p class="leeg" id="leeg" hidden>Geen gemeente gevonden. <a href="/aanvraag">Start gewoon je aanvraag</a>, wij zoeken het uit.</p>
+  <p class="leeg" id="leeg" hidden>Geen gemeente gevonden. <a href="/aanvraag">Start gewoon je aanvraag</a>, ik zoek het uit.</p>
 </div></section>
 
 <section class="blk" style="padding-top:8px"><div class="wrap">
@@ -56,7 +57,7 @@ const ld = {
     </div>
   ))}
   <div class="final">
-    <div><h2>Je gemeente gevonden?</h2><p>Jij vult 10 minuten in, wij maken het dossier op en dienen het in.</p></div>
+    <div><h2>Je gemeente gevonden?</h2><p>Jij vult 10 minuten in, ik maak het dossier op en dien het in.</p></div>
     <a class="btn primary" href="/aanvraag">Start je aanvraag <span class="arr" aria-hidden="true">→</span></a>
   </div>
 </div></section>
