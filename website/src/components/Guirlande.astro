@@ -1,0 +1,31 @@
+---
+// Lichtjesguirlande: het herkenningsteken van de site. Zuiver decoratief (aria-hidden).
+// donker = op het nachtblauwe slotblok (witte draad, sterkere gloed).
+interface Props { donker?: boolean }
+const { donker = false } = Astro.props;
+const draad = donker ? "#FFFFFF" : "#1A1B4B";
+const kleuren = ["#FF8FD0", "#8CC8FF", "#5CF29B", "#FFFFFF"];
+const lampjes = [];
+let i = 0;
+for (let x0 = 0; x0 < 1440; x0 += 240) {
+  for (const [dx, y] of [[60, 34], [120, 40], [180, 34], [240, 14]]) {
+    const x = x0 + dx;
+    if (x > 1440) continue;
+    const kleur = kleuren[i % 4];
+    lampjes.push({ x, y, kleur, gloed: kleur === "#FFFFFF" ? "#FF8FD0" : kleur, wacht: ((i + 1) * 0.37) % 2.6 });
+    i++;
+  }
+}
+---
+<div class="slinger" aria-hidden="true">
+  <svg viewBox="0 0 1440 90">
+    <path d="M0,8 Q120,60 240,8 Q360,60 480,8 Q600,60 720,8 Q840,60 960,8 Q1080,60 1200,8 Q1320,60 1440,8" fill="none" stroke={draad} stroke-width="2" />
+    {lampjes.map((l) => (
+      <g>
+        <circle class="gloed" cx={l.x} cy={l.y + 12} r="24" fill={l.gloed} opacity={donker ? 0.38 : 0.3} style={`animation-delay:${l.wacht.toFixed(2)}s`} />
+        <rect x={l.x - 3} y={l.y - 3} width="6" height="7" rx="1" fill={draad} />
+        <circle cx={l.x} cy={l.y + 12} r="10" fill={l.kleur} stroke={draad} stroke-width={donker ? 0 : 1.5} />
+      </g>
+    ))}
+  </svg>
+</div>

@@ -12,8 +12,9 @@ const { title, description, canonical, home = false, toonStart = true, startHref
 const DOMEIN = "https://evenementaanvragen.be";
 const p = home ? "" : "/";
 // Lettertypes van de eigen server (geen verzoek naar Google Fonts).
-import "@fontsource/unbounded/600.css";
-import "@fontsource/unbounded/800.css";
+import "@fontsource-variable/bricolage-grotesque/wdth.css";
+import "@fontsource/caveat/700.css";
+import Guirlande from "../components/Guirlande.astro";
 import "@fontsource/instrument-sans/400.css";
 import "@fontsource/instrument-sans/500.css";
 import "@fontsource/instrument-sans/600.css";
@@ -32,7 +33,7 @@ import "@fontsource/instrument-sans/700.css";
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#1a1d2b">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="evenementaanvragen.be">
 <meta property="og:locale" content="nl_BE">
@@ -49,11 +50,12 @@ import "@fontsource/instrument-sans/700.css";
 <body>
 
 <header class="top"><div class="wrap">
-  <a class="mark" href={home ? "#top" : "/"} aria-label={home ? "EvA, evenementaanvragen.be, naar boven" : "EvA, evenementaanvragen.be, naar de startpagina"}><img class="mark-logo" src="/eva.svg" alt="" width="63" height="28"><span class="mark-dom">evenementaanvragen<b>.be</b></span></a>
+  <a class="mark" href={home ? "#top" : "/"} aria-label={home ? "evenementaanvragen.be, naar boven" : "evenementaanvragen.be, naar de startpagina"}><svg class="mark-logo" aria-hidden="true" viewBox="0 0 56 28" width="56" height="28"><path d="M1,5 Q28,24 55,5" fill="none" stroke="#1A1B4B" stroke-width="2"/><circle cx="12" cy="17" r="5.5" fill="#8CC8FF" stroke="#1A1B4B" stroke-width="1.5"/><circle cx="28" cy="21" r="5.5" fill="#5CF29B" stroke="#1A1B4B" stroke-width="1.5"/><circle cx="44" cy="17" r="5.5" fill="#FF8FD0" stroke="#1A1B4B" stroke-width="1.5"/></svg><span class="mark-dom">evenementaanvragen<b>.be</b></span></a>
   <nav class="menu" aria-label="Hoofdmenu">
     <a href={p + "#werkwijze"}>Werkwijze</a><a href={p + "#prijzen"}>Prijzen</a><a href={p + "#vragen"}>Vragen</a>{toonStart && <a class="go" href={startHref}>Start</a>}
   </nav>
 </div></header>
+<Guirlande />
 
 <slot />
 

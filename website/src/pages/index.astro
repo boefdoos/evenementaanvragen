@@ -1,69 +1,77 @@
 ---
 import Basis from "../layouts/Basis.astro";
+import Guirlande from "../components/Guirlande.astro";
 import huisstijl from "../huisstijl.css?raw";
 // Veelgestelde vragen: één bron voor de pagina en voor de gestructureerde data (FAQPage).
 const FAQ = [
-  ["Is mijn gemeente erbij?", "Ja, als ze in Vlaanderen ligt: we werken met de regels van alle 285 Vlaamse gemeenten. Publiceert je gemeente geen vaste termijn, dan rekenen we met de strengste vergelijkbare en vragen we het na. <a href=\"/gemeenten/\">Bekijk alle gemeenten</a>."],
-  ["Waarom een volmacht?", "We dienen de aanvraag in jouw naam in. De volmacht toont de gemeente dat dat met jouw toestemming gebeurt. Je tekent ze online: naam typen en aanvinken. Ze geldt enkel voor dit evenement, tot de gemeente beslist en uiterlijk tot de dag van je evenement."],
-  ["Moet ik zelf ergens inloggen?", "Soms. Vraagt de gemeente een account of itsme van de organisator, bijvoorbeeld om feestmateriaal te lenen, dan zeggen we je precies wat je moet doen."],
-  ["Wie is het aanspreekpunt van de gemeente?", "Tot de beslissing wij. Vraagt de gemeente nog iets, dan bezorgen we het zelf als het al in je dossier zit, en anders vragen we het aan jou. De beslissing sturen we meteen door. Sommige gemeenten mailen of bellen ook rechtstreeks naar jou; laat het ons dan weten."],
-  ["Wat als de gemeente lang wacht met beslissen?", "Sommige gemeenten beslissen pas op een schepencollege, soms vlak voor je evenement. Dat is normaal. We geven door wat binnenkomt, maar we rappelleren de gemeente niet: een volledige aanvraag op tijd is het beste wat we kunnen doen."],
-  ["Heb ik een verzekering of bewaking nodig?", "Dat hangt van je gemeente en je evenement af. Een verzekering burgerlijke aansprakelijkheid raden we altijd aan, en sommige gemeenten vragen er een attest van. Bewaking is in sommige gemeenten verplicht, bijvoorbeeld bij fuiven of vanaf 500 bezoekers. Het formulier toont de voorwaarden die we van jouw gemeente kennen. Werk je met vrijwilligers, dan vragen wij de toelating van de burgemeester mee aan."],
-  ["Wat als ik te laat ben?", "Dat zie je meteen. Is de deadline van je gemeente voorbij, of ligt ze minder dan 2 werkdagen weg, dan kan je de aanvraag niet doorsturen: zo kort dag kunnen we niet beloven dat het lukt. Kies dan een latere datum als dat kan, of neem zelf contact op met de gemeente. Ligt de deadline binnen 5 werkdagen, dan kan het nog: we behandelen je aanvraag dan met voorrang, met een spoedtoeslag van € 15."],
-  ["Komt er nog btw bij?", "Nee. De prijs is wat je betaalt. Als kleine onderneming rekenen we geen btw aan."],
-  ["Wat met feestmateriaal van de gemeente?", "We vragen het mee aan, met wat marge. Leent de gemeente iets niet uit, of niet aan jou, dan laten we dat weten zodat je het tijdig zelf kan huren."]
+  ["Is mijn gemeente erbij?", "Ja, als ze in Vlaanderen ligt: ik werk met de regels van alle 285 Vlaamse gemeenten. Publiceert je gemeente geen vaste termijn, dan reken ik met de strengste vergelijkbare en vraag ik het na. <a href=\"/gemeenten/\">Bekijk alle gemeenten</a>."],
+  ["Waarom een volmacht?", "Ik dien de aanvraag in jouw naam in. De volmacht toont de gemeente dat dat met jouw toestemming gebeurt. Je tekent ze online: naam typen en aanvinken. Ze geldt enkel voor dit evenement, tot de gemeente beslist en uiterlijk tot de dag van je evenement."],
+  ["Moet ik zelf ergens inloggen?", "Soms. Vraagt de gemeente een account of itsme van de organisator, bijvoorbeeld om feestmateriaal te lenen, dan zeg ik je precies wat je moet doen."],
+  ["Wie is het aanspreekpunt van de gemeente?", "Tot de beslissing ben ik dat. Vraagt de gemeente nog iets, dan bezorg ik het zelf als het al in je dossier zit, en anders vraag ik het aan jou. De beslissing stuur ik meteen door. Sommige gemeenten mailen of bellen ook rechtstreeks naar jou; laat het me dan weten."],
+  ["Wat als de gemeente lang wacht met beslissen?", "Sommige gemeenten beslissen pas op een schepencollege, soms vlak voor je evenement. Dat is normaal. Ik geef door wat binnenkomt, maar ik rappelleer de gemeente niet: een volledige aanvraag op tijd is het beste wat ik kan doen."],
+  ["Heb ik een verzekering of bewaking nodig?", "Dat hangt van je gemeente en je evenement af. Een verzekering burgerlijke aansprakelijkheid raad ik altijd aan, en sommige gemeenten vragen er een attest van. Bewaking is in sommige gemeenten verplicht, bijvoorbeeld bij fuiven of vanaf 500 bezoekers. Het formulier toont de voorwaarden die ik van jouw gemeente ken. Werk je met vrijwilligers, dan vraag ik de toelating van de burgemeester mee aan."],
+  ["Wat als ik te laat ben?", "Dat zie je meteen. Is de deadline van je gemeente voorbij, of ligt ze minder dan 2 werkdagen weg, dan kan je de aanvraag niet doorsturen: zo kort dag kan ik niet beloven dat het lukt. Kies dan een latere datum als dat kan, of neem zelf contact op met de gemeente. Ligt de deadline binnen 5 werkdagen, dan kan het nog: ik behandel je aanvraag dan met voorrang, met een spoedtoeslag van € 15."],
+  ["Komt er nog btw bij?", "Nee. De prijs is wat je betaalt. Als kleine onderneming reken ik geen btw aan."],
+  ["Wat met feestmateriaal van de gemeente?", "Ik vraag het mee aan, met wat marge. Leent de gemeente iets niet uit, of niet aan jou, dan laat ik dat weten zodat je het tijdig zelf kan huren."]
 ];
 const tekst = (h) => h.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
 const LD = [
   { "@context": "https://schema.org", "@type": "Organization", name: "evenementaanvragen.be", url: "https://evenementaanvragen.be/",
     logo: "https://evenementaanvragen.be/icon-512.png", email: "thomas@evenementaanvragen.be", vatID: "BE0791797538",
     areaServed: { "@type": "AdministrativeArea", name: "Vlaanderen" },
-    description: "Wij berekenen de termijn van je gemeente, maken het dossier voor je evenementaanvraag op en dienen het in." },
+    description: "Ik bereken de termijn van je gemeente, maak het dossier voor je evenementaanvraag op en dien het in." },
   { "@context": "https://schema.org", "@type": "FAQPage",
     mainEntity: FAQ.map(([v, a]) => ({ "@type": "Question", name: v, acceptedAnswer: { "@type": "Answer", text: tekst(a) } })) },
 ];
 ---
-<Basis title="Evenement aanvragen bij je gemeente – evenementaanvragen.be" description="Wij berekenen de termijn van je gemeente, maken het dossier voor je evenementaanvraag op en dienen het in. Voor verenigingen, particulieren en bedrijven in Vlaanderen." home={true} toonStart={true} canonical="/">
+<Basis title="Evenement aanvragen bij je gemeente – evenementaanvragen.be" description="Ik bereken de termijn van je gemeente, maak het dossier voor je evenementaanvraag op en dien het in. Voor verenigingen, particulieren en bedrijven in Vlaanderen." home={true} toonStart={true} canonical="/">
 <style is:inline slot="head" set:html={huisstijl}></style>
 <script type="application/ld+json" slot="head" set:html={JSON.stringify(LD)}></script>
 <main id="top">
 <section class="hero"><div class="wrap">
-  <div>
-    <p class="bovenregel">Evenement aanvragen bij je gemeente</p>
-    <h1>Jij maakt het feest. <span>Wij regelen de aanvraag.</span></h1>
-    <p class="lead">Elke gemeente heeft haar eigen procedures, termijnen en eisen. Wij weten welke, maken je aanvraag op en dienen ze op tijd in. Voor verenigingen, particulieren en bedrijven.</p>
-    <div class="cta">
-      <a class="btn primary" href="/aanvraag">Start je aanvraag <span class="arr" aria-hidden="true">→</span></a>
-      <a class="btn" href="#prijzen">Vanaf € 35</a>
+  <h1>Jij maakt het feest.<br><span>Ik regel de aanvraag.</span></h1>
+  <div class="hero-rij">
+    <div>
+      <p class="lead">Elke gemeente heeft haar eigen procedures, termijnen en eisen. Ik weet welke, maak je aanvraag op en dien ze op tijd in. Voor verenigingen, particulieren en bedrijven.</p>
+      <div class="cta">
+        <a class="btn primary" href="/aanvraag">Start je aanvraag <span class="arr" aria-hidden="true">→</span></a>
+        <p class="hand" style="max-width:11em">Elke aanvraag gaat door mijn handen. – Thomas</p>
+      </div>
+      <p class="facts"><a href="/gemeenten/"><b>285</b> Vlaamse gemeenten</a> · <b>10 minuten</b> invullen · <a href="#prijzen">vanaf € 35</a></p>
     </div>
-    <p class="facts"><a href="/gemeenten/" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--line-2)"><b>285</b> Vlaamse gemeenten</a> · <b>10 minuten</b> invullen</p>
-  </div>
 
-  <aside class="panel" aria-labelledby="calc-t">
-    <div class="k" id="calc-t">Ben je op tijd?</div>
-    <div id="c-out" aria-live="polite">
-      <div class="verdict leeg"><div class="v-kop neutraal">Waar en wanneer is je evenement?</div><p class="v-zin">Je ziet meteen tot wanneer je kunt indienen en of je op tijd bent.</p></div>
-    </div>
-    <form class="fields" onsubmit="return false" aria-label="Termijncheck">
-      <label class="full" for="c-gem">Gemeente<select id="c-gem"><option>Laden…</option></select></label>
-      <label for="c-type">Soort<select id="c-type"></select></label>
-      <label for="c-datum">Datum<input id="c-datum" type="date"></label>
-      <label class="full vink" for="c-meer"><input id="c-meer" type="checkbox"> Het evenement duurt meerdere dagen <span class="vinkhint">(een feest dat na middernacht eindigt, telt als één dag)</span></label>
-    </form>
-    <div id="c-go"></div>
-    <div id="c-her" hidden></div>
-  </aside>
+    <aside class="panel" aria-labelledby="calc-t">
+      <span class="plakband" aria-hidden="true"></span>
+      <svg class="sticker" aria-hidden="true" viewBox="0 0 132 132"><polygon points="126.0,66.0 116.7,77.6 120.1,92.0 106.7,98.4 103.4,112.9 88.6,112.9 79.4,124.5 66.0,118.0 52.6,124.5 43.4,112.9 28.6,112.9 25.3,98.4 11.9,92.0 15.3,77.6 6.0,66.0 15.3,54.4 11.9,40.0 25.3,33.6 28.6,19.1 43.4,19.1 52.6,7.5 66.0,14.0 79.4,7.5 88.6,19.1 103.4,19.1 106.7,33.6 120.1,40.0 116.7,54.4" fill="#5CF29B" stroke="#1A1B4B" stroke-width="2" stroke-linejoin="round"/><text x="66" y="57">FF</text><text x="66" y="80">CHECKEN</text></svg>
+      <div class="k" id="calc-t">Ben je op tijd?</div>
+      <div id="c-out" aria-live="polite">
+        <div class="verdict leeg"><div class="v-kop neutraal">Waar en wanneer is je evenement?</div><p class="v-zin">Je ziet meteen tot wanneer je kunt indienen en of je op tijd bent.</p></div>
+      </div>
+      <form class="fields" onsubmit="return false" aria-label="Termijncheck">
+        <label class="full" for="c-gem">Gemeente<select id="c-gem"><option>Laden…</option></select></label>
+        <label for="c-type">Soort<select id="c-type"></select></label>
+        <label for="c-datum">Datum<input id="c-datum" type="date"></label>
+        <label class="full vink" for="c-meer"><input id="c-meer" type="checkbox"> Het evenement duurt meerdere dagen <span class="vinkhint">(een feest dat na middernacht eindigt, telt als één dag)</span></label>
+      </form>
+      <div id="c-go"></div>
+      <div id="c-her" hidden></div>
+    </aside>
+  </div>
 </div></section>
 
+<ul class="stroken" aria-label="Voor elk evenement">
+  <li>Fuif</li><li>Buurtfeest</li><li>Eetfestijn</li><li>Concert</li><li>Rommelmarkt</li><li>Kermis</li><li>Schoolfeest</li><li>Braderij</li><li>Sportdag</li>
+</ul>
+
 <section class="blk" id="werkwijze"><div class="wrap">
-  <h2>Tien minuten van jou. De rest is voor ons.</h2>
+  <h2>Tien minuten van jou.<br><span class="markeer">De rest is voor mij.</span></h2>
   <p class="intro">Zo verloopt een aanvraag, met een voorbeeld: een fuif voor 200 mensen in een zaal in Oostende.</p>
 
   <ol class="flow">
     <li class="fl">
       <div class="fl-tx">
         <span class="fl-nr">1</span>
-        <h3>Vertel ons over je evenement</h3>
+        <h3>Vertel me over je evenement</h3>
         <p>In tien minuten vul je in wat, waar, wanneer en voor hoeveel mensen. Je ziet meteen je deadline en je prijs, en je betaalt online.</p>
       </div>
       <div class="mock mk-anim" aria-hidden="true">
@@ -81,8 +89,8 @@ const LD = [
     <li class="fl">
       <div class="fl-tx">
         <span class="fl-nr">2</span>
-        <h3>We zoeken uit wat jouw gemeente vraagt</h3>
-        <p>Welk loket, welke termijn, welke plannen en bijlagen. Elke gemeente doet het anders: wij houden het per gemeente bij.</p>
+        <h3>Ik zoek uit wat jouw gemeente vraagt</h3>
+        <p>Welk loket, welke termijn, welke plannen en bijlagen. Elke gemeente doet het anders: ik houd het per gemeente bij.</p>
       </div>
       <div class="mock mk-anim" aria-hidden="true">
         <div class="mk-bar"><i></i><i></i><i></i><span>Oostende · fuif in een zaal</span></div>
@@ -100,7 +108,7 @@ const LD = [
       <div class="fl-tx">
         <span class="fl-nr">3</span>
         <h3>Jouw plan in een paar klikken</h3>
-        <p>Je grondplan of inplantingsplan maak je in onze plantekenaar. Die leidt je stap voor stap: de zaal of het terrein, het podium, de bar, de nooduitgangen. Hij toetst meteen aan de eisen van de brandweer en maakt er een plan op schaal van. Wij kijken het na voor we indienen.</p>
+        <p>Je grondplan of inplantingsplan maak je in mijn plantekenaar. Die leidt je stap voor stap: de zaal of het terrein, het podium, de bar, de nooduitgangen. Hij toetst meteen aan de eisen van de brandweer en maakt er een plan op schaal van. Ik kijk het na voor ik indien.</p>
       </div>
       <div class="mock mk-anim" aria-hidden="true">
         <div class="mk-bar"><i></i><i></i><i></i><span>Plantekenaar</span></div>
@@ -133,7 +141,7 @@ const LD = [
     <li class="fl">
       <div class="fl-tx">
         <span class="fl-nr">4</span>
-        <h3>We maken het dossier op en dienen in</h3>
+        <h3>Ik maak het dossier op en dien in</h3>
         <p>Alles ingevuld en bijgevoegd, ruim voor je deadline ingediend. Jij krijgt de bevestiging.</p>
       </div>
       <div class="mock mk-anim mk-dossier" aria-hidden="true">
@@ -153,46 +161,57 @@ const LD = [
     <li class="fl">
       <div class="fl-tx">
         <span class="fl-nr">5</span>
-        <h3>Tot de beslissing loopt alles via ons</h3>
-        <p>Zit het antwoord al in je dossier, dan bezorgen wij het meteen. Zo niet, dan vragen we het aan jou. De beslissing sturen we je door.</p>
+        <h3>Tot de beslissing loopt alles via mij</h3>
+        <p>Zit het antwoord al in je dossier, dan bezorg ik het meteen. Zo niet, dan vraag ik het aan jou. De beslissing stuur ik je door.</p>
       </div>
       <div class="mock mk-anim" aria-hidden="true">
         <div class="mk-bar"><i></i><i></i><i></i><span>evenementaanvragen.be</span></div>
         <div class="mk-chat">
-          <p style="--i:0" class="w">De stad vraagt nog je EHBO-attest. Kan je het ons bezorgen?</p>
+          <p style="--i:0" class="w">De stad vraagt nog je EHBO-attest. Kan je het me bezorgen?</p>
           <p style="--i:1" class="j">Hier is het. 📎</p>
-          <p style="--i:2" class="w">Dank je, wij bezorgen het aan de stad.</p>
+          <p style="--i:2" class="w">Dank je, ik bezorg het aan de stad.</p>
           <p style="--i:3" class="w ok">Je toelating is binnen. 🎉</p>
         </div>
       </div>
     </li>
   </ol>
+
+  <div class="backstage">
+    <div class="foto"><img src="/img/thomas-opbouw.jpg" alt="Thomas stelt lampen af tijdens een opbouw" width="900" height="1125" loading="lazy"><span class="plakband midden" aria-hidden="true"></span></div>
+    <div class="tekst">
+      <h2>Even <span class="markeer wit">backstage.</span></h2>
+      <p>Ik sta zelf al jaren tussen podia, togen en nadarhekken: als muzikant, en als organisator van concerten en fuiven. Ik weet dus hoe het voelt als je feest klaar is en het papierwerk nog niet. Dat stuk mag je aan mij laten.</p>
+      <p class="hand naam">Thomas</p>
+    </div>
+  </div>
 </div></section>
 
 <section class="blk" id="prijzen"><div class="wrap">
-  <h2>Klein feest of groot feest. Alles inbegrepen.</h2>
-  <p class="lead" style="margin-top:14px;max-width:46ch">Het formulier toont je prijs voor je iets betaalt. Geen verrassingen.</p>
-  <div class="cards">
-    <article class="card">
-      <div class="tier"><span>Tot 499 aanwezigen</span><small>Plantekenaar inbegrepen</small></div>
-      <div class="amt"><b>€ 35</b><span>per evenement</span></div>
-      <p class="when">1 evenement<i>·</i>1 gemeente<i>·</i>tot 499 aanwezigen</p>
+  <h2>Klein feest of groot feest.<br><span class="markeer blauw">Alles inbegrepen.</span></h2>
+  <p class="intro">Het formulier toont je prijs voor je iets betaalt. Geen verrassingen.</p>
+  <div class="tickets">
+    <article class="ticket">
+      <div class="prijs">
+        <div><h3>Tot 499 aanwezigen</h3><small>Plantekenaar inbegrepen</small></div>
+        <div class="amt"><b>€ 35</b><span>per evenement</span></div>
+      </div>
       <ul>
         <li>Deadline van je gemeente</li>
         <li>Volledig dossier</li>
-        <li>Je plan op schaal in onze plantekenaar, door ons nagekeken</li>
+        <li>Je plan op schaal in mijn plantekenaar, door mij nagekeken</li>
         <li>Bewonersbrief en materiaal</li>
         <li>Toelating voor vrijwillige bewaking, als je gemeente die apart vraagt</li>
         <li>Indiening</li>
         <li>Tussenpersoon tot de beslissing</li>
-        <li>Een fout van ons herstellen we gratis</li>
+        <li>Een fout van mij herstel ik gratis</li>
       </ul>
     </article>
-    <article class="card plus">
-      <div class="tier"><span>Vanaf 500 aanwezigen</span><small>Veiligheidsplan inbegrepen</small></div>
-      <div class="amt"><b>€ 65</b><span>per evenement</span></div>
-      <p class="when">1 evenement<i>·</i>1 gemeente<i>·</i>tot 999 aanwezigen</p>
-      <ul>
+    <article class="ticket">
+      <div class="prijs">
+        <div><h3>Vanaf 500 aanwezigen</h3><small>Veiligheidsplan inbegrepen</small></div>
+        <div class="amt"><b>€ 65</b><span>per evenement, tot 999 aanwezigen</span></div>
+      </div>
+      <ul style="grid-template-columns:1fr">
         <li>Dezelfde service als het pakket van € 35</li>
         <li>Plus je veiligheidsplan: wie wat doet, de uitgangen, bewaking, EHBO en wat te doen als er iets misloopt</li>
       </ul>
@@ -203,21 +222,29 @@ const LD = [
   </div>
   <div class="notes">
     <div class="note"><b>Spoed</b>Deadline binnen 5 werkdagen: + € 15. Minder dan 2 werkdagen: niet meer mogelijk</div>
-    <div class="note"><b>Niet in ons aanbod</b>1.000+ bezoekers, meerdere gemeenten, stoeten, wielerwedstrijden</div>
+    <div class="note"><b>Niet in mijn aanbod</b>1.000+ bezoekers, meerdere gemeenten, stoeten, wielerwedstrijden</div>
   </div>
 </div></section>
 
 <section class="blk" id="vragen"><div class="wrap">
-  <h2>Wat mensen ons vragen</h2>
+  <h2>Vragen en <span class="markeer">antwoorden</span></h2>
   <div class="faq">
     {FAQ.map(([v, a]) => <details><summary>{v}</summary><p set:html={a}></p></details>)}
   </div>
-
-  <div class="final">
-    <div><h2>Klaar voor je evenement?</h2></div>
-    <a class="btn primary" href="/aanvraag">Start je aanvraag <span class="arr" aria-hidden="true">→</span></a>
-  </div>
 </div></section>
+
+<section class="nacht">
+  <Guirlande donker />
+  <div class="wrap">
+    <p class="hand">Nog één klik tot de soundcheck.</p>
+    <h2>Klaar voor je <span>evenement?</span></h2>
+    <p>Tien minuten invullen. Daarna neem ik het over, tot die aanvraag binnen is.</p>
+    <div class="rij">
+      <a class="btn primary" href="/aanvraag">Start je aanvraag <span class="arr" aria-hidden="true">→</span></a>
+      <svg aria-hidden="true" viewBox="0 0 170 70" width="170" height="70"><circle cx="14" cy="20" r="7" fill="#5CF29B"/><rect x="38" y="40" width="22" height="9" rx="4.5" fill="#8CC8FF" transform="rotate(-24 49 44)"/><path d="M70 14l12 5-9 9z" fill="#FF8FD0"/><circle cx="98" cy="48" r="5" fill="#fff"/><rect x="108" y="12" width="20" height="8" rx="4" fill="#5CF29B" transform="rotate(30 118 16)"/><path d="M132 44c6-8 10 8 16 0s10 8 16 0" fill="none" stroke="#8CC8FF" stroke-width="4" stroke-linecap="round"/><circle cx="152" cy="18" r="6" fill="#FF8FD0"/><path d="M20 52l10 8-12 3z" fill="#8CC8FF"/></svg>
+    </div>
+  </div>
+</section>
 </main>
 <Fragment slot="scripts">
 <script is:inline>
@@ -272,7 +299,7 @@ const LD = [
 <script is:inline>
 (function(){
   const gem=$("c-gem"), typ=$("c-type"), dat=$("c-datum"), meer=$("c-meer"), out=$("c-out"), go=$("c-go"), her=$("c-her");
-  TYPES.forEach(([k,v])=>typ.appendChild(new Option(v+(BUITEN_AANBOD_TYPES.includes(k)?" (nog niet in ons aanbod)":""),k)));
+  TYPES.forEach(([k,v])=>typ.appendChild(new Option(v+(BUITEN_AANBOD_TYPES.includes(k)?" (nog niet in mijn aanbod)":""),k)));
   const zoeker=gemeenteZoeker(gem);
   typ.value="fuif";
   const slug=n=>n.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
@@ -294,13 +321,13 @@ const LD = [
   function show(){
     meeNemen(gem.value);
     const buiten=buitenAanbod(typ.value,0);
-    if(buiten){go.innerHTML='';herinneringBlok(her,null);out.innerHTML='<div class="verdict"><div class="v-kop neutraal">Niet in ons aanbod</div><p class="v-zin">'+esc(buiten)+'</p></div>';return;}
+    if(buiten){go.innerHTML='';herinneringBlok(her,null);out.innerHTML='<div class="verdict"><div class="v-kop neutraal">Niet in mijn aanbod</div><p class="v-zin">'+esc(buiten)+'</p></div>';return;}
     const r=RULES.find(x=>x.gemeente===gem.value);
     if(!r||!dat.value){go.innerHTML='';herinneringBlok(her,null);out.innerHTML='<div class="verdict leeg"><div class="v-kop neutraal">Waar en wanneer is je evenement?</div><p class="v-zin">Je ziet meteen tot wanneer je kunt indienen en of je op tijd bent.</p><div class="tl" aria-hidden="true"><div class="tl-lijn"><span class="tl-pt" style="left:0%"></span><span class="tl-pt dl leeg" style="left:62%"></span><span class="tl-pt ev" style="left:100%"></span></div><div class="tl-lab"><span class="l" style="left:0%">vandaag</span><span style="left:62%">deadline?</span><span class="r" style="left:100%">evenement</span></div></div></div>';return;}
     const ev={gem:r.gemeente,type:typ.value,date:new Date(dat.value+"T00:00:00"),visitors:150,marge:5,groot:false,nieuw:false,meerdaags:meer.checked,od:false,
       x:{muziek:null,sterkeDrank:null,alcohol:null,verkeer:null,materiaal:null,publiciteit:null,od:null,stroomgroep:null,subsidie:null}};
     let res=evaluate(r,ev); if(res.unknown){const f=fallback(r,ev); if(f) res=f;}
-    if(res.unknown){herinneringBlok(her,null);out.innerHTML='<div class="verdict"><div class="v-kop neutraal">Termijn nog niet gekend</div><p class="v-zin">Start je aanvraag, dan zoeken wij het voor je op.</p></div>';go.innerHTML='<a class="btn primary go-btn" href="/aanvraag?gemeente='+encodeURIComponent(r.gemeente)+'&type='+encodeURIComponent(typ.value)+'&datum='+iso(ev.date)+(meer.checked?'&meerdaags=ja':'')+'">Wij dienen het in voor je <span class="arr" aria-hidden="true">→</span></a>'+overzicht(r);return;}
+    if(res.unknown){herinneringBlok(her,null);out.innerHTML='<div class="verdict"><div class="v-kop neutraal">Termijn nog niet gekend</div><p class="v-zin">Start je aanvraag, dan zoek ik het voor je op.</p></div>';go.innerHTML='<a class="btn primary go-btn" href="/aanvraag?gemeente='+encodeURIComponent(r.gemeente)+'&type='+encodeURIComponent(typ.value)+'&datum='+iso(ev.date)+(meer.checked?'&meerdaags=ja':'')+'">Ik dien het in voor je <span class="arr" aria-hidden="true">→</span></a>'+overzicht(r);return;}
     // Zelfde oordeel als de intake (indienmoment.js)
     const o=indienOordeel(res), MAP={laat:"late",tekort:"late",twijfel:"tight",krap:"tight",ok:"ok",geschat:"ok"};
     const st=MAP[o.soort];
@@ -308,7 +335,7 @@ const LD = [
     const txt={laat:"te laat",tekort:"te kort dag",twijfel:"onzeker",krap:"krap",ok:"op tijd",geschat:"schatting"}[o.soort];
     const num = voorbij ? "0" : String(d);
     out.innerHTML=oordeelHTML(res,o,ev.date);
-    go.innerHTML=(st==="late"?'':'<a class="btn primary go-btn" href="/aanvraag?gemeente='+encodeURIComponent(r.gemeente)+'&type='+encodeURIComponent(typ.value)+'&datum='+iso(ev.date)+(meer.checked?'&meerdaags=ja':'')+'">Wij dienen het in voor je <span class="arr" aria-hidden="true">→</span></a>')+overzicht(r);
+    go.innerHTML=(st==="late"?'':'<a class="btn primary go-btn" href="/aanvraag?gemeente='+encodeURIComponent(r.gemeente)+'&type='+encodeURIComponent(typ.value)+'&datum='+iso(ev.date)+(meer.checked?'&meerdaags=ja':'')+'">Ik dien het in voor je <span class="arr" aria-hidden="true">→</span></a>')+overzicht(r);
     herinneringBlok(her,st==="late"?null:{gemeente:r.gemeente,type:typ.value,datum:dat.value,meerdaags:meer.checked?"ja":"",deadline:res.best.date});
   }
   fetch("/regels.json").then(r=>r.json()).then(data=>{
@@ -330,7 +357,7 @@ const LD = [
     if(mee.gemeente) aangeraakt=true;
     zoeker.vul();
     show();
-  }).catch(()=>{out.innerHTML='<div class="deadline">De gemeentelijst kon niet laden.</div><p class="rule">Start gerust je aanvraag: wij rekenen het voor je uit.</p>';});
+  }).catch(()=>{out.innerHTML='<div class="deadline">De gemeentelijst kon niet laden.</div><p class="rule">Start gerust je aanvraag: ik reken het voor je uit.</p>';});
   [gem,typ,dat,meer].forEach(el=>{const z=()=>{aangeraakt=true;show();};el.addEventListener("change",z);el.addEventListener("input",z)});
 })();
 </script>
