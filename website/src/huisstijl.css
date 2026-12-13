@@ -374,11 +374,12 @@ footer.foot a{color:#D6D6E8}
 @keyframes twinkel{0%,100%{opacity:.14}50%{opacity:.5}}
 /* Even backstage */
 .backstage{margin-top:96px;background:var(--blauw);border-radius:38px 46px 36px 44px;padding:60px clamp(20px,5vw,72px);display:flex;flex-wrap:wrap;gap:40px clamp(32px,6vw,88px);align-items:center}
-.backstage .foto{flex:0 1 300px;width:300px;max-width:100%;position:relative;transform:rotate(-3deg)}
-.backstage .foto img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border:2px solid var(--ink);border-radius:30px 24px 32px 22px}
+.backstage .foto{flex:0 1 310px;width:310px;max-width:100%;margin:0;position:relative;transform:rotate(-3deg);background:#fff;padding:14px 14px 0;border-radius:4px;box-shadow:0 1px 0 rgba(26,27,75,.18),0 14px 28px -12px rgba(26,27,75,.45)}
+.backstage .foto img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:60% 40%;border-radius:2px}
+.backstage .foto figcaption{height:62px;display:grid;place-items:center;font:700 26px/1 var(--f-hand);color:var(--pen);transform:rotate(-1.5deg)}
 .backstage .tekst{flex:1 1 420px;min-width:0;display:grid;gap:26px}
 .backstage .tekst p:not(.hand){font-size:clamp(20px,1.9vw,25px);line-height:1.45;font-weight:500;max-width:27em}
-@media (max-width:880px){.backstage{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;gap:26px;padding-block:44px 48px}.backstage .tekst{display:contents}.backstage h2{order:-1}.backstage .foto{flex:none;align-self:flex-start;margin:6px 0 8px 4px}}
+@media (max-width:880px){.backstage{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;gap:26px;padding-block:44px 48px}.backstage .tekst{display:contents}.backstage h2{order:-1}.backstage .foto{flex:none;align-self:flex-start;margin:10px 0 12px 4px}}
 /* Tickets (prijzen) */
 .tickets{display:grid;gap:24px;margin-top:44px}
 .ticket{border:2px solid var(--ink);border-radius:34px 28px 32px 26px;overflow:hidden;display:flex;flex-wrap:wrap;background:#fff}
