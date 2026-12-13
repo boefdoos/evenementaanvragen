@@ -1,7 +1,7 @@
 ---
 import Basis from "../layouts/Basis.astro";
 ---
-<Basis title="Aanvraag · evenementaanvragen.be" description="Vertel me over je evenement. Ik bereken de deadline bij je gemeente, maak het dossier op en dien het in." home={false} toonStart={false} canonical="/aanvraag">
+<Basis title="Aanvraag · evenementaanvragen.be" description="Vertel over je evenement en zie meteen de deadline bij je gemeente. Het dossier wordt opgemaakt en ingediend." home={false} toonStart={false} canonical="/aanvraag">
 <style is:inline slot="head">
 /* Zelfde huisstijl als de startpagina (affichestijl): wit, nachtblauw, lichtblauw en groen. Deze pagina draagt haar eigen stijlblok.
    Formulier = één smalle kolom; elke sectie is een kaart met een genummerde kop zoals de stappen op de startpagina. */
@@ -232,21 +232,21 @@ input[type=file]::file-selector-button{font:600 14px/1 var(--f-body);background:
 <main>
 <section class="intro" id="intro"><div class="wrap narrow">
   <h1>Vertel me over <span>je evenement.</span></h1>
-  <p class="lead">Vijf korte stappen, samen een tiental minuten. Daarna neem ik het over: dossier opmaken, materiaal aanvragen en indienen bij je gemeente. Weet je iets nog niet? Kies <b>weet niet</b>. Ik zoek uit wat je gemeente echt vraagt, en kom hoogstens één keer bij je terug met wat ik nog nodig heb.</p>
+  <p class="lead">Vijf korte stappen, samen een tiental minuten. Daarna neem ik het over: dossier opmaken, materiaal aanvragen en indienen bij je gemeente. Weet je iets nog niet? Kies <b>weet niet</b>. Wat je gemeente echt vraagt, zoek ik uit. Je krijgt hoogstens één keer een vraag terug over wat nog ontbreekt.</p>
 </div></section>
 
 <div class="wrap narrow">
   <!-- Testfase volzet (Plafond.gs, 25/11/2026): getoond als het script "volzet" meldt. -->
   <section id="volzet" class="volzet" hidden aria-live="polite">
     <h2>De testfase is volzet.</h2>
-    <p>Ik neem tijdens de testfase maar een beperkt aantal aanvragen tegelijk aan, zodat elke aanvraag de aandacht krijgt die ze verdient. Laat je e-mailadres achter: zodra er plaats is, mail ik je één keer.</p>
+    <p>Tijdens de testfase is er maar plaats voor een beperkt aantal aanvragen tegelijk, zodat elke aanvraag de aandacht krijgt die ze verdient. Laat je e-mailadres achter: zodra er plaats is, krijg je één mail.</p>
     <form id="wachtlijst" novalidate>
       <input type="email" name="email" autocomplete="email" inputmode="email" placeholder="jouw@mailadres.be" aria-label="Je e-mailadres" required>
       <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="her-hp">
       <button class="btn" type="submit">Zet me op de lijst</button>
     </form>
     <p class="wl-m" role="status"></p>
-    <p class="wl-fijn">Je deadline blijft wel van jou. Hoeveel tijd je nog hebt, zie je in de gratis <a href="/">termijncheck</a>. Je adres wis ik zodra ik je gemaild heb, en ten laatste na drie maanden. <a href="/privacy#wachtlijst">Privacy</a></p>
+    <p class="wl-fijn">Je deadline blijft wel van jou. Hoeveel tijd je nog hebt, zie je in de gratis <a href="/">termijncheck</a>. Je adres wordt gewist zodra die mail verstuurd is, en ten laatste na drie maanden. <a href="/privacy#wachtlijst">Privacy</a></p>
   </section>
   <ol class="stappen" id="stappen" aria-label="Stappen van de aanvraag"></ol>
 
@@ -317,7 +317,7 @@ input[type=file]::file-selector-button{font:600 14px/1 var(--f-body);background:
         <div class="field full" id="odwrap" hidden>
           <label for="od_zone">Wat komt er op straat, stoep of plein, en waar precies? <span class="hint">(zo goed als je kan)</span></label>
           <input id="od_zone" name="od_zone" placeholder="bv. bar en 10 tafels op de stoep voor nr. 12, of de straat dicht tussen nr. 2 en 20">
-          <div class="hint">Je hoeft geen grenzen of oppervlaktes te kennen. Ik duid het stuk aan op de kaart van de gemeente.</div>
+          <div class="hint">Je hoeft geen grenzen of oppervlaktes te kennen. Het stuk wordt voor je aangeduid op de kaart van de gemeente.</div>
         </div>
         <div class="field" id="tentwrap" hidden>
           <label for="tent_afmetingen">Afmetingen tent(en) <span class="hint">(lengte × breedte in meter)</span></label>
@@ -376,7 +376,7 @@ input[type=file]::file-selector-button{font:600 14px/1 var(--f-body);background:
         <p class="info" id="plannote" hidden></p>
         <div class="field full" id="zaalwrap" hidden>
           <div class="q" id="q_zaalplan">Heeft de zaal een eigen grondplan of evacuatieplan?</div>
-          <div class="hint">Vraag het aan de uitbater. Daarop teken je jouw opstelling in mijn plantekenaar en ik kijk ze na; dat is wat de brandweer meestal vraagt.</div>
+          <div class="hint">Vraag het aan de uitbater. Daarop teken je jouw opstelling in de plantekenaar. Ik kijk ze na; dat is wat de brandweer meestal vraagt.</div>
           <div class="seg" role="radiogroup" aria-labelledby="q_zaalplan">
             <label><input type="radio" id="zp_0" name="zaal_grondplan" value="ja"><span>ja, ik voeg het toe</span></label>
             <label><input type="radio" id="zp_1" name="zaal_grondplan" value="nee"><span>nee</span></label>
@@ -385,7 +385,7 @@ input[type=file]::file-selector-button{font:600 14px/1 var(--f-body);background:
         </div>
         <div class="field full">
           <div class="q" id="q_plan">Hoe bezorg je je plan?</div>
-          <div class="hint">Het inplantingsplan toont op schaal hoe alles op je terrein staat (tent, podium, bar, toiletten, doorgang voor hulpdiensten). Het grondplan toont één tent of zaal in detail (deuren, uitgangen, blustoestellen). Een duidelijke schets of foto volstaat om te starten. Geen plan? Dan teken je het na je betaling stap voor stap in mijn plantekenaar, die meteen de eisen van de brandweer controleert. Ik kijk het na. Dat zit altijd in de prijs.</div>
+          <div class="hint">Het inplantingsplan toont op schaal hoe alles op je terrein staat (tent, podium, bar, toiletten, doorgang voor hulpdiensten). Het grondplan toont één tent of zaal in detail (deuren, uitgangen, blustoestellen). Een duidelijke schets of foto volstaat om te starten. Geen plan? Dan teken je het na je betaling stap voor stap in de plantekenaar, die meteen de eisen van de brandweer controleert. Ik kijk het na. Dat zit altijd in de prijs.</div>
           <div class="seg" role="radiogroup" aria-labelledby="q_plan">
             <label><input type="radio" id="plan_0" name="inplantingsplan" value="bijgevoegd"><span>Ik voeg het toe</span></label>
             <label class="uitgelicht"><input type="radio" id="plan_1" name="inplantingsplan" value="hulp nodig"><span>Ik teken het in de plantekenaar</span></label>
@@ -400,7 +400,7 @@ input[type=file]::file-selector-button{font:600 14px/1 var(--f-body);background:
       </fieldset>
       <fieldset id="documenten">
         <legend><div class="sec-head"><span class="sec-title">Documenten</span></div></legend>
-        <p class="hint" style="margin:0;grid-column:1/-1;max-width:none">Gemeenten vragen deze documenten vaak, soms pas na de aanvraag. Voeg toe wat je al hebt; de rest mag later, dan zet ik het met een datum op je lijst.</p>
+        <p class="hint" style="margin:0;grid-column:1/-1;max-width:none">Gemeenten vragen deze documenten vaak, soms pas na de aanvraag. Voeg toe wat je al hebt; de rest mag later, dan komt het met een datum op je lijst.</p>
         <div id="doclijst" class="full"></div>
         <div class="field full">
           <label for="doc_andere_file">Andere nuttige documenten <span class="hint">(optioneel, bv. flyer, draaiboek, grondplan van de zaal)</span></label>
@@ -411,7 +411,7 @@ input[type=file]::file-selector-button{font:600 14px/1 var(--f-body);background:
         <legend><div class="sec-head"><span class="sec-title">Materiaal</span></div></legend>
         <p class="info" id="matnote" hidden></p>
         <div class="yn" id="matyn">
-          <div><div class="q" id="q_materiaal">Materiaal lenen van de gemeente?</div><div class="hint">Ik vraag alles in één keer aan, met wat marge, zodat er achteraf niets bij moet. Wat de gemeente niet uitleent of niet aan jou uitleent, moet je zelf huren. Dat laat ik je weten vóór ik indien.</div></div>
+          <div><div class="q" id="q_materiaal">Materiaal lenen van de gemeente?</div><div class="hint">Alles wordt in één keer aangevraagd, met wat marge, zodat er achteraf niets bij moet. Wat de gemeente niet uitleent of niet aan jou uitleent, moet je zelf huren. Dat hoor je vóór de indiening.</div></div>
           <div class="seg" role="radiogroup" aria-labelledby="q_materiaal">
             <label><input type="radio" id="materiaal_0" name="materiaal" value="ja"><span>ja</span></label>
             <label><input type="radio" id="materiaal_1" name="materiaal" value="nee"><span>nee</span></label>
@@ -475,7 +475,7 @@ input[type=file]::file-selector-button{font:600 14px/1 var(--f-body);background:
         <label class="check" for="herroeping" id="herroepwrap" hidden><input type="checkbox" id="herroeping" name="herroeping" value="ja" disabled><span>Ik vraag om meteen te starten. Ik weet dat ik mijn herroepingsrecht verlies zodra de aanvraag volledig is ingediend. <span class="req">*</span></span></label>
         <div class="full" id="betalerwrap" hidden>
           <div class="yn">
-            <div><div class="q" id="q_betaler">Wie betaalt?</div><div class="hint">Regelt iemand anders de betaling, zoals de penningmeester of de boekhouding? Dan stuur ik het betaalverzoek rechtstreeks naar die persoon, met jou in kopie.</div></div>
+            <div><div class="q" id="q_betaler">Wie betaalt?</div><div class="hint">Regelt iemand anders de betaling, zoals de penningmeester of de boekhouding? Dan gaat het betaalverzoek rechtstreeks naar die persoon, met jou in kopie.</div></div>
             <div class="seg" role="radiogroup" aria-labelledby="q_betaler">
               <label><input type="radio" id="betaler_0" name="betaler" value="ik" checked><span>ik</span></label>
               <label><input type="radio" id="betaler_1" name="betaler" value="anders"><span>iemand anders</span></label>
@@ -497,7 +497,7 @@ input[type=file]::file-selector-button{font:600 14px/1 var(--f-body);background:
   <section class="bezig" id="bezig" hidden aria-live="polite">
     <div class="spin" aria-hidden="true"></div>
     <div>
-      <h2>Even geduld, ik zet je aanvraag klaar.</h2>
+      <h2>Even geduld, je aanvraag wordt klaargezet.</h2>
       <p id="bezig-stap">Gegevens veilig opslaan…</p>
       <p class="fijn">Dit duurt meestal 5 tot 15 seconden. Sluit deze pagina niet.</p>
     </div>
@@ -519,7 +519,7 @@ input[type=file]::file-selector-button{font:600 14px/1 var(--f-body);background:
       <p id="done-betaler-tekst"></p>
       <p class="fijn">Toch liever zelf betalen? <a id="zelfbetalen" href="#">Dat kan hier</a>.</p>
     </div>
-    <p id="done-navraag" hidden>Ik kijk eerst de termijn van je gemeente na. Binnen twee werkdagen krijg je je deadline en een betaallink. Een bevestiging staat al in je mailbox.</p>
+    <p id="done-navraag" hidden>De termijn van je gemeente wordt eerst nagekeken. Binnen twee werkdagen krijg je je deadline en een betaallink. Een bevestiging staat al in je mailbox.</p>
   </section>
 </div>
 </main>
@@ -676,7 +676,7 @@ function pasAan() {
   // Materiaal: niet vragen waar de gemeente niet (aan jou) uitleent; enkel materiaal tonen dat ze niet uitdrukkelijk weigert.
   const geen = geenUitleen(), mn = document.getElementById("matnote");
   document.getElementById("matyn").hidden = !!geen;
-  if (geen) { document.getElementById("materiaal_1").checked = true; mn.innerHTML = "<b>" + esc(gem) + " " + geen + ".</b> Heb je toch iets nodig, zoals nadars of tafels, dan huur je het zelf. Zet het gerust bij de opmerkingen, dan neem ik het mee in je overzicht."; }
+  if (geen) { document.getElementById("materiaal_1").checked = true; mn.innerHTML = "<b>" + esc(gem) + " " + geen + ".</b> Heb je toch iets nodig, zoals nadars of tafels, dan huur je het zelf. Zet het gerust bij de opmerkingen, dan komt het mee in je overzicht."; }
   mn.hidden = !geen;
   const cat = u.catalogus || {};
   ml.querySelectorAll(".matrow").forEach(rw => { const weg = cat[rw.dataset.k] === "nee"; rw.hidden = weg; if (weg) rw.querySelector("input").value = ""; });
@@ -801,7 +801,7 @@ function pasVerplichtToe() {
   bt.textContent = lijst.has("bezoekers_totaal") ? "(een schatting volstaat)" : "(als je het weet)";
   const ph = document.getElementById("praktischhint");
   ph.textContent = PRAKTISCH.some(([k]) => lijst.has(k)) || ["bewaking", "ehbo"].some(k => lijst.has(k))
-    ? "Het aanvraagformulier van " + veld("gemeente") + " vraagt dit verplicht, dus ik heb overal een antwoord nodig. Weet je iets nog niet, vraag het dan even na: wat je invult, blijft bewaard zolang dit venster open is."
+    ? "Het aanvraagformulier van " + veld("gemeente") + " vraagt dit verplicht, dus overal is een antwoord nodig. Weet je iets nog niet, vraag het dan even na: wat je invult, blijft bewaard zolang dit venster open is."
     : PRAKTISCH_HINT;
 }
 // Leesbare zin over de plannen, bv. "Brugge vraagt een inplantingsplan. Voor de zaal heb je daarnaast een grondplan nodig."
@@ -877,18 +877,18 @@ function toonGembox() {
   const li = [];
   // Beschrijven onze regels enkel de procedure in open lucht, dan beloven we geen kanaal voor een zaal.
   const zaalOnzeker = veld("locatie_soort") === "zaal" && (r.zaal_te_bevestigen || /gelden? (enkel |alleen )?voor openluchtevenementen/i.test(r.note || ""));
-  if (zaalOnzeker) li.push("Voor een evenement in een zaal kijk ik de procedure van " + r.gemeente + " voor je na. Dat zit in de prijs.");
+  if (zaalOnzeker) li.push("Voor een evenement in een zaal wordt de procedure van " + r.gemeente + " voor je nagekeken. Dat zit in de prijs.");
   else if (PLATFORM[r.platform]) li.push("Ik dien in " + PLATFORM[r.platform] + ".");
   const p = nodigePlannen(), pl = [p.inplanting.length && "inplantingsplan", p.grondplan.length && "grondplan"].filter(Boolean);
   const pv = prijsVoor();
   if (pl.length) li.push("Plannen: " + pl.join(" en ") + ". Je kan ze zelf toevoegen, of tekenen in mijn plantekenaar (inbegrepen).");
-  if (pv.formule === "Plus") li.push("Veiligheidsplan: bij 500 aanwezigen of meer maak ik het mee op (inbegrepen).");
+  if (pv.formule === "Plus") li.push("Veiligheidsplan: bij 500 aanwezigen of meer wordt het mee opgemaakt (inbegrepen).");
   const geen = geenUitleen(), u = r.uitleen || {};
   if (geen) li.push("Materiaal: de gemeente " + geen + ".");
-  else if (u.uitleendienst === "ja") li.push("Materiaal van de gemeente vraag ik mee aan als je dat wil.");
+  else if (u.uitleendienst === "ja") li.push("Materiaal van de gemeente gaat mee in de aanvraag als je dat wil.");
   // Rijksregisternummer (14/11/2026): enkel waar de gemeente het van de organisator vraagt (regels.json: rrn_organisator).
   // Niet in het formulier: we vragen het vlak voor de indiening en bewaren het niet.
-  if (r.rrn_organisator) li.push(r.gemeente + " vraagt het rijksregisternummer van de organisator. Dat vraag ik je vlak voor de indiening, niet in dit formulier. Ik bewaar het niet.");
+  if (r.rrn_organisator) li.push(r.gemeente + " vraagt het rijksregisternummer van de organisator. Dat komt pas vlak voor de indiening aan bod, niet in dit formulier, en wordt niet bewaard.");
   const pr = prijsVoor();
   li.push("Prijs: € " + pr.bedrag + " (" + pr.reden + ").");
   document.getElementById("gb-kop").textContent = "Wat dit betekent in " + r.gemeente;
@@ -924,7 +924,7 @@ const DOCS = [
   { k: "bewaking", naam: "Bewaking", uitleg: "Het contract met de bewakingsfirma, of de lijst van de vrijwillige stewards (naam, geboortedatum, adres): sommige gemeenten vragen die voor de politie.", re: /bewaking|security/i,
     keuzes: [["nu", "Ik voeg het nu toe"], ["later", "Bezorg ik later"], ["nvt", "Niet van toepassing"]], toon: () => ["vrijwilligers", "bewakingsfirma"].includes(veld("bewaking")) },
   // Documenten die enkel bepaalde gemeenten vragen (regels.json: documenten_extra).
-  { k: "politiedossier", extra: true, naam: "Meldings- en veiligheidsdossier fuif", uitleg: "Een formulier van de stad voor de politie: wie verantwoordelijk is, de bewaking, EHBO en de veiligheidsmaatregelen. Jij vult de namen aan en tekent; ik laad het op bij de aanvraag.", re: /meldings- en veiligheidsdossier/i,
+  { k: "politiedossier", extra: true, naam: "Meldings- en veiligheidsdossier fuif", uitleg: "Een formulier van de stad voor de politie: wie verantwoordelijk is, de bewaking, EHBO en de veiligheidsmaatregelen. Jij vult de namen aan en tekent; het gaat mee met de aanvraag.", re: /meldings- en veiligheidsdossier/i,
     keuzes: [["nu", "Ik voeg het ingevuld toe"], ["later", "Stuur me het formulier, ik bezorg het later"]], toon: () => extraDoc("politiedossier") },
   { k: "zaalovereenkomst", extra: true, naam: "Overeenkomst of offerte van de zaal", uitleg: "Het ondertekende huurcontract of de offerte van de zaal waar het evenement plaatsvindt.", re: /overeenkomst met de (fuif)?zaal|offerte/i,
     keuzes: [["nu", "Ik voeg het nu toe"], ["later", "Bezorg ik later"], ["nvt", "Eigen lokaal, geen overeenkomst"]], toon: () => extraDoc("zaalovereenkomst") && ["zaal", "combinatie"].includes(veld("locatie_soort")) }
@@ -954,7 +954,7 @@ function waaromDoc(d) {
   if (!r) return "Gemeenten vragen dit vaak.";
   const b = (r.bijzonder || []).find(x => x.soort === "voorwaarde" && x.wat && d.re.test(x.wat) && !INTERN.test(x.wat) && (d.extra || !/meldings- en veiligheidsdossier/i.test(x.wat)) &&
     (!x.als || ((!x.als.types || x.als.types.includes(type)) && Object.keys(x.als).every(k => k === "types"))));
-  if (d.k === "politiedossier") return gem + " vraagt dit bij een " + (veld("type") || "evenement") + ". Heb je het nog niet, dan mail ik je een leeg exemplaar.";
+  if (d.k === "politiedossier") return gem + " vraagt dit bij een " + (veld("type") || "evenement") + ". Heb je het nog niet, dan krijg je een leeg exemplaar per mail.";
   if (d.extra) return gem + " vraagt dit bij een " + (veld("type") || "evenement") + " in een zaal.";
   if (b) return gem + ": “" + zonderAdres(b.wat).replace(/[.;:,\s]+$/, "") + ".”";
   if ((r.documenten_na || []).includes(d.k)) return "In " + gem + " vraagt de stad dit meestal nog na de aanvraag. Voeg het meteen toe als je het hebt.";
@@ -1058,7 +1058,7 @@ function volgAndereOd() {
   if (gevuld && aod.value === "ja" && veld("openbaar_domein") === "nee") {
     const sel = document.getElementById("openbaar_domein");
     sel.value = "deels"; sel.dispatchEvent(new Event("change", { bubbles: true }));
-    nota.textContent = "Ik heb bij stap 1 \"Komt er iets op straat, stoep, plein, parking of in een park?\" aangepast naar \"Een deel\". De termijn is opnieuw berekend" + (termijn && termijn.deadline ? ": deadline " + fmtLong(termijn.deadline) + "." : ".");
+    nota.textContent = "Bij stap 1 is \"Komt er iets op straat, stoep, plein, parking of in een park?\" aangepast naar \"Een deel\". De termijn is opnieuw berekend" + (termijn && termijn.deadline ? ": deadline " + fmtLong(termijn.deadline) + "." : ".");
     nota.hidden = false;
   } else if (!gevuld || aod.value !== "ja") nota.hidden = true;
 }
@@ -1103,22 +1103,22 @@ function toonTermijn() {
     p = t.reden + " Daarvoor kan ik deze aanvraag niet opnemen.";
   } else if (t.soort === "laat") {
     k = "Te laat voor " + t.gemeente;
-    p = "De deadline was " + d + " (" + t.termijn + " vooraf). Ik kan deze aanvraag niet meer op tijd indienen. Kies een latere datum als dat kan, of neem zelf contact op met de gemeente.";
+    p = "De deadline was " + d + " (" + t.termijn + " vooraf). Op tijd indienen lukt niet meer. Kies een latere datum als dat kan, of neem zelf contact op met de gemeente.";
   } else if (t.soort === "tekort") {
     k = "Te kort dag voor " + t.gemeente;
-    p = "De deadline is " + d + ". " + tekortUitleg(t.deadline) + " Zo kort dag kan ik niet beloven dat je aanvraag volledig en op tijd binnen is. Kies een latere datum als dat kan, of neem zelf meteen contact op met de gemeente.";
+    p = "De deadline is " + d + ". " + tekortUitleg(t.deadline) + " Zo kort dag valt niet te beloven dat je aanvraag volledig en op tijd binnen is. Kies een latere datum als dat kan, of neem zelf meteen contact op met de gemeente.";
   } else if (t.soort === "twijfel") {
     k = "Waarschijnlijk te laat";
     p = "De termijn van " + t.gemeente + " is niet zeker gekend. Volgens mijn schatting is de deadline " + d + ", en die is al voorbij. Ga toch verder: ik kijk het meteen na en laat het je weten.";
   } else if (t.soort === "krap") {
     k = "Krap, maar het kan nog";
-    p = "Deadline bij " + t.gemeente + ": " + d + ". Betaal vandaag nog, dan behandel ik je aanvraag met voorrang (spoedtoeslag van " + SPOEDTOESLAG + " euro). Vraag ik nog een plan of attest, bezorg het dan meteen: wat te laat komt, dien ik zonder in.";
+    p = "Deadline bij " + t.gemeente + ": " + d + ". Betaal vandaag nog, dan krijgt je aanvraag voorrang (spoedtoeslag van " + SPOEDTOESLAG + " euro). Komt er nog een vraag om een plan of attest, bezorg het dan meteen: wat te laat komt, gaat niet mee met de indiening.";
   } else if (t.soort === "geschat") {
     k = "Waarschijnlijk op tijd";
-    p = "Geschatte deadline bij " + t.gemeente + ": " + d + ". Ik kijk de termijn van deze gemeente meteen voor je na.";
+    p = "Geschatte deadline bij " + t.gemeente + ": " + d + ". De termijn van deze gemeente wordt meteen voor je nagekeken.";
   } else if (t.soort === "onbekend") {
     k = "Termijn nog niet gekend";
-    p = "Voor " + t.gemeente + " ken ik de termijn nog niet. Ga gerust verder, ik zoek hem meteen voor je op.";
+    p = "Voor " + t.gemeente + " is de termijn nog niet gekend. Ga gerust verder, ik zoek hem meteen voor je op.";
   } else {
     k = "Op tijd";
     p = "Deadline bij " + t.gemeente + ": " + d + ". Ruim op tijd.";
@@ -1364,7 +1364,7 @@ document.getElementById("wachtlijst").addEventListener("submit", async (e) => {
       body: JSON.stringify({ actie: "wachtlijst", email, website: f.website.value, gemeente: (document.getElementById("gemeente") || {}).value || "", datum: (document.getElementById("startdatum") || {}).value || "" }) });
     const j = await r.json();
     if (!j.ok) throw new Error(j.error);
-    m.textContent = "Je staat op de lijst. Ik mail je zodra er plaats is."; f.hidden = true;
+    m.textContent = "Je staat op de lijst. Je krijgt een mail zodra er plaats is."; f.hidden = true;
   } catch (x) { m.className = "wl-m fout"; m.textContent = "Dat lukte niet. Probeer het later opnieuw, of mail me: thomas@evenementaanvragen.be."; knop.disabled = false; }
 });
 
@@ -1490,7 +1490,7 @@ form.addEventListener("submit", async e => {
         document.getElementById("done-betaler-tekst").textContent = "Binnen enkele minuten krijgt " + wie + " het betaalverzoek" + (j.bedrag ? " van € " + j.bedrag : "") + ", met jou in kopie. Je eigen bevestiging met de volmacht krijg je tegelijk. Zodra er betaald is, neem ik het over.";
         document.getElementById("zelfbetalen").href = j.betaalUrl;
       } else if (!j.eigen) {
-        document.getElementById("done-navraag").textContent = "Ik kijk eerst de termijn van je gemeente na. Binnen twee werkdagen krijg je je deadline, en stuur ik de betaallink naar " + wie + ". Een bevestiging staat al in je mailbox.";
+        document.getElementById("done-navraag").textContent = "De termijn van je gemeente wordt eerst nagekeken. Binnen twee werkdagen krijg je je deadline, en gaat de betaallink naar " + wie + ". Een bevestiging staat al in je mailbox.";
       }
     }
     if (betaal && !anders) {

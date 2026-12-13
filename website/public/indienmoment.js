@@ -20,7 +20,7 @@ function werkdagenTot(deadline) { const x = today(); let n = 0; while (true) { x
 /* Uitleg voor "tekort", met het echte aantal werkdagen (een deadline op een feestdag oogt anders ruimer dan ze is). */
 function tekortUitleg(deadline) {
   const n = werkdagenTot(deadline);
-  return (n === 0 ? "Geen werkdag meer" : "Nog maar " + n + " werkdag") + " tot de deadline (weekends en feestdagen tellen niet). Ik heb er minstens " + MIN_WERKDAGEN + " nodig.";
+  return (n === 0 ? "Geen werkdag meer" : "Nog maar " + n + " werkdag") + " tot de deadline (weekends en feestdagen tellen niet). Er zijn er minstens " + MIN_WERKDAGEN + " nodig.";
 }
 function indienOordeel(res) {
   const t = today(), zeker = !res.aanname && !res.onzeker, deadline = res.best.date;
@@ -53,7 +53,7 @@ function oordeelHTML(res, o, evDatum) {
   let extra = "";
   if (teLaat) extra = " Kies een latere datum als dat kan, of neem zelf contact op met de gemeente.";
   if (o.soort === "krap") extra = " Je kunt nog indienen, maar zonder marge.";
-  if (o.soort === "geschat" || o.soort === "twijfel") extra = " De termijn van deze gemeente is niet zeker: ik kijk hem na.";
+  if (o.soort === "geschat" || o.soort === "twijfel") extra = " De termijn van deze gemeente is niet zeker: hij wordt nagekeken.";
   // Tijdlijn: van de vroegste van vandaag en de deadline tot het evenement.
   const start = dl < t ? dl : t, span = Math.max(1, evDatum - start);
   const pos = x => Math.min(100, Math.max(0, (x - start) / span * 100)).toFixed(1) + "%";
