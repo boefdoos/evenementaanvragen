@@ -23,6 +23,7 @@ const LD = [
   { "@context": "https://schema.org", "@type": "FAQPage",
     mainEntity: FAQ.map(([v, a]) => ({ "@type": "Question", name: v, acceptedAnswer: { "@type": "Answer", text: tekst(a) } })) },
 ];
+const soorten = ["Fuif", "Buurtfeest", "Eetfestijn", "Concert", "Rommelmarkt", "Kermis", "Schoolfeest", "Braderij", "Sportdag"];
 ---
 <Basis title="Evenement aanvragen bij je gemeente – evenementaanvragen.be" description="Bereken de termijn van je gemeente en laat je evenementaanvraag opmaken en indienen. Voor verenigingen, particulieren en bedrijven in Vlaanderen." home={true} toonStart={true} canonical="/">
 <style is:inline slot="head" set:html={huisstijl}></style>
@@ -59,9 +60,11 @@ const LD = [
   </div>
 </div></section>
 
-<ul class="stroken" aria-label="Voor elk evenement">
-  <li>Fuif</li><li>Buurtfeest</li><li>Eetfestijn</li><li>Concert</li><li>Rommelmarkt</li><li>Kermis</li><li>Schoolfeest</li><li>Braderij</li><li>Sportdag</li>
-</ul>
+<div class="band" role="group" aria-label={"Voor elk evenement: " + soorten.join(", ")}>
+  <div class="band-rij" aria-hidden="true">
+    {[0,1].map(()=> <ul>{soorten.map(s => <li>{s}</li>)}</ul>)}
+  </div>
+</div>
 
 <section class="blk" id="werkwijze"><div class="wrap">
   <h2>Tien minuten van jou,<br><span class="markeer">en de bal gaat aan het rollen.</span></h2>

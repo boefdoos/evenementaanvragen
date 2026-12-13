@@ -351,12 +351,17 @@ footer.foot a{color:#D6D6E8}
 /* Sticker op de hoek van het termijnblok */
 .sticker{position:absolute;top:-58px;right:18px;width:124px;height:124px;transform:rotate(11deg)}
 .sticker text{font:800 23px var(--f-display);font-stretch:82%;fill:var(--ink);text-anchor:middle}
-/* Uitgeknipte stroken met de soorten evenementen */
-.stroken{list-style:none;margin:0 auto;padding:56px 16px 0;max-width:1120px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px 12px;font:800 clamp(1.5rem,3.2vw,2.6rem)/1 var(--f-display);font-stretch:82%;text-transform:uppercase}
-.stroken li{padding:8px 20px 4px;border-radius:12px 9px 13px 8px;margin:-3px;background:var(--blauw);transform:rotate(-3deg)}
-.stroken li:nth-child(3n+2){background:#fff;border:2px solid var(--ink);transform:rotate(2deg)}
-.stroken li:nth-child(3n){background:var(--groen);transform:rotate(-1.5deg)}
-.stroken li:nth-child(4n){rotate:4deg}
+/* Lopende band met de soorten evenementen */
+.band{margin-top:64px;overflow:hidden;background:var(--groen);border-block:2px solid var(--ink);font:800 clamp(1.5rem,3.4vw,2.7rem)/1 var(--f-display);font-stretch:82%;text-transform:uppercase}
+.band-rij{display:flex;width:max-content;animation:band 46s linear infinite}
+.band:hover .band-rij{animation-play-state:paused}
+.band ul{list-style:none;margin:0;padding:0;display:flex;flex:none}
+.band li{display:flex;align-items:center;padding:18px 0 14px;white-space:nowrap}
+.band li::after{content:"";flex:none;width:.42em;height:.42em;margin:-.1em .62em 0;border-radius:50%;background:#fff;border:2px solid var(--ink)}
+.band li:nth-child(3n+1)::after{background:var(--roze)}
+.band li:nth-child(3n+2)::after{background:var(--blauw)}
+@keyframes band{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.band-rij{animation:none;width:auto}.band-rij ul{flex-wrap:wrap;justify-content:center;flex:1}.band-rij ul+ul{display:none}.band li{padding:10px 0 6px}}
 /* Lichtjesguirlande (Guirlande.astro) */
 .slinger{overflow:hidden}
 .slinger svg{display:block;width:100%;min-width:960px;height:auto}
