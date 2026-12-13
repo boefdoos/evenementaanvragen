@@ -48,8 +48,8 @@ nav.menu a.go{color:#fff;background:var(--ink);margin-left:6px;padding:10px 20px
 /* Breed scherm: tekst en knop naast elkaar, het termijnblok eronder over de volle breedte (titel en resultaat links, velden rechts). */
 @media (min-width:901px){
   .hero-rij{margin-top:40px;gap:84px}
-  .hero-rij > div:first-child{display:flex;justify-content:space-between;align-items:center;gap:40px 72px}
-  .hero-rij > div:first-child .lead{margin:0;flex:1 1 0;max-width:27em}
+  .hero-rij > div:first-child{display:flex;justify-content:flex-start;align-items:center;gap:40px 56px}
+  .hero-rij > div:first-child .lead{margin:0;flex:0 1 auto;max-width:27em}
   .hero-rij > div:first-child .cta{margin:0;flex:none}
   .hero-rij > div:first-child .lead{font-size:22px}
   .hero-rij .panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:clamp(36px,5vw,72px);padding:44px clamp(32px,4vw,56px) 44px}
