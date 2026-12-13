@@ -3,7 +3,7 @@
    De oude namen (--bg, --card, --text, --soft, --dim, --accent, --sun, --grad) blijven bestaan: alle pagina's gebruiken ze. */
 :root{--krul:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='26' viewBox='0 0 160 26'%3E%3Cpath d='M0 13Q9 22 18 13Q29 2 40 13Q48 20 56 13Q69 1 82 13Q92 24 102 13Q111 5 120 13Q130 22 140 13Q150 4 160 13' fill='none' stroke='%231A1B4B' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
   --ink:#1A1B4B; --blauw:#8CC8FF; --groen:#5CF29B; --roze:#FF8FD0; --pen:#1F2FD6;
-  --ok:#0B7A3E; --krap:#8A5200; --fout:#C22B1B;
+  --ok:#0B7A3E; --krap:#C25000; --fout:#C22B1B;
   --bg:#ffffff; --card:#ffffff; --line:rgba(26,27,75,.20); --line-2:rgba(26,27,75,.50);
   --text:var(--ink); --soft:#3F4168; --dim:#5E608A;
   --accent:var(--pen); --sun:var(--krap);
