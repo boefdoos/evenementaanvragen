@@ -1,7 +1,7 @@
 /* Affichestijl (december 2026): wit papier, nachtblauwe inkt, lichtblauw en groen als kleurvlakken, roze enkel als plakband.
    Balpenblauw voor alles wat van de hand komt (handschrift, stempels, vinkjes). Bewust één licht thema.
    De oude namen (--bg, --card, --text, --soft, --dim, --accent, --sun, --grad) blijven bestaan: alle pagina's gebruiken ze. */
-:root{
+:root{--krul:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='26' viewBox='0 0 140 26'%3E%3Cpath d='M0 13Q10 23 20 13Q30 3 40 13C50 23 67 25 65 13C63 3 47 4 50 14C53 24 70 23 80 13Q90 3 100 13Q110 23 120 13Q130 3 140 13' fill='none' stroke='%231A1B4B' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
   --ink:#1A1B4B; --blauw:#8CC8FF; --groen:#5CF29B; --roze:#FF8FD0; --pen:#1F2FD6;
   --ok:#0B7A3E; --krap:#8A5200; --fout:#C22B1B;
   --bg:#ffffff; --card:#ffffff; --line:rgba(26,27,75,.20); --line-2:rgba(26,27,75,.50);
@@ -147,8 +147,9 @@ section.blk{padding-block:96px 0}
 .regel p{color:var(--soft);font-size:15px}
 
 /* faq */
-.faq{margin-top:28px;max-width:820px;border-top:2px solid var(--ink)}
-.faq details{border-bottom:2px solid var(--ink);padding:18px 0}
+.faq{margin-top:28px;max-width:820px;padding-top:26px;background:var(--krul) repeat-x left top}
+.faq details{padding:18px 0;border-bottom:1px solid var(--ink)}
+.faq details:last-of-type{border-bottom:0;padding-bottom:44px;background:var(--krul) repeat-x left bottom}
 .faq summary{cursor:pointer;font:600 19px/1.35 var(--f-body);list-style:none;display:flex;justify-content:space-between;gap:12px}
 .faq summary::after{content:"+";font:800 24px/1 var(--f-display);color:var(--text)}
 .faq details[open] summary::after{content:"–"}
@@ -171,7 +172,7 @@ footer.foot a{color:#D6D6E8}
 /* werkwijze, visueel (14/11/2026) */
 .flow{list-style:none;margin:48px 0 0;padding:0;display:grid;gap:28px;counter-reset:fl}
 /* Elke stap: tekst naast een opgeplakt blad op een kleurvlak. Het vlak is ::before in dezelfde rastercel als het blad. */
-.fl{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:56px;align-items:center;padding:36px 0 8px;border-top:2px solid var(--ink)}
+.fl{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:56px;align-items:center;padding:58px 0 8px;background:var(--krul) repeat-x left top}
 .fl-tx{grid-column:1;grid-row:1}
 .fl>.mock,.fl::before{grid-column:2;grid-row:1}
 .fl:nth-child(even) .fl-tx{grid-column:2}
