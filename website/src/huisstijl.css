@@ -363,7 +363,9 @@ footer.foot a{color:#D6D6E8}
 .hand{font:700 29px/1.05 var(--f-hand);color:var(--pen);transform:rotate(-2deg);transform-origin:left}
 .sig{display:block;width:150px;height:auto;transform:rotate(-3deg);transform-origin:left}
 .sig.klein{display:inline-block;width:104px;vertical-align:-.5em;margin-left:.35em;transform:rotate(-3deg)}
-.belofte{margin:0;font-size:17px;line-height:1.5;color:var(--text)}
+.belofte{margin:6px 0 0;display:flex;align-items:flex-end;gap:14px}
+.belofte .zin{display:block;width:230px;height:auto;transform:rotate(-2deg)}
+.belofte .sig.klein{margin:0 0 -4px;vertical-align:0}
 .naam{margin:6px 0 0}
 /* Plakband: op de bovenrand van een opgeplakt element (dat position:relative heeft). */
 .plakband{position:absolute;top:-14px;left:56px;width:124px;height:30px;background:var(--roze);opacity:.82;border-radius:3px;transform:rotate(-6deg)}
