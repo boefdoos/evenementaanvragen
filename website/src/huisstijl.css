@@ -43,7 +43,7 @@ nav.menu a.go{color:#fff;background:var(--ink);margin-left:6px;padding:10px 20px
 
 /* held */
 .hero{padding-block:20px 40px}
-.hero h1{font-size:clamp(3.3rem,8.1vw,110px)}
+.hero h1{font-size:clamp(1.5rem,7.1vw,86px)}
 .hero-rij{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:start;margin-top:44px}
 @media (max-width:900px){.hero-rij{grid-template-columns:1fr;gap:56px}}
 /* Eén gemarkeerd stuk per kop, zoals met een stift */
