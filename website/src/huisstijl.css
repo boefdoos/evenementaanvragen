@@ -388,7 +388,7 @@ footer.foot a{color:#D6D6E8}
 .ticket .prijs small{display:block;margin-top:4px;font-size:17px;font-weight:600}
 .ticket .amt b{font-size:clamp(88px,11vw,128px);line-height:.8}
 .ticket .amt span{color:var(--text);font-weight:600}
-.ticket ul{flex:2 1 420px;min-width:0;margin:0;list-style:none;border-left:2px dashed var(--ink);padding:16px 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));column-gap:32px;align-content:center}
+.ticket ul{flex:2 1 420px;min-width:0;margin:0;list-style:none;border-left:2px dashed var(--ink);padding:16px 28px;display:grid;grid-template-columns:1fr;column-gap:32px;align-content:center}
 .ticket li{padding:9px 0;border-bottom:1px solid var(--ink)}
 @media (max-width:760px){.ticket ul{border-left:0;border-top:2px dashed var(--ink)}}
 /* Nachtblok: slot van de homepage, loopt over in de voet */
