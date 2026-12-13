@@ -271,18 +271,18 @@ const soorten = ["Fuif", "Buurtfeest", "Eetfestijn", "Concert", "Rommelmarkt", "
     new MutationObserver(function (r, o) {
       if (!chat.closest(".mk-anim").classList.contains("speel")) return;
       o.disconnect();
-      var t = 500;
+      var t = 385; // alle tijden 30 procent sneller (13/12/2026)
       ps.forEach(function (p) {
         if (!p.classList.contains("j")) {
           var typ = document.createElement("p"); typ.className = "w typ"; typ.innerHTML = "<i></i><i></i><i></i>";
           setTimeout(function () { chat.insertBefore(typ, p); }, t);
-          t += 1300;
+          t += 1000;
           setTimeout(function () { typ.remove(); p.classList.remove("weg"); }, t);
         } else {
-          t += 600;
+          t += 460;
           setTimeout(function () { p.classList.remove("weg"); }, t);
         }
-        t += 700;
+        t += 540;
       });
     }).observe(chat.closest(".mk-anim"), { attributes: true, attributeFilter: ["class"] });
   }
