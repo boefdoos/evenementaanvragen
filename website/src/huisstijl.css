@@ -276,15 +276,16 @@ footer.foot a{color:#D6D6E8}
 .mk-anim.wacht .gp-obj rect{stroke-dasharray:100;stroke-dashoffset:100;fill-opacity:0}
 .mk-anim.wacht .gp-mk{opacity:0;transform:scale(.2)}
 .gp-mk{transform-box:fill-box;transform-origin:center}
-.mk-anim.speel .gp-raster{transition:opacity .6s .1s}
-.mk-anim.speel .gp-muur{transition:stroke-dashoffset 1.4s cubic-bezier(.5,0,.3,1) .2s}
-.mk-anim.speel .gp-maat{transition:opacity .4s 1.4s}
-.mk-anim.speel .gp-deur{transition:opacity .35s;transition-delay:calc(1.5s + var(--i)*.3s)}
-.mk-anim.speel .gp-obj rect{stroke-dasharray:100;transition:stroke-dashoffset .8s ease-in-out,fill-opacity .5s;transition-delay:calc(2.4s + var(--i)*.75s),calc(3s + var(--i)*.75s)}
-.mk-anim.speel .gp-obj text{transition:opacity .4s;transition-delay:calc(3.1s + var(--i)*.75s)}
-.mk-anim.speel .gp-mk{transition:opacity .2s,transform .4s cubic-bezier(.2,1.6,.4,1);transition-delay:calc(4.7s + var(--i)*.18s)}
-.mk-anim.speel .na-plan li{transition-delay:calc(5.6s + var(--i)*var(--t))}
-.mk-anim.speel .na-plan li::before{transition-delay:calc(5.75s + var(--i)*var(--t))}
+.mk-anim.speel .gp-raster{transition:opacity .46s .08s}
+.mk-anim.speel .gp-muur{transition:stroke-dashoffset 1.08s cubic-bezier(.5,0,.3,1) .15s}
+.mk-anim.speel .gp-maat{transition:opacity .31s 1.08s}
+.mk-anim.speel .gp-deur{transition:opacity .27s;transition-delay:calc(1.15s + var(--i)*.23s)}
+.mk-anim.speel .gp-obj rect{stroke-dasharray:100;transition:stroke-dashoffset .62s ease-in-out,fill-opacity .38s;transition-delay:calc(1.85s + var(--i)*.58s),calc(2.31s + var(--i)*.58s)}
+.mk-anim.speel .gp-obj text{transition:opacity .31s;transition-delay:calc(2.38s + var(--i)*.58s)}
+.mk-anim.speel .gp-mk{transition:opacity .15s,transform .31s cubic-bezier(.2,1.6,.4,1);transition-delay:calc(3.62s + var(--i)*.14s)}
+.mk-anim .na-plan{--t:.42s}
+.mk-anim.speel .na-plan li{transition-delay:calc(4.31s + var(--i)*var(--t))}
+.mk-anim.speel .na-plan li::before{transition-delay:calc(4.42s + var(--i)*var(--t))}
 .mk-files em{font:700 22px/1 var(--f-hand);color:var(--pen);white-space:nowrap;text-align:right}
 .mk-stamp,.stempel{display:inline-block;padding:7px 14px 5px;border:3px solid var(--pen);border-radius:12px;background:#fff;color:var(--pen);font:800 19px/1.05 var(--f-display);font-stretch:82%;letter-spacing:.08em;text-transform:uppercase;transform:rotate(-5deg)}
 .mk-stamp{margin:18px 18px 4px}
