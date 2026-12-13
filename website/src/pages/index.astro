@@ -4,27 +4,27 @@ import Guirlande from "../components/Guirlande.astro";
 import huisstijl from "../huisstijl.css?raw";
 // Veelgestelde vragen: één bron voor de pagina en voor de gestructureerde data (FAQPage).
 const FAQ = [
-  ["Is mijn gemeente erbij?", "Ja, als ze in Vlaanderen ligt: ik werk met de regels van alle 285 Vlaamse gemeenten. Publiceert je gemeente geen vaste termijn, dan reken ik met de strengste vergelijkbare en vraag ik het na. <a href=\"/gemeenten/\">Bekijk alle gemeenten</a>."],
+  ["Is mijn gemeente erbij?", "Ja, als ze in Vlaanderen ligt: de regels van alle 285 Vlaamse gemeenten zitten erin. Publiceert je gemeente geen vaste termijn, dan geldt de strengste vergelijkbare en vraag ik het na. <a href=\"/gemeenten/\">Bekijk alle gemeenten</a>."],
   ["Waarom een volmacht?", "Ik dien de aanvraag in jouw naam in. De volmacht toont de gemeente dat dat met jouw toestemming gebeurt. Je tekent ze online: naam typen en aanvinken. Ze geldt enkel voor dit evenement, tot de gemeente beslist en uiterlijk tot de dag van je evenement."],
-  ["Moet ik zelf ergens inloggen?", "Soms. Vraagt de gemeente een account of itsme van de organisator, bijvoorbeeld om feestmateriaal te lenen, dan zeg ik je precies wat je moet doen."],
-  ["Wie is het aanspreekpunt van de gemeente?", "Tot de beslissing ben ik dat. Vraagt de gemeente nog iets, dan bezorg ik het zelf als het al in je dossier zit, en anders vraag ik het aan jou. De beslissing stuur ik meteen door. Sommige gemeenten mailen of bellen ook rechtstreeks naar jou; laat het me dan weten."],
-  ["Wat als de gemeente lang wacht met beslissen?", "Sommige gemeenten beslissen pas op een schepencollege, soms vlak voor je evenement. Dat is normaal. Ik geef door wat binnenkomt, maar ik rappelleer de gemeente niet: een volledige aanvraag op tijd is het beste wat ik kan doen."],
-  ["Heb ik een verzekering of bewaking nodig?", "Dat hangt van je gemeente en je evenement af. Een verzekering burgerlijke aansprakelijkheid raad ik altijd aan, en sommige gemeenten vragen er een attest van. Bewaking is in sommige gemeenten verplicht, bijvoorbeeld bij fuiven of vanaf 500 bezoekers. Het formulier toont de voorwaarden die ik van jouw gemeente ken. Werk je met vrijwilligers, dan vraag ik de toelating van de burgemeester mee aan."],
-  ["Wat als ik te laat ben?", "Dat zie je meteen. Is de deadline van je gemeente voorbij, of ligt ze minder dan 2 werkdagen weg, dan kan je de aanvraag niet doorsturen: zo kort dag kan ik niet beloven dat het lukt. Kies dan een latere datum als dat kan, of neem zelf contact op met de gemeente. Ligt de deadline binnen 5 werkdagen, dan kan het nog: ik behandel je aanvraag dan met voorrang, met een spoedtoeslag van € 15."],
+  ["Moet ik zelf ergens inloggen?", "Soms. Vraagt de gemeente een account of itsme van de organisator, bijvoorbeeld om feestmateriaal te lenen, dan krijg je precies te horen wat je moet doen."],
+  ["Wie is het aanspreekpunt van de gemeente?", "Tot de beslissing ben ik dat. Vraagt de gemeente nog iets en zit het al in je dossier, dan gaat het meteen terug. Zo niet, dan krijg je de vraag van mij. De beslissing krijg je meteen doorgestuurd. Sommige gemeenten mailen of bellen ook rechtstreeks naar jou; laat het dan even weten."],
+  ["Wat als de gemeente lang wacht met beslissen?", "Sommige gemeenten beslissen pas op een schepencollege, soms vlak voor je evenement. Dat is normaal. Wat binnenkomt, krijg je meteen. Aandringen bij de gemeente hoort niet bij de dienst: een volledige aanvraag op tijd helpt het meest."],
+  ["Heb ik een verzekering of bewaking nodig?", "Dat hangt van je gemeente en je evenement af. Een verzekering burgerlijke aansprakelijkheid is altijd een goed idee, en sommige gemeenten vragen er een attest van. Bewaking is in sommige gemeenten verplicht, bijvoorbeeld bij fuiven of vanaf 500 bezoekers. Het formulier toont de voorwaarden die van jouw gemeente bekend zijn. Werk je met vrijwilligers, dan gaat de aanvraag voor de toelating van de burgemeester mee."],
+  ["Wat als ik te laat ben?", "Dat zie je meteen. Is de deadline van je gemeente voorbij, of ligt ze minder dan 2 werkdagen weg, dan kan je de aanvraag niet doorsturen: zo kort dag valt niet te beloven dat het lukt. Kies dan een latere datum als dat kan, of neem zelf contact op met de gemeente. Ligt de deadline binnen 5 werkdagen, dan kan het nog: je aanvraag krijgt dan voorrang, met een spoedtoeslag van € 15."],
   ["Komt er nog btw bij?", "Nee. De prijs is wat je betaalt. Als kleine onderneming reken ik geen btw aan."],
-  ["Wat met feestmateriaal van de gemeente?", "Ik vraag het mee aan, met wat marge. Leent de gemeente iets niet uit, of niet aan jou, dan laat ik dat weten zodat je het tijdig zelf kan huren."]
+  ["Wat met feestmateriaal van de gemeente?", "Dat gaat mee in de aanvraag, met wat marge. Leent de gemeente iets niet uit, of niet aan jou, dan hoor je dat op tijd om het zelf te huren."]
 ];
 const tekst = (h) => h.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
 const LD = [
   { "@context": "https://schema.org", "@type": "Organization", name: "evenementaanvragen.be", url: "https://evenementaanvragen.be/",
     logo: "https://evenementaanvragen.be/icon-512.png", email: "thomas@evenementaanvragen.be", vatID: "BE0791797538",
     areaServed: { "@type": "AdministrativeArea", name: "Vlaanderen" },
-    description: "Ik bereken de termijn van je gemeente, maak het dossier voor je evenementaanvraag op en dien het in." },
+    description: "Bereken de termijn van je gemeente en laat je evenementaanvraag opmaken en indienen." },
   { "@context": "https://schema.org", "@type": "FAQPage",
     mainEntity: FAQ.map(([v, a]) => ({ "@type": "Question", name: v, acceptedAnswer: { "@type": "Answer", text: tekst(a) } })) },
 ];
 ---
-<Basis title="Evenement aanvragen bij je gemeente – evenementaanvragen.be" description="Ik bereken de termijn van je gemeente, maak het dossier voor je evenementaanvraag op en dien het in. Voor verenigingen, particulieren en bedrijven in Vlaanderen." home={true} toonStart={true} canonical="/">
+<Basis title="Evenement aanvragen bij je gemeente – evenementaanvragen.be" description="Bereken de termijn van je gemeente en laat je evenementaanvraag opmaken en indienen. Voor verenigingen, particulieren en bedrijven in Vlaanderen." home={true} toonStart={true} canonical="/">
 <style is:inline slot="head" set:html={huisstijl}></style>
 <script type="application/ld+json" slot="head" set:html={JSON.stringify(LD)}></script>
 <main id="top">
@@ -89,8 +89,8 @@ const LD = [
     <li class="fl">
       <div class="fl-tx">
         <span class="fl-nr">2</span>
-        <h3>Ik zoek uit wat jouw gemeente vraagt</h3>
-        <p>Welk loket, welke termijn, welke plannen en bijlagen. Elke gemeente doet het anders: ik houd het per gemeente bij.</p>
+        <h3>Wat vraagt jouw gemeente?</h3>
+        <p>Welk loket, welke termijn, welke plannen en bijlagen. Elke gemeente doet het anders. Daarom staan ze alle 285 apart in kaart.</p>
       </div>
       <div class="mock mk-anim" aria-hidden="true">
         <div class="mk-bar"><i></i><i></i><i></i><span>Oostende · fuif in een zaal</span></div>
@@ -108,7 +108,7 @@ const LD = [
       <div class="fl-tx">
         <span class="fl-nr">3</span>
         <h3>Jouw plan in een paar klikken</h3>
-        <p>Je grondplan of inplantingsplan maak je in mijn plantekenaar. Die leidt je stap voor stap: de zaal of het terrein, het podium, de bar, de nooduitgangen. Hij toetst meteen aan de eisen van de brandweer en maakt er een plan op schaal van. Ik kijk het na voor ik indien.</p>
+        <p>Je grondplan of inplantingsplan maak je in de plantekenaar. Die leidt je stap voor stap: de zaal of het terrein, het podium, de bar, de nooduitgangen. Hij toetst meteen aan de eisen van de brandweer en maakt er een plan op schaal van. Voor het ingediend wordt, kijk ik het na.</p>
       </div>
       <div class="mock mk-anim" aria-hidden="true">
         <div class="mk-bar"><i></i><i></i><i></i><span>Plantekenaar</span></div>
@@ -141,7 +141,7 @@ const LD = [
     <li class="fl">
       <div class="fl-tx">
         <span class="fl-nr">4</span>
-        <h3>Ik maak het dossier op en dien in</h3>
+        <h3>Je dossier gaat de deur uit</h3>
         <p>Alles ingevuld en bijgevoegd, ruim voor je deadline ingediend. Jij krijgt de bevestiging.</p>
       </div>
       <div class="mock mk-anim mk-dossier" aria-hidden="true">
@@ -162,7 +162,7 @@ const LD = [
       <div class="fl-tx">
         <span class="fl-nr">5</span>
         <h3>Tot de beslissing loopt alles via mij</h3>
-        <p>Zit het antwoord al in je dossier, dan bezorg ik het meteen. Zo niet, dan vraag ik het aan jou. De beslissing stuur ik je door.</p>
+        <p>Zit het antwoord al in je dossier, dan gaat het meteen naar de gemeente. Zo niet, dan krijg je de vraag van mij. De beslissing krijg je doorgestuurd.</p>
       </div>
       <div class="mock mk-anim" aria-hidden="true">
         <div class="mk-bar"><i></i><i></i><i></i><span>evenementaanvragen.be</span></div>
@@ -198,7 +198,7 @@ const LD = [
       <ul>
         <li>Deadline van je gemeente</li>
         <li>Volledig dossier</li>
-        <li>Je plan op schaal in mijn plantekenaar, door mij nagekeken</li>
+        <li>Je plan op schaal in de plantekenaar, door mij nagekeken</li>
         <li>Bewonersbrief en materiaal</li>
         <li>Toelating voor vrijwillige bewaking, als je gemeente die apart vraagt</li>
         <li>Indiening</li>
@@ -222,7 +222,7 @@ const LD = [
   </div>
   <div class="notes">
     <div class="note"><b>Spoed</b>Deadline binnen 5 werkdagen: + € 15. Minder dan 2 werkdagen: niet meer mogelijk</div>
-    <div class="note"><b>Niet in mijn aanbod</b>1.000+ bezoekers, meerdere gemeenten, stoeten, wielerwedstrijden</div>
+    <div class="note"><b>Niet in het aanbod</b>1.000+ bezoekers, meerdere gemeenten, stoeten, wielerwedstrijden</div>
   </div>
 </div></section>
 
@@ -298,7 +298,7 @@ const LD = [
 <script is:inline>
 (function(){
   const gem=$("c-gem"), typ=$("c-type"), dat=$("c-datum"), meer=$("c-meer"), out=$("c-out"), go=$("c-go"), her=$("c-her");
-  TYPES.forEach(([k,v])=>typ.appendChild(new Option(v+(BUITEN_AANBOD_TYPES.includes(k)?" (nog niet in mijn aanbod)":""),k)));
+  TYPES.forEach(([k,v])=>typ.appendChild(new Option(v+(BUITEN_AANBOD_TYPES.includes(k)?" (nog niet in het aanbod)":""),k)));
   const zoeker=gemeenteZoeker(gem);
   typ.value="fuif";
   const slug=n=>n.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
@@ -320,7 +320,7 @@ const LD = [
   function show(){
     meeNemen(gem.value);
     const buiten=buitenAanbod(typ.value,0);
-    if(buiten){go.innerHTML='';herinneringBlok(her,null);out.innerHTML='<div class="verdict"><div class="v-kop neutraal">Niet in mijn aanbod</div><p class="v-zin">'+esc(buiten)+'</p></div>';return;}
+    if(buiten){go.innerHTML='';herinneringBlok(her,null);out.innerHTML='<div class="verdict"><div class="v-kop neutraal">Niet in het aanbod</div><p class="v-zin">'+esc(buiten)+'</p></div>';return;}
     const r=RULES.find(x=>x.gemeente===gem.value);
     if(!r||!dat.value){go.innerHTML='';herinneringBlok(her,null);out.innerHTML='<div class="verdict leeg"><div class="v-kop neutraal">Waar en wanneer is je evenement?</div><p class="v-zin">Je ziet meteen tot wanneer je kunt indienen en of je op tijd bent.</p><div class="tl" aria-hidden="true"><div class="tl-lijn"><span class="tl-pt" style="left:0%"></span><span class="tl-pt dl leeg" style="left:62%"></span><span class="tl-pt ev" style="left:100%"></span></div><div class="tl-lab"><span class="l" style="left:0%">vandaag</span><span style="left:62%">deadline?</span><span class="r" style="left:100%">evenement</span></div></div></div>';return;}
     const ev={gem:r.gemeente,type:typ.value,date:new Date(dat.value+"T00:00:00"),visitors:150,marge:5,groot:false,nieuw:false,meerdaags:meer.checked,od:false,
