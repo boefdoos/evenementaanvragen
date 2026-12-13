@@ -324,7 +324,7 @@ const soorten = ["Fuif", "Buurtfeest", "Eetfestijn", "Concert", "Rommelmarkt", "
     const ev={gem:r.gemeente,type:typ.value,date:new Date(dat.value+"T00:00:00"),visitors:150,marge:5,groot:false,nieuw:false,meerdaags:meer.checked,od:false,
       x:{muziek:null,sterkeDrank:null,alcohol:null,verkeer:null,materiaal:null,publiciteit:null,od:null,stroomgroep:null,subsidie:null}};
     let res=evaluate(r,ev); if(res.unknown){const f=fallback(r,ev); if(f) res=f;}
-    if(res.unknown){herinneringBlok(her,null);out.innerHTML='<div class="verdict"><div class="v-kop neutraal">Termijn nog niet gekend</div><p class="v-zin">Start je aanvraag, dan zoek ik het voor je op.</p></div>';go.innerHTML='<a class="btn primary go-btn" href="/aanvraag?gemeente='+encodeURIComponent(r.gemeente)+'&type='+encodeURIComponent(typ.value)+'&datum='+iso(ev.date)+(meer.checked?'&meerdaags=ja':'')+'">Ik dien het in voor je <span class="arr" aria-hidden="true">→</span></a>'+overzicht(r);return;}
+    if(res.unknown){herinneringBlok(her,null);out.innerHTML='<div class="verdict"><div class="v-kop neutraal">Termijn nog niet gekend</div><p class="v-zin">Start je aanvraag, dan zoek ik het voor je op.</p></div>';go.innerHTML='<a class="btn primary go-btn" href="/aanvraag?gemeente='+encodeURIComponent(r.gemeente)+'&type='+encodeURIComponent(typ.value)+'&datum='+iso(ev.date)+(meer.checked?'&meerdaags=ja':'')+'">Start je aanvraag <span class="arr" aria-hidden="true">→</span></a>'+overzicht(r);return;}
     // Zelfde oordeel als de intake (indienmoment.js)
     const o=indienOordeel(res), MAP={laat:"late",tekort:"late",twijfel:"tight",krap:"tight",ok:"ok",geschat:"ok"};
     const st=MAP[o.soort];
@@ -332,7 +332,7 @@ const soorten = ["Fuif", "Buurtfeest", "Eetfestijn", "Concert", "Rommelmarkt", "
     const txt={laat:"te laat",tekort:"te kort dag",twijfel:"onzeker",krap:"krap",ok:"op tijd",geschat:"schatting"}[o.soort];
     const num = voorbij ? "0" : String(d);
     out.innerHTML=oordeelHTML(res,o,ev.date);
-    go.innerHTML=(st==="late"?'':'<a class="btn primary go-btn" href="/aanvraag?gemeente='+encodeURIComponent(r.gemeente)+'&type='+encodeURIComponent(typ.value)+'&datum='+iso(ev.date)+(meer.checked?'&meerdaags=ja':'')+'">Ik dien het in voor je <span class="arr" aria-hidden="true">→</span></a>')+overzicht(r);
+    go.innerHTML=(st==="late"?'':'<a class="btn primary go-btn" href="/aanvraag?gemeente='+encodeURIComponent(r.gemeente)+'&type='+encodeURIComponent(typ.value)+'&datum='+iso(ev.date)+(meer.checked?'&meerdaags=ja':'')+'">Start je aanvraag <span class="arr" aria-hidden="true">→</span></a>')+overzicht(r);
     herinneringBlok(her,st==="late"?null:{gemeente:r.gemeente,type:typ.value,datum:dat.value,meerdaags:meer.checked?"ja":"",deadline:res.best.date});
   }
   fetch("/regels.json").then(r=>r.json()).then(data=>{
