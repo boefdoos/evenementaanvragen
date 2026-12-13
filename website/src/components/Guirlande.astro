@@ -5,6 +5,12 @@ interface Props { donker?: boolean }
 const { donker = false } = Astro.props;
 const draad = donker ? "#FFFFFF" : "#1A1B4B";
 const kleuren = ["#FF8FD0", "#8CC8FF", "#5CF29B", "#FFFFFF"];
+// Peertje: smalle hals bovenaan (aan de fitting), rond onderaan. top = bovenkant van het glas, r = straal van de bol.
+const f = (v) => String(Math.round(v * 100) / 100);
+function peer(x, top, r) {
+  const n = r * 0.44, h = r * 2.55, cy = h - r;
+  return `M${f(x - n)} ${f(top)}L${f(x + n)} ${f(top)}C${f(x + n)} ${f(top + h * 0.3)} ${f(x + r)} ${f(top + cy - r * 0.95)} ${f(x + r)} ${f(top + cy)}A${r} ${r} 0 1 1 ${f(x - r)} ${f(top + cy)}C${f(x - r)} ${f(top + cy - r * 0.95)} ${f(x - n)} ${f(top + h * 0.3)} ${f(x - n)} ${f(top)}Z`;
+}
 const lampjes = [];
 let i = 0;
 for (let x0 = 0; x0 < 1440; x0 += 240) {
@@ -18,13 +24,13 @@ for (let x0 = 0; x0 < 1440; x0 += 240) {
 }
 ---
 <div class="slinger" aria-hidden="true">
-  <svg viewBox="0 0 1440 90">
+  <svg viewBox="0 0 1440 96">
     <path d="M0,8 Q120,60 240,8 Q360,60 480,8 Q600,60 720,8 Q840,60 960,8 Q1080,60 1200,8 Q1320,60 1440,8" fill="none" stroke={draad} stroke-width="2" />
     {lampjes.map((l) => (
       <g>
-        <circle class="gloed" cx={l.x} cy={l.y + 12} r="24" fill={l.gloed} opacity={donker ? 0.38 : 0.3} style={`animation-delay:${l.wacht.toFixed(2)}s`} />
-        <rect x={l.x - 3} y={l.y - 3} width="6" height="7" rx="1" fill={draad} />
-        <circle cx={l.x} cy={l.y + 12} r="10" fill={l.kleur} stroke={draad} stroke-width={donker ? 0 : 1.5} />
+        <circle class="gloed" cx={l.x} cy={l.y + 19} r="26" fill={l.gloed} opacity={donker ? 0.38 : 0.3} style={`animation-delay:${l.wacht.toFixed(2)}s`} />
+        <path d={peer(l.x, l.y + 3, 10)} fill={l.kleur} stroke={draad} stroke-width={donker ? 0 : 1.5} stroke-linejoin="round" />
+        <rect x={l.x - 5.5} y={l.y - 3} width="11" height="7" rx="1.5" fill={draad} />
       </g>
     ))}
   </svg>
