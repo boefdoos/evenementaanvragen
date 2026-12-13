@@ -68,7 +68,7 @@ function oordeelHTML(res, o, evDatum) {
     '<div class="tl-lab">' + labels([[parseFloat(pT), "vandaag"], [parseFloat(pD), "deadline"], [100, "evenement"]]) + "</div></div>";
   if (teLaat) {
     const zin = (o.soort === "laat" ? "De deadline was " + esc(fmtLong(dl)) + "." : esc(tekortUitleg(dl))) + extra;
-    return '<div class="verdict ' + st + '"><div class="v-kop">' + OORDEEL_KOP[o.soort] + '</div><p class="v-zin">' + zin + "</p>" + tijdlijn + "</div>";
+    return '<div class="verdict ' + st + '"><span class="v-pil">' + OORDEEL_KOP[o.soort] + '</span><p class="v-zin">' + zin + "</p>" + tijdlijn + "</div>";
   }
   return '<div class="verdict ' + st + '"><span class="v-pil">' + OORDEEL_KOP[o.soort] + "</span>" +
     '<div class="count"><span class="num">' + d + '</span><span class="unit">' + (d === 1 ? "dag" : "dagen") + "</span></div>" +
