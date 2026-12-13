@@ -51,12 +51,12 @@ nav.menu a.go{color:#fff;background:var(--ink);margin-left:6px;padding:10px 20px
   .hero-rij > div:first-child{display:flex;justify-content:space-between;align-items:center;gap:40px 72px}
   .hero-rij > div:first-child .lead{margin:0;flex:1 1 0;max-width:27em}
   .hero-rij > div:first-child .cta{margin:0;flex:none}
-  .hero .panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:clamp(36px,5vw,72px);padding:44px clamp(32px,4vw,56px) 44px}
-  .hero .panel .k{grid-column:1;grid-row:1}
-  .hero .panel #c-out{grid-column:1;grid-row:2/5}
-  .hero .panel .fields{grid-column:2;grid-row:1/3;align-self:start;margin-top:6px;padding-top:0;border-top:0;padding-right:96px}
-  .hero .panel #c-go{grid-column:2;grid-row:3;padding-right:96px}
-  .hero .panel #c-her{grid-column:2;grid-row:4;padding-right:96px}
+  .hero-rij .panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:clamp(36px,5vw,72px);padding:44px clamp(32px,4vw,56px) 44px}
+  .hero-rij .panel .k{grid-column:1;grid-row:1}
+  .hero-rij .panel #c-out{grid-column:1;grid-row:2/5}
+  .hero-rij .panel .fields{grid-column:2;grid-row:1/3;align-self:start;margin-top:6px;padding-top:0;border-top:0;padding-right:96px}
+  .hero-rij .panel #c-go{grid-column:2;grid-row:3;padding-right:96px}
+  .hero-rij .panel #c-her{grid-column:2;grid-row:4;padding-right:96px}
 }
 /* Eén gemarkeerd stuk per kop, zoals met een stift */
 /* De markering volgt de tekst regel per regel en loopt nooit verder dan de woorden. */
