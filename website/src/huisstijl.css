@@ -346,7 +346,7 @@ footer.foot a{color:#D6D6E8}
 /* ===== Bouwstenen van de affichestijl ===== */
 /* Handschrift in balpenblauw: enkel voor wat Thomas zelf "schrijft". */
 .hand{font:700 29px/1.05 var(--f-hand);color:var(--pen);transform:rotate(-2deg);transform-origin:left}
-.hand.naam{font-size:52px;line-height:1;transform:rotate(-4deg)}
+.hand.naam{font-size:36px;line-height:1;transform:rotate(-4deg)}
 /* Plakband: op de bovenrand van een opgeplakt element (dat position:relative heeft). */
 .plakband{position:absolute;top:-14px;left:56px;width:124px;height:30px;background:var(--roze);opacity:.82;border-radius:3px;transform:rotate(-6deg)}
 .plakband.midden{left:50%;margin-left:-62px;transform:rotate(5deg)}
