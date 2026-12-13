@@ -45,7 +45,7 @@ nav.menu a.go{color:#fff;background:var(--ink);margin-left:6px;padding:10px 20px
 .hero{padding-block:20px 40px}
 .hero h1{font-size:clamp(1.5rem,7.1vw,86px)}
 .hero-rij{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:start;margin-top:44px}
-@media (max-width:900px){.hero-rij{grid-template-columns:1fr;gap:56px}}
+@media (max-width:900px){.hero-rij{grid-template-columns:1fr;gap:44px;margin-top:28px}}
 /* Eén gemarkeerd stuk per kop, zoals met een stift */
 /* De markering volgt de tekst regel per regel en loopt nooit verder dan de woorden. */
 .markeer,.hero h1 span{background:var(--groen);padding:0 .12em;border-radius:.14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -53,6 +53,8 @@ nav.menu a.go{color:#fff;background:var(--ink);margin-left:6px;padding:10px 20px
 .markeer.wit{background:#fff}
 .lead{font-size:20px;color:var(--text);max-width:34em}
 .cta{display:flex;gap:16px 28px;flex-wrap:wrap;margin-top:26px;align-items:center}
+.hero .cta{flex-direction:column;align-items:flex-start;gap:14px}
+.hero .lead a{color:inherit;white-space:nowrap}
 .btn{display:inline-flex;align-items:center;gap:10px;font:700 17px/1 var(--f-body);padding:16px 26px;border-radius:999px;text-decoration:none;color:var(--text);border:2px solid var(--ink);background:#fff}
 .btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
 .btn:focus-visible{outline:2px solid var(--text);outline-offset:3px}
