@@ -372,7 +372,7 @@ footer.foot a{color:#D6D6E8}
 @media (prefers-reduced-motion:reduce){.band{padding:0 16px}.band::before,.band li::before,.band li::after{display:none}.band-rij{animation:none;width:auto}.band-rij ul{flex-wrap:wrap;justify-content:center;gap:10px;flex:1}.band-rij ul+ul{display:none}.band li{animation:none;margin:0}}
 /* Lichtjesguirlande (Guirlande.astro) */
 .slinger{overflow:hidden}
-.slinger svg{display:block;width:100%;min-width:960px;height:auto}
+.slinger svg{display:block;width:140%;min-width:1340px;height:auto}
 .slinger .gloed{animation:twinkel 2.6s ease-in-out infinite}
 @keyframes twinkel{0%,100%{opacity:.14}50%{opacity:.5}}
 /* Even backstage */
