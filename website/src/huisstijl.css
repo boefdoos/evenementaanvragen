@@ -34,7 +34,7 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .mark{align-items:center}
 .mark-logo{display:block;height:28px;width:auto;flex:none}
 @media (max-width:380px){.mark-dom{font-size:13px}}
-.mark-dom b{font-weight:inherit;color:var(--pen)}
+.mark-dom b{font-weight:inherit;color:var(--groen)}
 nav.menu{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
 nav.menu a{color:var(--text);text-decoration:none;font-weight:600;font-size:15px;padding:8px 12px;border-radius:999px}
 nav.menu a:hover{color:var(--text)}
