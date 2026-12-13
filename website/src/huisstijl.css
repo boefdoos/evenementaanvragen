@@ -28,7 +28,7 @@ p{margin:0}
 .k{font:600 14px/1.2 var(--f-body);color:var(--soft)}
 
 /* kop */
-header.top{padding-block:16px;border-bottom:2px solid var(--ink)}
+header.top{padding-block:16px 10px}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .mark{display:inline-flex;align-items:baseline;gap:12px;color:var(--text);text-decoration:none;font:600 15px/1 var(--f-body)}
 .mark{align-items:center}

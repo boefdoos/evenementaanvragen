@@ -14,7 +14,8 @@ function peer(x, top, r) {
 const lampjes = [];
 let i = 0;
 for (let x0 = 0; x0 < 1440; x0 += 240) {
-  for (const [dx, y] of [[60, 34], [120, 40], [180, 34], [240, 14]]) {
+  // Drie peertjes per boog, in het doorhangende deel. Aan de ophangpunten hangt niets.
+  for (const [dx, y] of [[60, 33], [120, 40], [180, 33]]) {
     const x = x0 + dx;
     if (x > 1440) continue;
     const kleur = kleuren[i % 4];
@@ -25,7 +26,7 @@ for (let x0 = 0; x0 < 1440; x0 += 240) {
 ---
 <div class="slinger" aria-hidden="true">
   <svg viewBox="0 0 1440 96">
-    <path d="M0,8 Q120,60 240,8 Q360,60 480,8 Q600,60 720,8 Q840,60 960,8 Q1080,60 1200,8 Q1320,60 1440,8" fill="none" stroke={draad} stroke-width="2" />
+    <path d="M0,12 Q120,66 240,12 Q360,66 480,12 Q600,66 720,12 Q840,66 960,12 Q1080,66 1200,12 Q1320,66 1440,12" fill="none" stroke={draad} stroke-width="2" />
     {lampjes.map((l) => (
       <g>
         <circle class="gloed" cx={l.x} cy={l.y + 19} r="26" fill={l.gloed} opacity={donker ? 0.38 : 0.3} style={`animation-delay:${l.wacht.toFixed(2)}s`} />
