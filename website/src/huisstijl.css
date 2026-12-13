@@ -44,8 +44,8 @@ nav.menu a.go{color:#fff;background:var(--ink);margin-left:6px;padding:10px 20px
 /* held */
 .hero{padding-block:20px 40px}
 .hero h1{font-size:clamp(1.5rem,7.1vw,86px)}
-.hero-rij{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:start;margin-top:44px}
-@media (max-width:900px){.hero-rij{grid-template-columns:1fr;gap:44px;margin-top:28px}}
+.hero-rij{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:start;margin-top:84px}
+@media (max-width:900px){.hero-rij{grid-template-columns:1fr;gap:76px;margin-top:28px}}
 /* Eén gemarkeerd stuk per kop, zoals met een stift */
 /* De markering volgt de tekst regel per regel en loopt nooit verder dan de woorden. */
 .markeer,.hero h1 span{background:var(--groen);padding:0 .12em;border-radius:.14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -357,7 +357,7 @@ footer.foot a{color:#D6D6E8}
 .plakband{position:absolute;top:-14px;left:56px;width:124px;height:30px;background:var(--roze);opacity:.82;border-radius:3px;transform:rotate(-6deg)}
 .plakband.midden{left:50%;margin-left:-62px;transform:rotate(5deg)}
 /* Sticker op de hoek van het termijnblok */
-.sticker{position:absolute;top:-58px;right:18px;width:124px;height:124px;transform:rotate(11deg)}
+.sticker{position:absolute;top:-50px;right:18px;width:124px;height:124px;transform:rotate(11deg)}
 .sticker text{font:800 23px var(--f-display);font-stretch:82%;fill:var(--ink);text-anchor:middle}
 /* Wasdraad met de soorten evenementen: kaartjes die voorbijschuiven en wiegen */
 .band{position:relative;margin-top:clamp(8px,2vw,24px);padding:14px 0 18px;overflow:hidden;font:800 clamp(1.35rem,3vw,2.3rem)/1 var(--f-display);font-stretch:82%;text-transform:uppercase}
@@ -409,4 +409,4 @@ footer.foot a{color:#D6D6E8}
 .nacht .hand{font-size:36px;color:var(--groen)}
 .nacht .rij{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
 @media (prefers-reduced-motion:reduce){.slinger .gloed{animation:none}}
-@media (max-width:520px){.sticker{top:-78px;right:6px;width:100px;height:100px}}
+@media (max-width:520px){.sticker{top:-56px;right:6px;width:100px;height:100px}}
