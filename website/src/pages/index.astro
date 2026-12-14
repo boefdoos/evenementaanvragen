@@ -331,7 +331,7 @@ const soorten = ["Fuif", "Buurtfeest", "Eetfestijn", "Concert", "Rommelmarkt", "
     const txt={laat:"te laat",tekort:"te kort dag",twijfel:"onzeker",krap:"krap",ok:"op tijd",geschat:"schatting"}[o.soort];
     const num = voorbij ? "0" : String(d);
     out.innerHTML=oordeelHTML(res,o,ev.date);
-    go.innerHTML=(st==="late"?'':'<a class="btn primary go-btn" href="/aanvraag?gemeente='+encodeURIComponent(r.gemeente)+'&type='+encodeURIComponent(typ.value)+'&datum='+iso(ev.date)+(meer.checked?'&meerdaags=ja':'')+'">Start je aanvraag <span class="arr" aria-hidden="true">→</span></a>')+overzicht(r);
+    go.innerHTML=(st==="late"?'':'<a class="btn primary go-btn" href="/aanvraag?gemeente='+encodeURIComponent(r.gemeente)+'&type='+encodeURIComponent(typ.value)+'&datum='+iso(ev.date)+(meer.checked?'&meerdaags=ja':'')+'">Verder met deze gegevens <span class="arr" aria-hidden="true">→</span></a>')+overzicht(r);
     herinneringBlok(her,st==="late"?null:{gemeente:r.gemeente,type:typ.value,datum:dat.value,meerdaags:meer.checked?"ja":"",deadline:res.best.date});
   }
   fetch("/regels.json").then(r=>r.json()).then(data=>{

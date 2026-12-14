@@ -13,6 +13,9 @@ const DOMEIN = "https://evenementaanvragen.be";
 const p = home ? "" : "/";
 // Lettertypes van de eigen server (geen verzoek naar Google Fonts).
 import "@fontsource-variable/bricolage-grotesque/wdth.css";
+// Koplettertype en tekstletter vooraf laden, zodat de titel niet verspringt bij het laden.
+import kopLetter from "@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wdth-normal.woff2?url";
+import tekstLetter from "@fontsource/instrument-sans/files/instrument-sans-latin-400-normal.woff2?url";
 import "@fontsource/caveat/700.css";
 import Guirlande from "../components/Guirlande.astro";
 import "@fontsource/instrument-sans/400.css";
@@ -27,6 +30,10 @@ import "@fontsource/instrument-sans/700.css";
 <title>{title}</title>
 <meta name="description" content={description}>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preload" as="font" type="font/woff2" href={kopLetter} crossorigin>
+<link rel="preload" as="font" type="font/woff2" href={tekstLetter} crossorigin>
+<style is:inline>/* Reserveletter op maat van Bricolage (smal, vet): even breed, zodat er niets verschuift als het echte lettertype later komt. */
+@font-face{font-family:"Bricolage reserve";src:local("Arial Bold"),local("Arial-BoldMT"),local("Arial"),local("Liberation Sans Bold"),local("Liberation Sans");font-weight:200 800;size-adjust:79.3%}</style>
 {canonical && <link rel="canonical" href={DOMEIN + canonical}>}
 <link rel="icon" href="/favicon.ico?v=3" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">

@@ -9,7 +9,7 @@
   --accent:var(--pen); --sun:var(--krap);
   --grad:var(--groen);
   --hoek:28px 22px 30px 20px;
-  --f-display:"Bricolage Grotesque Variable", "Arial Narrow", Arial, sans-serif;
+  --f-display:"Bricolage Grotesque Variable", "Bricolage reserve", Arial, sans-serif;
   --f-body:"Instrument Sans", "Segoe UI", Arial, sans-serif;
   --f-hand:"Caveat", "Segoe Print", cursive;
   color-scheme:light;
@@ -94,6 +94,8 @@ nav.menu a.go{color:#fff;background:var(--ink);margin-left:6px;padding:10px 20px
 .rule{color:var(--soft);font-size:15px;margin-top:6px}
 .go-link{display:inline-flex;margin-top:16px;font-weight:700;color:var(--text)}
 .btn.go-btn{display:flex;justify-content:center;width:100%;margin-top:18px}
+/* De knop na een termijncheck is groen, zodat hij zich onderscheidt van de nachtblauwe knop in de hero. */
+.btn.primary.go-btn{background:var(--groen);color:var(--ink);border-color:var(--ink)}
 .go-link:hover{text-decoration:underline;text-underline-offset:4px}
 .gem-link{display:block;margin-top:12px;font-size:14px;color:var(--soft);text-decoration:none;border-top:1px solid var(--line-2);padding-top:12px}
 .gem-link:hover{color:inherit;text-decoration:underline;text-underline-offset:4px}

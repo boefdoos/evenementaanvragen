@@ -292,7 +292,7 @@ const ld = [
     const d=daysUntil(res.best.date), voorbij=res.best.date<today();
     const txt={laat:"te laat",tekort:"te kort dag",twijfel:"onzeker",krap:"krap",ok:"op tijd",geschat:"schatting"}[o.soort];
     out.innerHTML=oordeelHTML(res,o,ev.date);
-    go.innerHTML=st==="late"?'':'<a class="btn primary go-btn" href="/aanvraag?gemeente='+encodeURIComponent(GEM)+'&type='+encodeURIComponent(typ.value)+'&datum='+iso(ev.date)+(meer.checked?'&meerdaags=ja':'')+'">Start je aanvraag <span class="arr" aria-hidden="true">→</span></a>';
+    go.innerHTML=st==="late"?'':'<a class="btn primary go-btn" href="/aanvraag?gemeente='+encodeURIComponent(GEM)+'&type='+encodeURIComponent(typ.value)+'&datum='+iso(ev.date)+(meer.checked?'&meerdaags=ja':'')+'">Verder met deze gegevens <span class="arr" aria-hidden="true">→</span></a>';
     herinneringBlok(her,st==="late"?null:{gemeente:GEM,type:typ.value,datum:dat.value,meerdaags:meer.checked?"ja":"",deadline:res.best.date});
   }
   // Wat de bezoeker eerder in deze sessie koos (soort, datum, meerdere dagen), komt terug.
